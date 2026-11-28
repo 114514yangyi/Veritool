@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "veritool"
+version = "0.1.0"
+description = "Verifier-driven post-training for tool-calling models"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "pyyaml>=6.0",
+    "rich>=13.0",
+    "tqdm>=4.66",
+    "jsonlines>=4.0",
+    "jsonschema>=4.21",
+]
+
+[project.optional-dependencies]
+train = ["torch>=2.4", "transformers>=4.55", "peft>=0.18", "trl>=0.18", "datasets>=2.16"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
