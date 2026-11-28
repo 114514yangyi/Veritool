@@ -107,6 +107,21 @@ def test_openai_and_fenced_shapes_are_both_accepted():
     assert err is None and calls[0]["arguments"]["destination"] == "b"
 
 
+def test_parallel_tool_call_blocks_are_all_parsed():
+    raw = (
+        '<tool_call>\n{"name": "a", "arguments": {"x": 1}}\n</tool_call>\n'
+        '<tool_call>\n{"name": "b", "arguments": {"y": 2}}\n</tool_call>'
+    )
+    calls, err = extract_calls(raw)
+    assert err is None
+    assert [c["name"] for c in calls] == ["a", "b"]
+
+
+def test_braces_inside_strings_do_not_break_extraction():
+    calls, err = extract_calls('{"name": "f", "arguments": {"z": "}"}}')
+    assert err is None and calls[0]["arguments"]["z"] == "}"
+
+
 def test_verify_all_handles_parallel_calls():
     out = verify_all(
         [{"name": "move_file", "arguments": {"source": "a", "destination": "b"}}, {"name": "set_priority", "arguments": {}}],

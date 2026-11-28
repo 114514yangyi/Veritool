@@ -20,22 +20,59 @@ def _loads(text: str) -> Any:
     return json.loads(text)
 
 
+def _balanced_end(text: str, start: int) -> int | None:
+    """Index just past the bracket that closes text[start], or None if unbalanced."""
+    opener = text[start]
+    closer = {"{": "}", "[": "]"}[opener]
+    depth = 0
+    in_string = False
+    escape = False
+    for i in range(start, len(text)):
+        ch = text[i]
+        if in_string:
+            if escape:
+                escape = False
+            elif ch == "\\":
+                escape = True
+            elif ch == '"':
+                in_string = False
+            continue
+        if ch == '"':
+            in_string = True
+        elif ch == opener:
+            depth += 1
+        elif ch == closer:
+            depth -= 1
+            if depth == 0:
+                return i + 1
+    return None
+
+
+def _all_json_blocks(text: str) -> list[Any]:
+    blocks: list[Any] = []
+    i = 0
+    while i < len(text):
+        if text[i] in "[{":
+            end = _balanced_end(text, i)
+            if end is not None:
+                try:
+                    blocks.append(json.loads(text[i:end]))
+                    i = end
+                    continue
+                except json.JSONDecodeError:
+                    pass
+        i += 1
+    return blocks
+
+
 def _first_json_block(text: str) -> Any:
     for candidate in _FENCE.findall(text):
         try:
             return _loads(candidate.strip())
         except json.JSONDecodeError:
             continue
-    # brute force: try every balanced {...} or [...] starting position
-    for match in re.finditer(r"[\[{]", text):
-        start = match.start()
-        for end in range(len(text), start, -1):
-            chunk = text[start:end]
-            try:
-                return _loads(chunk)
-            except json.JSONDecodeError:
-                continue
-    return None
+    blocks = _all_json_blocks(text)
+    return blocks[0] if blocks else None
 
 
 def _normalize_call(item: Any) -> dict[str, Any] | None:
@@ -52,15 +89,27 @@ def _normalize_call(item: Any) -> dict[str, Any] | None:
 
 
 def extract_calls(payload: Any) -> tuple[list[dict[str, Any]], str | None]:
-    """Return (calls, parse_error). Calls are guaranteed to be a list of dicts."""
+    """Return (calls, parse_error). Calls are guaranteed to be a list of dicts.
+
+    A response may contain several ``<tool_call>`` blocks (parallel calling) or a JSON array.
+    Every block is parsed, not just the first one — counting only the first silently turns a
+    correct parallel answer into a failure.
+    """
     if isinstance(payload, str):
-        parsed = None
+        text = payload.strip()
+        parsed: Any = None
         try:
-            parsed = _loads(payload.strip())
+            parsed = _loads(text)
         except json.JSONDecodeError:
-            parsed = _first_json_block(payload)
+            parsed = None
         if parsed is None:
-            return [], "no JSON object found in the response"
+            blocks = [b for b in _all_json_blocks(text) if isinstance(b, (dict, list))]
+            if not blocks:
+                fenced = _first_json_block(text)
+                if fenced is None:
+                    return [], "no JSON object found in the response"
+                blocks = [fenced]
+            parsed = blocks if len(blocks) > 1 else blocks[0]
         return extract_calls(parsed)
 
     if isinstance(payload, dict) and "tool_calls" in payload:

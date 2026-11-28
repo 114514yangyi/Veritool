@@ -1,0 +1,149 @@
+{
+  "model": {
+    "model_path": "/data/huyang/models/Qwen3-4B-Instruct-2507",
+    "device": "cuda:0",
+    "max_new_tokens": 256,
+    "chat_template_has_tools": true,
+    "dtype": "torch.bfloat16"
+  },
+  "categories": {
+    "simple_python": {
+      "summary": {
+        "n": 5,
+        "expects_call_n": 5,
+        "parse_rate": 1.0,
+        "call_correct": 0.8,
+        "strict_correct": 0.8,
+        "avg_calls": 1.0,
+        "abstain_rate_on_irrelevance": NaN
+      },
+      "rows": [
+        {
+          "id": "simple_python_0",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_triangle_area\", \"arguments\": {\"base\": 10, \"height\": 5, \"unit\": \"units\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_triangle_area",
+              "arguments": {
+                "base": 10,
+                "height": 5,
+                "unit": "units"
+              }
+            }
+          ],
+          "user_message": "Find the area of a triangle with a base of 10 units and height of 5 units."
+        },
+        {
+          "id": "simple_python_1",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"math.factorial\", \"arguments\": {\"number\": 5}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "math.factorial",
+              "arguments": {
+                "number": 5
+              }
+            }
+          ],
+          "user_message": "Calculate the factorial of 5 using math functions."
+        },
+        {
+          "id": "simple_python_2",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "problems": [
+            "no call matched ['math.hypot']; closest attempt: ['missing z']"
+          ],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"math.hypot\", \"arguments\": {\"x\": 4, \"y\": 5}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "math.hypot",
+              "arguments": {
+                "x": 4,
+                "y": 5
+              }
+            }
+          ],
+          "user_message": "Calculate the hypotenuse of a right triangle given the lengths of the other two sides as 4 and 5."
+        },
+        {
+          "id": "simple_python_3",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"algebra.quadratic_roots\", \"arguments\": {\"a\": 1, \"b\": -3, \"c\": 2}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "algebra.quadratic_roots",
+              "arguments": {
+                "a": 1,
+                "b": -3,
+                "c": 2
+              }
+            }
+          ],
+          "user_message": "Find the roots of a quadratic equation with coefficients a=1, b=-3, c=2."
+        },
+        {
+          "id": "simple_python_4",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"solve_quadratic_equation\", \"arguments\": {\"a\": 2, \"b\": 6, \"c\": 5}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "solve_quadratic_equation",
+              "arguments": {
+                "a": 2,
+                "b": 6,
+                "c": 5
+              }
+            }
+          ],
+          "user_message": "Solve a quadratic equation where a=2, b=6, and c=5"
+        }
+      ]
+    }
+  },
+  "started_at": "2026-11-28T21:05:07",
+  "overall": {
+    "n": 5,
+    "expects_call_n": 5,
+    "parse_rate": 1.0,
+    "call_correct": 0.8,
+    "strict_correct": 0.8,
+    "avg_calls": 1.0,
+    "abstain_rate_on_irrelevance": NaN
+  },
+  "finished_at": "2026-11-28T21:06:55"
+}

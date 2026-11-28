@@ -7,8 +7,9 @@ a hard-negative miner, and a preference-pair generator. The result is a small QL
 post-training pipeline (SFT → DPO) that measurably reduces the four failure modes that
 dominate tool calling.
 
-> Status: **early development**. Data construction and the verifier are being implemented;
-> no benchmark results are claimed yet.
+> Status: **early development**. The verifier and evaluation harness are implemented and the
+> base model has a measured baseline (see `docs/BASELINE.md`); data construction and training
+> are in progress. No fine-tuning results are claimed yet.
 
 ---
 
@@ -178,11 +179,12 @@ docs/         data card, experiment report, model card
 | Repo scaffold, protocol docs | done |
 | Verifier: four-level verdict, error taxonomy, schema normalisation | done |
 | Preference-pair construction (margin + length guard) | done |
+| BFCL v4 adapter + baseline sweep (200 cases) | done |
 | Data normalisation, dedup, tool-family split | in progress |
 | Robustness augmentation | planned |
 | SFT baseline (clean vs robustness) | planned |
 | Verifier-ranked DPO | planned |
-| BFCL v4 + OOD evaluation | planned |
+| OOD tool-family evaluation | planned |
 
 ## Relation to prior work
 
