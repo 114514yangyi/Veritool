@@ -180,9 +180,9 @@ docs/         data card, experiment report, model card
 | Verifier: four-level verdict, error taxonomy, schema normalisation | done |
 | Preference-pair construction (margin + length guard) | done |
 | BFCL v4 adapter + baseline sweep (200 cases) | done |
-| Data normalisation, dedup, tool-family split | in progress |
-| Robustness augmentation | planned |
-| SFT baseline (clean vs robustness) | planned |
+| Data pipeline: adapt, dedup, tool-family split, augmentation | done |
+| Robustness augmentation | done |
+| SFT baseline (clean vs robustness) | in progress |
 | Verifier-ranked DPO | planned |
 | OOD tool-family evaluation | planned |
 
