@@ -176,8 +176,9 @@ docs/         data card, experiment report, model card
 | Component | State |
 |---|---|
 | Repo scaffold, protocol docs | done |
+| Verifier: four-level verdict, error taxonomy, schema normalisation | done |
+| Preference-pair construction (margin + length guard) | done |
 | Data normalisation, dedup, tool-family split | in progress |
-| Verifier + error taxonomy | in progress |
 | Robustness augmentation | planned |
 | SFT baseline (clean vs robustness) | planned |
 | Verifier-ranked DPO | planned |
