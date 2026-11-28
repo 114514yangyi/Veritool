@@ -67,6 +67,7 @@ def run(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model-path", default="/data/huyang/models/Qwen3-4B-Instruct-2507")
+    parser.add_argument("--adapter-path", default=None)
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--category", default="simple_python", choices=sorted(SINGLE_TURN_CATEGORIES) + ["all"])
     parser.add_argument("--limit", type=int, default=50)
@@ -77,7 +78,9 @@ def main() -> None:
     args = parser.parse_args()
 
     categories = sorted(SINGLE_TURN_CATEGORIES) if args.category == "all" else [args.category]
-    model = LocalChatModel(args.model_path, device=args.device, max_new_tokens=args.max_new_tokens)
+    model = LocalChatModel(
+        args.model_path, device=args.device, max_new_tokens=args.max_new_tokens, adapter_path=args.adapter_path
+    )
     run(model, categories, args.limit, args.batch_size, args.out, args.offset)
 
 

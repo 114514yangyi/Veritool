@@ -25,8 +25,10 @@ class LocalChatModel:
         device: str = "cuda:0",
         dtype: torch.dtype = torch.bfloat16,
         max_new_tokens: int = 256,
+        adapter_path: str | None = None,
     ) -> None:
         self.model_path = model_path
+        self.adapter_path = adapter_path
         self.device = device
         self.max_new_tokens = max_new_tokens
         self.tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
@@ -36,6 +38,10 @@ class LocalChatModel:
         self.model = AutoModelForCausalLM.from_pretrained(
             model_path, dtype=dtype, device_map={"": device}, trust_remote_code=True
         )
+        if adapter_path:
+            from peft import PeftModel
+
+            self.model = PeftModel.from_pretrained(self.model, adapter_path)
         self.model.eval()
         self._supports_tools = "tools" in (self.tokenizer.chat_template or "")
 
@@ -73,6 +79,7 @@ class LocalChatModel:
     def metadata(self) -> dict[str, Any]:
         return {
             "model_path": self.model_path,
+            "adapter_path": self.adapter_path,
             "device": self.device,
             "max_new_tokens": self.max_new_tokens,
             "chat_template_has_tools": self._supports_tools,

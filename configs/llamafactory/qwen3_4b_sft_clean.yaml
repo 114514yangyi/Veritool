@@ -1,0 +1,43 @@
+### Model
+model_name_or_path: /data/huyang/models/Qwen3-4B-Instruct-2507
+trust_remote_code: true
+
+### Method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target: all
+quantization_bit: 4
+quantization_method: bnb
+template: qwen3_nothink
+flash_attn: disabled
+
+### Dataset
+dataset_dir: /data/huyang/interviewProject/data/sft/clean
+dataset: sft_train
+cutoff_len: 1536
+preprocessing_num_workers: 8
+overwrite_cache: true
+
+### Output
+output_dir: /data/huyang/interviewProject/experiments/sft_clean_3k
+logging_steps: 10
+save_steps: 500
+save_total_limit: 1
+plot_loss: true
+overwrite_output_dir: true
+report_to: none
+
+### Train
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+learning_rate: 1.0e-4
+num_train_epochs: 1.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+bf16: true
+gradient_checkpointing: false  # transformers 5.17 + llamafactory 0.9.6 API mismatch
+ddp_timeout: 180000000
