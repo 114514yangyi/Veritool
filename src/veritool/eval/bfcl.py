@@ -141,25 +141,74 @@ def values_match(actual: Any, acceptable: list[Any]) -> bool:
     return False
 
 
-def match_one_call(call: dict[str, Any], expected: dict[str, dict[str, list[Any]]]) -> tuple[bool, bool, list[str]]:
-    """Return (matched, strict, problems) for one expected function entry."""
+FAILURE_KINDS = (
+    "no_call",
+    "spurious_call",
+    "wrong_tool",
+    "missing_argument",
+    "wrong_value",
+    "extra_arguments",
+    "partial",
+)
+
+
+@dataclass
+class CallComparison:
+    matched: bool
+    strict: bool
+    kinds: list[str]
+    messages: list[str]
+
+
+def compare_call(call: dict[str, Any], expected: dict[str, dict[str, list[Any]]]) -> CallComparison:
+    """Compare one call to one expected function entry, with structured failure reasons.
+
+    `matched` tolerates extra arguments (they are a cleanliness problem, not a wrong answer);
+    `strict` does not. Keeping the two apart is what lets the report separate "answered the
+    wrong thing" from "answered the right thing with junk attached".
+    """
     name = call.get("name", "")
     if name not in expected:
-        return False, False, [f"expected {sorted(expected)} got {name!r}"]
+        return CallComparison(False, False, ["wrong_tool"], [f"expected {sorted(expected)} got {name!r}"])
+
     accepted = expected[name]
     args = call.get("arguments") or {}
-    problems: list[str] = []
+    kinds: list[str] = []
+    messages: list[str] = []
+
     for param, acceptable in accepted.items():
         # BFCL's convention: an empty string in the acceptable list means the argument may
         # be omitted entirely.
         optional = any(v == "" for v in acceptable)
         if param not in args:
             if not optional:
-                problems.append(f"missing {param}")
+                kinds.append("missing_argument")
+                messages.append(f"missing {param}")
         elif not values_match(args[param], list(acceptable)):
-            problems.append(f"{param}={args[param]!r} not in {acceptable}")
-    extra = [k for k in args if k not in accepted]
-    return (not problems), (not problems and not extra), problems + ([f"extra {extra}"] if extra else [])
+            kinds.append("wrong_value")
+            messages.append(f"{param}={args[param]!r} not in {acceptable}")
+
+    extra = [key for key in args if key not in accepted]
+    if extra:
+        kinds.append("extra_arguments")
+        messages.append(f"extra {extra}")
+
+    hard = {"wrong_tool", "missing_argument", "wrong_value"}
+    matched = not (set(kinds) & hard)
+    return CallComparison(matched, matched and not kinds, kinds, messages)
+
+
+def match_one_call(call: dict[str, Any], expected: dict[str, dict[str, list[Any]]]) -> tuple[bool, bool, list[str]]:
+    """Return (matched, strict, problems) for one expected function entry."""
+    comparison = compare_call(call, expected)
+    return comparison.matched, comparison.strict, comparison.messages
+
+
+def _worst_kind(kinds: list[str]) -> str:
+    for kind in FAILURE_KINDS:
+        if kind in kinds:
+            return kind
+    return "ok"
 
 
 def score_case(case: Case, calls: list[dict[str, Any]]) -> dict[str, Any]:
@@ -173,6 +222,8 @@ def score_case(case: Case, calls: list[dict[str, Any]]) -> dict[str, Any]:
             "n_calls": len(calls),
             "call_correct": correct,
             "strict_correct": correct,
+            "failure_kind": "ok" if correct else "spurious_call",
+            "failure_kinds": [] if correct else ["spurious_call"],
             "problems": [] if correct else [f"called {[c.get('name') for c in calls]} when no tool applies"],
         }
 
@@ -184,39 +235,52 @@ def score_case(case: Case, calls: list[dict[str, Any]]) -> dict[str, Any]:
             "n_calls": 0,
             "call_correct": False,
             "strict_correct": False,
+            "failure_kind": "no_call",
+            "failure_kinds": ["no_call"],
             "problems": ["no tool call produced"],
         }
 
     expected_list: list[dict[str, dict[str, list[Any]]]] = case.ground_truth or []
     used: set[int] = set()
     problems: list[str] = []
-    matched_all = True
+    kinds: list[str] = []
+    matched_count = 0
     strict_all = True
 
     for expected in expected_list:
-        best: tuple[int, bool, bool, list[str]] | None = None
-        worst_issues: list[str] = []
-        worst_penalty = 10**6
+        best: tuple[int, CallComparison] | None = None
+        closest: CallComparison | None = None
+        closest_penalty = 10**6
         for idx, call in enumerate(calls):
             if idx in used:
                 continue
-            matched, strict, issues = match_one_call(call, expected)
-            if matched:
-                best = (idx, matched, strict, issues)
+            comparison = compare_call(call, expected)
+            if comparison.matched:
+                best = (idx, comparison)
                 break
-            if len(issues) < worst_penalty:
-                worst_penalty = len(issues)
-                worst_issues = issues
+            if len(comparison.messages) < closest_penalty:
+                closest_penalty = len(comparison.messages)
+                closest = comparison
         if best is None:
-            matched_all = False
-            strict_all = False
-            problems.append(
-                f"no call matched {list(expected)}; closest attempt: {worst_issues}"
-            )
+            if closest is not None:
+                kinds.extend(closest.kinds)
+                problems.append(f"no call matched {list(expected)}; closest attempt: {closest.messages}")
+            else:
+                # No unused call is left for this expected entry: the case is partial, not a
+                # total failure to call, and labelling it "no_call" would hide that.
+                problems.append(f"no call left for {list(expected)}")
             continue
         used.add(best[0])
-        if not best[2]:
+        matched_count += 1
+        kinds.extend(best[1].kinds)
+        if not best[1].strict:
             strict_all = False
+
+    matched_all = matched_count == len(expected_list)
+    if not matched_all and matched_count > 0:
+        kinds.append("partial")
+    if matched_all and not strict_all and not kinds:
+        kinds.append("extra_arguments")
 
     return {
         "id": case.id,
@@ -224,7 +288,9 @@ def score_case(case: Case, calls: list[dict[str, Any]]) -> dict[str, Any]:
         "parsed": True,
         "n_calls": len(calls),
         "call_correct": matched_all,
-        "strict_correct": strict_all,
+        "strict_correct": matched_all and strict_all,
+        "failure_kind": "ok" if matched_all and strict_all else _worst_kind(kinds),
+        "failure_kinds": sorted(set(kinds)),
         "problems": problems,
     }
 

@@ -62,6 +62,41 @@ def test_loader_reads_pinned_bfcl_data():
     assert cases[0].tools and cases[0].user_message
 
 
+def test_failure_kinds_are_structured():
+    gt = [{"f": {"a": [1], "b": ["x"]}}]
+    cases = {
+        "no_call": [],
+        "wrong_tool": [{"name": "g", "arguments": {"a": 1}}],
+        "missing_argument": [{"name": "f", "arguments": {"a": 1}}],
+        "wrong_value": [{"name": "f", "arguments": {"a": 9, "b": "x"}}],
+        "extra_arguments": [{"name": "f", "arguments": {"a": 1, "b": "x", "junk": 2}}],
+    }
+    expected = {
+        "no_call": "no_call",
+        "wrong_tool": "wrong_tool",
+        "missing_argument": "missing_argument",
+        "wrong_value": "wrong_value",
+        "extra_arguments": "extra_arguments",
+    }
+    for name, calls in cases.items():
+        row = score_case(_case(gt), calls)
+        assert row["failure_kind"] == expected[name], (name, row["failure_kind"])
+
+
+def test_partial_parallel_case_is_labelled():
+    gt = [{"a": {"x": [1]}}, {"b": {"y": [2]}}]
+    row = score_case(_case(gt), [{"name": "a", "arguments": {"x": 1}}])
+    assert row["call_correct"] is False
+    assert row["failure_kind"] == "partial"
+
+
+def test_correct_case_is_labelled_ok():
+    gt = [{"f": {"a": [1]}}]
+    row = score_case(_case(gt), [{"name": "f", "arguments": {"a": 1}}])
+    assert row["failure_kind"] == "ok"
+    assert row["failure_kinds"] == []
+
+
 def test_aggregate_reports_abstention_separately():
     rows = [
         {"expects_call": True, "parsed": True, "call_correct": 1, "strict_correct": 1, "n_calls": 1},
