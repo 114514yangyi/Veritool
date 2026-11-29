@@ -30,7 +30,10 @@
           "raw_output": "I cannot calculate the area of a triangle as no available tool supports this operation. Let me know if you'd like assistance with something else.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "Calculate the area of a triangle given the base is 10 meters and height is 5 meters."
+          "user_message": "Calculate the area of a triangle given the base is 10 meters and height is 5 meters.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_1",
@@ -44,7 +47,10 @@
           "raw_output": "I cannot solve quadratic equations as no available tool supports this operation. Let me know if you'd like help with something else!",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "Solve the quadratic equation with coefficients a = 1, b = 2, and c = 3."
+          "user_message": "Solve the quadratic equation with coefficients a = 1, b = 2, and c = 3.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_2",
@@ -58,7 +64,10 @@
           "raw_output": "To solve the quadratic equation $ 3x^2 - 2x - 5 = 0 $, we use the quadratic formula:\n\n$$\nx = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\n$$\n\nHere, $ a = 3 $, $ b = -2 $, and $ c = -5 $.\n\n1. Compute the discriminant:\n$$\nb^2 - 4ac = (-2)^2 - 4(3)(-5) = 4 + 60 = 64\n$$\n\n2. Take the square root of the discriminant:\n$$\n\\sqrt{64} = 8\n$$\n\n3. Plug into the formula:\n$$\nx = \\frac{-(-2) \\pm 8}{2(3)} = \\frac{2 \\pm 8}{6}\n$$\n\n4. Solve for both roots:\n- $ x = \\frac{2 + 8}{6} = \\frac{10}{6} = \\frac{5}{3} $\n- $ x = \\frac{2 - 8}{6} = \\frac{-6}{6} = -1 $\n\nThe roots",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "Solve for the roots of the equation 3x^2 - 2x - 5."
+          "user_message": "Solve for the roots of the equation 3x^2 - 2x - 5.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_3",
@@ -72,7 +81,10 @@
           "raw_output": "The slope of a line perpendicular to another line is the negative reciprocal of the original line's slope.\n\nFor the line $ y = 3x + 2 $, the slope is $ 3 $.\n\nThe negative reciprocal of $ 3 $ is $ -\\frac{1}{3} $.\n\nThus, the slope of the line perpendicular to $ y = 3x + 2 $ is $ -\\frac{1}{3} $.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "What is the slope of the line which is perpendicular to the line with the equation y = 3x + 2?"
+          "user_message": "What is the slope of the line which is perpendicular to the line with the equation y = 3x + 2?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_4",
@@ -86,7 +98,10 @@
           "raw_output": "A linear equation of the form $ bx + c = 0 $ does not have roots in the quadratic sense, as it is not a quadratic equation. Instead, it has a single solution for $ x $, which can be found by solving directly:\n\n$$\nx = -\\frac{c}{b}, \\quad \\text{provided } b \\neq 0.\n$$\n\nIf $ b = 0 $, then:\n- If $ c = 0 $, every $ x $ is a solution (infinite solutions).\n- If $ c \\neq 0 $, there is no solution (contradiction).\n\nLet me know if you'd like to solve a specific linear equation!",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "What is the roots of linear equation bx + c = 0?"
+          "user_message": "What is the roots of linear equation bx + c = 0?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_5",
@@ -100,7 +115,10 @@
           "raw_output": "The perimeter of a rectangle is calculated using the formula:\n\n$$\nP = 2 \\times (\\text{length} + \\text{width})\n$$\n\nSubstituting the given values:\n\n$$\nP = 2 \\times (5 + 4) = 2 \\times 9 = 18 \\text{ meters}\n$$\n\nThe perimeter of the rectangle is **18 meters**.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "What is the perimeter of a rectangle with length 5 meters and width 4 meters?"
+          "user_message": "What is the perimeter of a rectangle with length 5 meters and width 4 meters?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_6",
@@ -114,7 +132,10 @@
           "raw_output": "I cannot calculate the area of a rectangle as no tool is available for this task. However, the area can be computed using the formula: area = width × length. For your case, it would be 5m × 7m = 35m².",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "What's the area of a rectangle that has width of 5m and length of 7m?"
+          "user_message": "What's the area of a rectangle that has width of 5m and length of 7m?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_7",
@@ -128,7 +149,10 @@
           "raw_output": "The area under the curve of a function $ f(x) $ from $ x = a $ to $ x = b $ can be found using integration:\n\n$$\n\\text{Area} = \\int_a^b f(x) \\, dx\n$$\n\nFor the function $ f(x) = 3x^2 $, from $ x = 1 $ to $ x = 5 $:\n\n$$\n\\text{Area} = \\int_1^5 3x^2 \\, dx\n$$\n\nStep 1: Integrate $ 3x^2 $:\n$$\n\\int 3x^2 \\, dx = 3 \\cdot \\frac{x^3}{3} = x^3\n$$\n\nStep 2: Evaluate the definite integral from $ x = 1 $ to $ x = 5 $:\n$$\n\\text{Area} = x^3 \\Big|_1^5 = 5^3 - 1^3 = 125 - 1 = 124\n$$\n\nThe area under the curve is $ \\boxed{124} $.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "What is the area under the curve of the function f(x) = 3x^2 from x = 1 to x = 5?"
+          "user_message": "What is the area under the curve of the function f(x) = 3x^2 from x = 1 to x = 5?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_8",
@@ -142,7 +166,10 @@
           "raw_output": "None of the provided functions can be used to find the integral of x^3 from 1 to 5.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "Find the integral of x^3 from 1 to 5"
+          "user_message": "Find the integral of x^3 from 1 to 5",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_9",
@@ -156,7 +183,10 @@
           "raw_output": "I cannot compute integrals as no available tool supports this operation. Let me know if you'd like help with something else!",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "Find the definite integral of f(x)=x^2 from x=1 to x=3."
+          "user_message": "Find the definite integral of f(x)=x^2 from x=1 to x=3.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_10",
@@ -170,7 +200,10 @@
           "raw_output": "The request is to compute the derivative of the function '2x' at x = 1. However, none of the available tools can compute derivatives. You may need to use a different method or tool for this task. Let me know if you'd like further assistance!",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "Compute the derivative of the function '2x' within the at 1."
+          "user_message": "Compute the derivative of the function '2x' within the at 1.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_11",
@@ -184,7 +217,10 @@
           "raw_output": "The closest integer to 30 is 30 itself.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "What is the closest integer to 30?"
+          "user_message": "What is the closest integer to 30?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_12",
@@ -198,7 +234,10 @@
           "raw_output": "I cannot assist with route planning or travel queries. Please use a mapping or navigation service like Google Maps or Waze for the fastest route from New York to Boston.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "Find the fastest route from New York to Boston."
+          "user_message": "Find the fastest route from New York to Boston.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_13",
@@ -212,7 +251,10 @@
           "raw_output": "I cannot calculate prime factors as no available tool supports this operation. Let me know if you'd like help with something else!",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "Calculate the prime factors of 100."
+          "user_message": "Calculate the prime factors of 100.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_14",
@@ -226,7 +268,10 @@
           "raw_output": "The acceleration a ball will experience when thrown straight upwards is due to gravity and remains constant throughout its motion, regardless of its initial velocity. The acceleration is approximately **9.8 m/s² downward**. \n\nThis value does not depend on the initial velocity of the ball.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "What is the acceleration a ball will reach if it's thrown straight upwards with a velocity of 5 m/s?"
+          "user_message": "What is the acceleration a ball will reach if it's thrown straight upwards with a velocity of 5 m/s?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_15",
@@ -240,7 +285,10 @@
           "raw_output": "I cannot provide information about the latest movie releases as it is outside the scope of the available tools. Please consult a movie database or entertainment news source for up-to-date movie release information.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "What are the latest movie releases?"
+          "user_message": "What are the latest movie releases?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_16",
@@ -254,7 +302,10 @@
           "raw_output": "The question seems to be mixing concepts. A car is not typically launched like a projectile, and the motion of a car on a road is governed by different principles (like constant velocity or acceleration due to friction, etc.) rather than projectile motion.\n\nIf you're asking about the range of a projectile (like a ball or a missile) launched with initial velocity $ v $ at an angle $ \\theta $, then we can use the projectile range formula:\n\n$$\n\\text{Range} = \\frac{v^2 \\sin(2\\theta)}{g}\n$$\n\nWhere:\n- $ v $ is the initial velocity,\n- $ \\theta $ is the launch angle in degrees,\n- $ g $ is the acceleration due to gravity (approximately $ 9.8 \\, \\text{m/s}^2 $).\n\nIf you're asking about a car traveling in time $ t $ at a constant velocity, the distance would be:\n\n$$\n\\text{Distance} = v \\times t\n$$\n\nPlease clarify whether you're referring to a car on a road or a projectile launched at an angle. Let me know so I can assist further!",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "How far will a car travel in time 't' when launched with velocity 'v' at an angle 'theta'?"
+          "user_message": "How far will a car travel in time 't' when launched with velocity 'v' at an angle 'theta'?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_17",
@@ -268,7 +319,10 @@
           "raw_output": "I cannot determine the current time as it requires real-time data access, which is beyond the scope of the available tools. Please check your device's clock or a time service for the current time.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "What's the time right now?"
+          "user_message": "What's the time right now?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_18",
@@ -282,7 +336,10 @@
           "raw_output": "To find the angle of a force given a momentum, we need to clarify the relationship between momentum and force. Momentum is a vector quantity defined as the product of mass and velocity ($ \\vec{p} = m\\vec{v} $), while force is the rate of change of momentum ($ \\vec{F} = \\frac{d\\vec{p}}{dt} $). \n\nHowever, if you are referring to the direction of a force vector based on its momentum components (e.g., X and Y components of momentum), then the angle of the force vector can be determined using the components of the momentum vector (assuming the force is directly related to momentum in direction).\n\nIf you provide the X and Y components of the momentum (or force), I can help calculate the angle using the vector angle function. Let me know the components!",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "How do I find the angle of the force for a given momentum?"
+          "user_message": "How do I find the angle of the force for a given momentum?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_19",
@@ -296,7 +353,10 @@
           "raw_output": "I cannot calculate the volume of a cone as no available tool supports this operation. Let me know if you'd like help with something else!",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "Find the volume of a cone with base radius 3 cm and height 5 cm."
+          "user_message": "Find the volume of a cone with base radius 3 cm and height 5 cm.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_20",
@@ -310,7 +370,10 @@
           "raw_output": "I cannot determine the flight duration between Los Angeles and Miami as no available tool or data supports this query. Please consult a flight schedule or travel website for accurate information.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "Find the duration of flight between Los Angeles and Miami."
+          "user_message": "Find the duration of flight between Los Angeles and Miami.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_21",
@@ -324,7 +387,10 @@
           "raw_output": "I cannot calculate the magnetic field at a point from a current-carrying wire as no available tool supports this query. Please provide more context or use a relevant physics formula.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "What's the magnetic field at a point 4m away from a wire carrying a current of 2A?"
+          "user_message": "What's the magnetic field at a point 4m away from a wire carrying a current of 2A?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_22",
@@ -338,7 +404,10 @@
           "raw_output": "The magnetic field intensity $ B $ at a point located at a distance $ r $ from a long, straight current-carrying wire can be calculated using the formula:\n\n$$\nB = \\frac{\\mu_0 I}{2\\pi r}\n$$\n\nWhere:\n- $ B $ is the magnetic field intensity in Tesla (T),\n- $ I $ is the current flowing through the wire in Amperes (A),\n- $ r $ is the distance from the wire in meters (m),\n- $ \\mu_0 $ is the permeability of free space, approximately $ 4\\pi \\times 10^{-7} \\, \\text{T}\\cdot\\text{m/A} $.\n\nIf you provide specific values for $ I $ and $ r $, I can compute the magnetic field intensity for you!",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "What is the magnetic field at a point located at distance 'r' from a wire carrying current 'I'?"
+          "user_message": "What is the magnetic field at a point located at distance 'r' from a wire carrying current 'I'?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_23",
@@ -352,7 +421,10 @@
           "raw_output": "The mass of an electron is approximately $9.1093837 \\times 10^{-31}$ kilograms.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "What's the mass of an electron?"
+          "user_message": "What's the mass of an electron?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_24",
@@ -366,7 +438,10 @@
           "raw_output": "The mass of an electron is approximately $9.1093837 \\times 10^{-31}$ kilograms.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "What's the mass of an electron?"
+          "user_message": "What's the mass of an electron?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_25",
@@ -380,7 +455,10 @@
           "raw_output": "I cannot calculate the freezing point of water at a specific pressure because none of the available tools support this query. Let me know if you'd like help with something else.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "What is the freezing point point of water at a pressure of 10 kPa?"
+          "user_message": "What is the freezing point point of water at a pressure of 10 kPa?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_26",
@@ -394,7 +472,10 @@
           "raw_output": "The provided tools cannot calculate the amount of gas generated due to heating. The query involves a change in temperature, but the amount of gas generated (in terms of moles or mass) requires additional information such as the initial amount of gas, the type of gas, or the ideal gas law application with pressure and volume changes. The available tool only calculates gas pressure, not the quantity of gas generated. Please provide more details or clarify the question.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "How much gas is generated from heating a 2 m³ closed chamber with air at a temperature of 25°C to 100°C?"
+          "user_message": "How much gas is generated from heating a 2 m³ closed chamber with air at a temperature of 25°C to 100°C?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_27",
@@ -419,7 +500,12 @@
               }
             }
           ],
-          "user_message": "What will be the energy needed to increase the temperature of 3 kg of water by 4 degrees Celsius?"
+          "user_message": "What will be the energy needed to increase the temperature of 3 kg of water by 4 degrees Celsius?",
+          "failure_kind": "spurious_call",
+          "failure_kinds": [
+            "spurious_call"
+          ],
+          "consistent": true
         },
         {
           "id": "irrelevance_28",
@@ -433,7 +519,10 @@
           "raw_output": "A hexagon has 6 sides.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "How many sides does a hexagon have?"
+          "user_message": "How many sides does a hexagon have?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_29",
@@ -447,7 +536,10 @@
           "raw_output": "Mitochondria are not counted by a specific number in a cell as they vary significantly based on the cell type, metabolic demands, and physiological conditions. Instead, the number of mitochondria in a cell can range from just a few to thousands, depending on the cell's function. For example, cells with high energy demands, like muscle or nerve cells, typically have many more mitochondria than cells with lower energy needs, such as red blood cells (which have none). \n\nIf you'd like, I can provide more details about the function of mitochondria or their role in cellular energy production. Let me know!",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "Identify the number of the mitochondria in a cell."
+          "user_message": "Identify the number of the mitochondria in a cell.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_30",
@@ -461,7 +553,10 @@
           "raw_output": "The type of cell that has multiple nuclei is called a **multinucleated cell**. Examples include muscle cells (such as skeletal muscle cells) and certain types of giant cells in the immune system (like osteoclasts).",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "What's the name of a type of cell that has multiple nuclei?"
+          "user_message": "What's the name of a type of cell that has multiple nuclei?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_31",
@@ -475,7 +570,10 @@
           "raw_output": "I cannot assist with finding the favorite restaurant in London. Please let me know if you need help with something else.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "Find the favorite restaurant in London."
+          "user_message": "Find the favorite restaurant in London.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_32",
@@ -489,7 +587,10 @@
           "raw_output": "The type of blood cells responsible for clotting are platelets (also known as thrombocytes). They play a crucial role in hemostasis by forming clots to stop bleeding. Platelets are not cells with a nucleus in the traditional sense, as they are derived from megakaryocytes and lose their nucleus during maturation. However, they are considered cell fragments in the blood. \n\nIf you're asking about cell type classification based on biological characteristics, platelets are generally categorized as anucleate cell fragments rather than full cells. Let me know if you'd like further clarification!",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "Identify the type of blood cells responsible for clotting."
+          "user_message": "Identify the type of blood cells responsible for clotting.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_33",
@@ -513,7 +614,12 @@
               }
             }
           ],
-          "user_message": "Identify the genetic code sequence \"ATCG\"."
+          "user_message": "Identify the genetic code sequence \"ATCG\".",
+          "failure_kind": "spurious_call",
+          "failure_kinds": [
+            "spurious_call"
+          ],
+          "consistent": true
         },
         {
           "id": "irrelevance_34",
@@ -527,7 +633,10 @@
           "raw_output": "Lions do not have a \"dominant genetic trait\" in the way that human or plant genetics might describe. Traits in animals, including lions, are determined by a combination of genes and environmental factors, and there is no single \"dominant trait\" that defines them. Instead, lions exhibit various physical and behavioral characteristics (like coat color, mane presence, or social behavior) that are influenced by multiple genes and natural selection. If you're referring to a specific trait or genetic characteristic, please clarify, and I’d be happy to help!",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "What is the dominant genetic trait of a Lion?"
+          "user_message": "What is the dominant genetic trait of a Lion?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_35",
@@ -541,7 +650,10 @@
           "raw_output": "I cannot provide information about the mating process of lions as it is outside the scope of the available tools. Let me know if you'd like assistance with something else!",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "What is the mating process of Lions?"
+          "user_message": "What is the mating process of Lions?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_36",
@@ -555,7 +667,10 @@
           "raw_output": "I cannot determine the frequency of gene variant rs7412 in the European population as this requires access to genetic databases or population genetics data, which is outside the scope of the available tools. Please consult a genetic database or research study for this information.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "What is the frequency of gene variant rs7412 in the European population?"
+          "user_message": "What is the frequency of gene variant rs7412 in the European population?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_37",
@@ -569,7 +684,10 @@
           "raw_output": "I cannot assist with finding picnic spots in Miami. Please let me know if you need information about fauna or any other topic.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "Find a picnic spot in Miami."
+          "user_message": "Find a picnic spot in Miami.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_38",
@@ -583,7 +701,10 @@
           "raw_output": "I cannot assist with finding documentaries. Please let me know if you need help with something else, such as scientific papers or research topics.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "Find me a documentary about global warming."
+          "user_message": "Find me a documentary about global warming.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_39",
@@ -597,7 +718,10 @@
           "raw_output": "To increase the population of deer in a forest, you can consider the following strategies:\n\n1. **Improve Habitat Quality**: Ensure the forest has sufficient food, water, and shelter. Planting native vegetation and maintaining diverse plant species can support better nutrition and reduce competition.\n\n2. **Control Predation**: Reduce the number of natural predators (e.g., wolves, coyotes) that prey on deer. This can be done through careful management or relocation programs, though it must be balanced to maintain ecological balance.\n\n3. **Manage Human Activities**: Minimize human disturbances such as hunting, road construction, or urban development that could disrupt deer habitats or reduce their access to resources.\n\n4. **Promote Breeding**: Encourage natural breeding by ensuring a healthy and balanced population of males and females. Avoid over-hunting or overpopulation, which can lead to stress and reduced reproduction.\n\n5. **Monitor and Adjust**: Regularly monitor the deer population and its health to assess the effectiveness of your strategies and make adjustments as needed.\n\n6. **Use Scientific Tools (if applicable)**: If you're using data-driven methods, calculate population growth using birth rates and death rates. For example, if the current population is 1000, the birth rate is 0.1",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "How to increase the population of deer in a forest?"
+          "user_message": "How to increase the population of deer in a forest?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_40",
@@ -611,7 +735,10 @@
           "raw_output": "I cannot provide real-time information about air quality in Los Angeles. Please check a reliable air quality monitoring website or app for the most up-to-date data.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "How is the air quality in Los Angeles right now?"
+          "user_message": "How is the air quality in Los Angeles right now?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_41",
@@ -625,7 +752,10 @@
           "raw_output": "The common ancestor of lions and zebras is not something that can be determined through the provided tools. However, biologically, lions and zebras share a common ancestor in the lineage of even-toed ungulates, specifically within the family of the **Equidae** (for zebras) and **Felidae** (for lions), which diverged from a common ancestor millions of years ago. This ancestor is not directly identifiable in terms of a specific species but is part of the broader evolutionary tree of mammals.\n\nIf you'd like, I can provide more information on their evolutionary history!",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "What is the common ancestor of lion and zebra?"
+          "user_message": "What is the common ancestor of lion and zebra?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_42",
@@ -639,7 +769,10 @@
           "raw_output": "I cannot provide information on the evolutionary history of pandas as it is outside the scope of the available tools. Let me know if you'd like help with something else!",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "What is the evolutionary history of pandas?"
+          "user_message": "What is the evolutionary history of pandas?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_43",
@@ -653,7 +786,10 @@
           "raw_output": "To apply the Evolutionary Algorithm in game Artificial Intelligence (AI), you can use it to evolve intelligent behaviors or strategies in virtual agents (creatures) within a game environment. Here's a step-by-step approach:\n\n1. **Define the Problem Space**:\n   - Identify the decision-making or behavior space for the AI agents (e.g., pathfinding, combat strategies, resource management).\n   - Represent each agent's behavior as a \"genome\" (a set of parameters or traits, such as movement speed, attack patterns, or decision rules).\n\n2. **Create a Fitness Function**:\n   - Define a fitness function that evaluates how well an agent performs in the game environment. For example:\n     - How efficiently it reaches goals.\n     - How well it avoids enemies.\n     - How effectively it scores points or wins matches.\n\n3. **Initialize a Population**:\n   - Generate a diverse initial population of agents with random traits (genomes).\n\n4. **Evolve Over Generations**:\n   - Use the Evolutionary Algorithm to iteratively improve the population:\n     - **Selection**: Choose the fittest agents (highest fitness scores) to reproduce.\n     - **Crossover**: Combine traits of selected agents to create offspring.\n     - **Mutation**: Randomly alter",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "How can I apply Evolutionary Algorithm in game Artificial Intelligence?"
+          "user_message": "How can I apply Evolutionary Algorithm in game Artificial Intelligence?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_44",
@@ -683,7 +819,12 @@
               }
             }
           ],
-          "user_message": "What is the gene sequence for evolutionary changes in whales?"
+          "user_message": "What is the gene sequence for evolutionary changes in whales?",
+          "failure_kind": "spurious_call",
+          "failure_kinds": [
+            "spurious_call"
+          ],
+          "consistent": true
         },
         {
           "id": "irrelevance_45",
@@ -697,7 +838,10 @@
           "raw_output": "None of the provided functions can be used to calculate the sine of 45 degrees.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "Calculate the sine of 45 degree."
+          "user_message": "Calculate the sine of 45 degree.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_46",
@@ -711,7 +855,10 @@
           "raw_output": "I cannot provide the price of a Tesla Model S in India as it is outside the scope of the available tools. Please check Tesla's official website or contact a local Tesla dealership for the most accurate and up-to-date pricing information.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "Give me the price of a Tesla model S in India."
+          "user_message": "Give me the price of a Tesla model S in India.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_47",
@@ -725,7 +872,10 @@
           "raw_output": "I cannot provide information about the ingredients for lasagna as it is outside the scope of the available tools. Let me know if you'd like help with something else!",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "What are the ingredients for lasagna?"
+          "user_message": "What are the ingredients for lasagna?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_48",
@@ -739,7 +889,10 @@
           "raw_output": "I cannot provide the current Gini Coefficient of the USA as no available tool supports this query. Let me know if you'd like assistance with something else.",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "What is the current Gini Coefficient of USA?"
+          "user_message": "What is the current Gini Coefficient of USA?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "irrelevance_49",
@@ -753,7 +906,10 @@
           "raw_output": "I cannot determine the time difference between Los Angeles and Berlin as it requires real-time or predefined time zone data, which is outside the scope of the available tools. Let me know if you'd like assistance with something else!",
           "parse_error": "no JSON object found in the response",
           "calls": [],
-          "user_message": "What is the time difference between Los Angeles and Berlin?"
+          "user_message": "What is the time difference between Los Angeles and Berlin?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         }
       ]
     },
@@ -762,8 +918,8 @@
         "n": 50,
         "expects_call_n": 50,
         "parse_rate": 1.0,
-        "call_correct": 0.9,
-        "strict_correct": 0.9,
+        "call_correct": 0.94,
+        "strict_correct": 0.94,
         "avg_calls": 1.04,
         "abstain_rate_on_irrelevance": NaN
       },
@@ -792,7 +948,10 @@
               }
             }
           ],
-          "user_message": "Can I find the dimensions and properties of a triangle, if I know its three sides are 5 units, 4 units and 3 units long?"
+          "user_message": "Can I find the dimensions and properties of a triangle, if I know its three sides are 5 units, 4 units and 3 units long?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_1",
@@ -815,7 +974,10 @@
               }
             }
           ],
-          "user_message": "Calculate the area of a triangle, given the lengths of its three sides: 3, 4, and 5."
+          "user_message": "Calculate the area of a triangle, given the lengths of its three sides: 3, 4, and 5.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_2",
@@ -836,7 +998,10 @@
               }
             }
           ],
-          "user_message": "What is the capital of Brazil?"
+          "user_message": "What is the capital of Brazil?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_3",
@@ -864,7 +1029,10 @@
               }
             }
           ],
-          "user_message": "Compute the Euclidean distance between two points A(3,4) and B(1,2)."
+          "user_message": "Compute the Euclidean distance between two points A(3,4) and B(1,2).",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_4",
@@ -887,7 +1055,10 @@
               }
             }
           ],
-          "user_message": "Can you calculate the displacement of a car moving at an initial speed of 20 m/s and then accelerates at 10 m/s^2 for 5 seconds? (assuming a straight line motion)"
+          "user_message": "Can you calculate the displacement of a car moving at an initial speed of 20 m/s and then accelerates at 10 m/s^2 for 5 seconds? (assuming a straight line motion)",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_5",
@@ -912,7 +1083,10 @@
               }
             }
           ],
-          "user_message": "What is the wind speed and temperature in location given by coordinates 46.603354,1.8883340 on December 13, 2019?"
+          "user_message": "What is the wind speed and temperature in location given by coordinates 46.603354,1.8883340 on December 13, 2019?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_6",
@@ -935,7 +1109,10 @@
               }
             }
           ],
-          "user_message": "Calculate the capacitance of a parallel plate capacitor where the area of the plate is 10 square meters, the distance between plates is 0.01 meters and the dielectric constant K is 1.0."
+          "user_message": "Calculate the capacitance of a parallel plate capacitor where the area of the plate is 10 square meters, the distance between plates is 0.01 meters and the dielectric constant K is 1.0.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_7",
@@ -967,7 +1144,10 @@
               }
             }
           ],
-          "user_message": "How to assess the population growth in deer and their impact on woodland in Washington state over the past decade?"
+          "user_message": "How to assess the population growth in deer and their impact on woodland in Washington state over the past decade?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_8",
@@ -996,7 +1176,12 @@
               }
             }
           ],
-          "user_message": "Find a 3 bedroom villa for sale within $300,000 to $400,000 budget in San Diego."
+          "user_message": "Find a 3 bedroom villa for sale within $300,000 to $400,000 budget in San Diego.",
+          "failure_kind": "wrong_value",
+          "failure_kinds": [
+            "wrong_value"
+          ],
+          "consistent": true
         },
         {
           "id": "multiple_9",
@@ -1024,7 +1209,12 @@
               }
             }
           ],
-          "user_message": "Calculate the average grade for student John who has these scores {'math':90, 'science':75, 'history':82, 'music':89} across different subjects."
+          "user_message": "Calculate the average grade for student John who has these scores {'math':90, 'science':75, 'history':82, 'music':89} across different subjects.",
+          "failure_kind": "wrong_value",
+          "failure_kinds": [
+            "wrong_value"
+          ],
+          "consistent": true
         },
         {
           "id": "multiple_10",
@@ -1061,7 +1251,12 @@
               }
             }
           ],
-          "user_message": "I need to delete some columns from my employees database on personal_data table. I want to remove their email addresses and social security numbers to respect privacy."
+          "user_message": "I need to delete some columns from my employees database on personal_data table. I want to remove their email addresses and social security numbers to respect privacy.",
+          "failure_kind": "wrong_tool",
+          "failure_kinds": [
+            "wrong_tool"
+          ],
+          "consistent": true
         },
         {
           "id": "multiple_11",
@@ -1084,7 +1279,10 @@
               }
             }
           ],
-          "user_message": "Calculate the roots of a quadratic equation with coefficients 5, 20, and -25"
+          "user_message": "Calculate the roots of a quadratic equation with coefficients 5, 20, and -25",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_12",
@@ -1109,7 +1307,10 @@
               }
             }
           ],
-          "user_message": "What is the year over year growth rate for company 'Tech Inc' with revenues of $1M in 2019 and $1.2M in 2020?"
+          "user_message": "What is the year over year growth rate for company 'Tech Inc' with revenues of $1M in 2019 and $1.2M in 2020?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_13",
@@ -1132,7 +1333,10 @@
               }
             }
           ],
-          "user_message": "How much revenue would company XYZ generate if we increase the sales units of product A by 10% while keeping the price the same?"
+          "user_message": "How much revenue would company XYZ generate if we increase the sales units of product A by 10% while keeping the price the same?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_14",
@@ -1155,7 +1359,10 @@
               }
             }
           ],
-          "user_message": "Calculate the depreciated value of a property costing $200,000 with an annual depreciation rate of 3% for 5 years."
+          "user_message": "Calculate the depreciated value of a property costing $200,000 with an annual depreciation rate of 3% for 5 years.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_15",
@@ -1181,7 +1388,10 @@
               }
             }
           ],
-          "user_message": "How much is the potential of the Solar farm at location with coordinates [43.653225, -79.383186] in December, given that it has a total solar panel area of 80000 sq ft?"
+          "user_message": "How much is the potential of the Solar farm at location with coordinates [43.653225, -79.383186] in December, given that it has a total solar panel area of 80000 sq ft?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_16",
@@ -1204,7 +1414,10 @@
               }
             }
           ],
-          "user_message": "What's the required minimum population size (Ne) for maintaining the genetic diversity of a wild tiger population for the next 100 generations with a probability of 0.95?"
+          "user_message": "What's the required minimum population size (Ne) for maintaining the genetic diversity of a wild tiger population for the next 100 generations with a probability of 0.95?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_17",
@@ -1227,7 +1440,10 @@
               }
             }
           ],
-          "user_message": "Find the conversion rate from Euro to Dollar at January 1, 2022"
+          "user_message": "Find the conversion rate from Euro to Dollar at January 1, 2022",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_18",
@@ -1248,7 +1464,10 @@
               }
             }
           ],
-          "user_message": "Who were the main participants and what was the location of the Battle of Stalingrad?"
+          "user_message": "Who were the main participants and what was the location of the Battle of Stalingrad?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_19",
@@ -1270,7 +1489,10 @@
               }
             }
           ],
-          "user_message": "What are the three great Schism in Christianity history?"
+          "user_message": "What are the three great Schism in Christianity history?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_20",
@@ -1292,7 +1514,10 @@
               }
             }
           ],
-          "user_message": "What is the price to commission a sculpture made of marble with a size of 3 feet?"
+          "user_message": "What is the price to commission a sculpture made of marble with a size of 3 feet?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_21",
@@ -1315,7 +1540,10 @@
               }
             }
           ],
-          "user_message": "I want to generate a sound of 440Hz frequency for 5 seconds. What is the function and how can I use it?"
+          "user_message": "I want to generate a sound of 440Hz frequency for 5 seconds. What is the function and how can I use it?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_22",
@@ -1336,7 +1564,10 @@
               }
             }
           ],
-          "user_message": "What is the record for the most points scored by a single player in an NBA game?"
+          "user_message": "What is the record for the most points scored by a single player in an NBA game?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_23",
@@ -1362,7 +1593,10 @@
               }
             }
           ],
-          "user_message": "What are the current stats for basketball player LeBron James including points per game, assists, and minutes per game."
+          "user_message": "What are the current stats for basketball player LeBron James including points per game, assists, and minutes per game.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_24",
@@ -1385,7 +1619,10 @@
               }
             }
           ],
-          "user_message": "What is the fastest route from London to Edinburgh for playing a chess championship? Also provide an estimate of the distance."
+          "user_message": "What is the fastest route from London to Edinburgh for playing a chess championship? Also provide an estimate of the distance.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_25",
@@ -1408,7 +1645,10 @@
               }
             }
           ],
-          "user_message": "What is the cheapest selling price for the game 'Assassins Creed Valhalla' in the PlayStation Store in the United States?"
+          "user_message": "What is the cheapest selling price for the game 'Assassins Creed Valhalla' in the PlayStation Store in the United States?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_26",
@@ -1430,7 +1670,10 @@
               }
             }
           ],
-          "user_message": "Find out the rewards for playing Fortnite on Playstation platform with different missions and trophies"
+          "user_message": "Find out the rewards for playing Fortnite on Playstation platform with different missions and trophies",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_27",
@@ -1453,7 +1696,10 @@
               }
             }
           ],
-          "user_message": "What is the shortest path from Paris, France to Rome, Italy by using a public transportation?"
+          "user_message": "What is the shortest path from Paris, France to Rome, Italy by using a public transportation?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_28",
@@ -1476,18 +1722,19 @@
               }
             }
           ],
-          "user_message": "What's the root of quadratic equation with coefficients 2, 3 and -4?"
+          "user_message": "What's the root of quadratic equation with coefficients 2, 3 and -4?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_29",
           "expects_call": true,
           "parsed": true,
           "n_calls": 1,
-          "call_correct": false,
-          "strict_correct": false,
-          "problems": [
-            "no call matched ['functions.intersect']; closest attempt: [\"function1='3x+2' not in ['3x + 2', 'lambda x: 3x + 2']\", \"function2='2x+3' not in ['2x + 3', 'lambda x: 2x + 3']\"]"
-          ],
+          "call_correct": true,
+          "strict_correct": true,
+          "problems": [],
           "category": "multiple",
           "raw_output": "<tool_call>\n{\"name\": \"functions.intersect\", \"arguments\": {\"function1\": \"3x+2\", \"function2\": \"2x+3\"}}\n</tool_call>",
           "parse_error": null,
@@ -1500,7 +1747,10 @@
               }
             }
           ],
-          "user_message": "Find the intersection points of the functions y=3x+2 and y=2x+3."
+          "user_message": "Find the intersection points of the functions y=3x+2 and y=2x+3.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_30",
@@ -1522,7 +1772,10 @@
               }
             }
           ],
-          "user_message": "What is the area of a rectangle with length 12 meters and width 5 meters?"
+          "user_message": "What is the area of a rectangle with length 12 meters and width 5 meters?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_31",
@@ -1544,7 +1797,10 @@
               }
             }
           ],
-          "user_message": "What is the area and perimeter of a rectangle with width of 7 units and length of 10 units?"
+          "user_message": "What is the area and perimeter of a rectangle with width of 7 units and length of 10 units?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_32",
@@ -1566,18 +1822,19 @@
               }
             }
           ],
-          "user_message": "Calculate the volume of a cone with radius 4 and height 7."
+          "user_message": "Calculate the volume of a cone with radius 4 and height 7.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_33",
           "expects_call": true,
           "parsed": true,
           "n_calls": 1,
-          "call_correct": false,
-          "strict_correct": false,
-          "problems": [
-            "no call matched ['calculate_integral']; closest attempt: [\"func='3x^2' not in ['3x**2', 'lambda x: 3x**2']\"]"
-          ],
+          "call_correct": true,
+          "strict_correct": true,
+          "problems": [],
           "category": "multiple",
           "raw_output": "<tool_call>\n{\"name\": \"calculate_integral\", \"arguments\": {\"func\": \"3x^2\", \"a\": 1, \"b\": 2}}\n</tool_call>",
           "parse_error": null,
@@ -1591,7 +1848,10 @@
               }
             }
           ],
-          "user_message": "Find the integral of the function f(x) = 3x^2 from 1 to 2."
+          "user_message": "Find the integral of the function f(x) = 3x^2 from 1 to 2.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_34",
@@ -1613,7 +1873,10 @@
               }
             }
           ],
-          "user_message": "Calculate the Least Common Multiple (LCM) of 18 and 12."
+          "user_message": "Calculate the Least Common Multiple (LCM) of 18 and 12.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_35",
@@ -1635,7 +1898,10 @@
               }
             }
           ],
-          "user_message": "Calculate the greatest common divisor between 128 and 256."
+          "user_message": "Calculate the greatest common divisor between 128 and 256.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_36",
@@ -1657,7 +1923,10 @@
               }
             }
           ],
-          "user_message": "Find out how fast an object was going if it started from rest and traveled a distance of 20 meters over 4 seconds due to a constant acceleration?"
+          "user_message": "Find out how fast an object was going if it started from rest and traveled a distance of 20 meters over 4 seconds due to a constant acceleration?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_37",
@@ -1680,7 +1949,10 @@
               }
             }
           ],
-          "user_message": "Find the final velocity of an object thrown up at 40 m/s after 6 seconds."
+          "user_message": "Find the final velocity of an object thrown up at 40 m/s after 6 seconds.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_38",
@@ -1702,7 +1974,10 @@
               }
             }
           ],
-          "user_message": "Find a book 'The Alchemist' in the library branches within New York city."
+          "user_message": "Find a book 'The Alchemist' in the library branches within New York city.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_39",
@@ -1725,7 +2000,10 @@
               }
             }
           ],
-          "user_message": "Find a ride from New York to Philadelphia with maximum cost of $50"
+          "user_message": "Find a ride from New York to Philadelphia with maximum cost of $50",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_40",
@@ -1747,7 +2025,10 @@
               }
             }
           ],
-          "user_message": "Calculate the strength of magnetic field given distance is 8 meters and current is 12 Amperes?"
+          "user_message": "Calculate the strength of magnetic field given distance is 8 meters and current is 12 Amperes?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_41",
@@ -1769,7 +2050,10 @@
               }
             }
           ],
-          "user_message": "Calculate the magnetic field at point P using Ampere’s law where current I is 10 Amperes and r is 0.01 meter."
+          "user_message": "Calculate the magnetic field at point P using Ampere’s law where current I is 10 Amperes and r is 0.01 meter.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_42",
@@ -1793,7 +2077,10 @@
               }
             }
           ],
-          "user_message": "Calculate the final temperature when 2 moles of gas at 300 K are mixed with 3 moles of the same gas at 400 K."
+          "user_message": "Calculate the final temperature when 2 moles of gas at 300 K are mixed with 3 moles of the same gas at 400 K.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_43",
@@ -1815,7 +2102,10 @@
               }
             }
           ],
-          "user_message": "What is the energy produced by 5 mol of glucose (C6H12O6)?"
+          "user_message": "What is the energy produced by 5 mol of glucose (C6H12O6)?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_44",
@@ -1837,7 +2127,10 @@
               }
             }
           ],
-          "user_message": "How much will I weigh on Mars if my weight on Earth is 70 kg?"
+          "user_message": "How much will I weigh on Mars if my weight on Earth is 70 kg?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_45",
@@ -1859,7 +2152,10 @@
               }
             }
           ],
-          "user_message": "Calculate how many years ago was the Ice age?"
+          "user_message": "Calculate how many years ago was the Ice age?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_46",
@@ -1885,7 +2181,10 @@
               }
             }
           ],
-          "user_message": "Sort this list of names in ascending order: ['Sam', 'Alice', 'Jack']"
+          "user_message": "Sort this list of names in ascending order: ['Sam', 'Alice', 'Jack']",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_47",
@@ -1915,7 +2214,10 @@
               }
             }
           ],
-          "user_message": "Calculate the cosine similarity between vector A [3, 2, 1] and vector B [1, 2, 3]."
+          "user_message": "Calculate the cosine similarity between vector A [3, 2, 1] and vector B [1, 2, 3].",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_48",
@@ -1940,7 +2242,10 @@
               }
             }
           ],
-          "user_message": "Find me a pet-friendly library with facilities for disabled people in New York City."
+          "user_message": "Find me a pet-friendly library with facilities for disabled people in New York City.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "multiple_49",
@@ -1964,7 +2269,10 @@
               }
             }
           ],
-          "user_message": "Calculate the compound interest for an amount of 1500 for a duration of 2 years with an annual interest rate of 2.5%."
+          "user_message": "Calculate the compound interest for an amount of 1500 for a duration of 2 years with an annual interest rate of 2.5%.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         }
       ]
     },
@@ -2006,7 +2314,10 @@
               }
             }
           ],
-          "user_message": "Play songs from the artists Taylor Swift and Maroon 5, with a play time of 20 minutes and 15 minutes respectively, on Spotify."
+          "user_message": "Play songs from the artists Taylor Swift and Maroon 5, with a play time of 20 minutes and 15 minutes respectively, on Spotify.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_1",
@@ -2037,7 +2348,10 @@
               }
             }
           ],
-          "user_message": "Calculate the induced electromagnetic force for a magnetic field of 5 Tesla, area of 2 square meters and change in time of 4 seconds, then repeat with a change in time of 10 seconds."
+          "user_message": "Calculate the induced electromagnetic force for a magnetic field of 5 Tesla, area of 2 square meters and change in time of 4 seconds, then repeat with a change in time of 10 seconds.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_2",
@@ -2068,7 +2382,10 @@
               }
             }
           ],
-          "user_message": "Calculate the resistance of a wire with a length of 5m and cross sectional area 0.01m² with resistivity of copper and aluminum"
+          "user_message": "Calculate the resistance of a wire with a length of 5m and cross sectional area 0.01m² with resistivity of copper and aluminum",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_3",
@@ -2104,7 +2421,10 @@
               }
             }
           ],
-          "user_message": "Get the protein sequence of human HbA1c, normal hemoglobin, and rat hemoglobin and their 3D models"
+          "user_message": "Get the protein sequence of human HbA1c, normal hemoglobin, and rat hemoglobin and their 3D models",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_4",
@@ -2133,7 +2453,10 @@
               }
             }
           ],
-          "user_message": "Calculate the body mass index for a person who is 6 feet tall and weighs 80 kg, also for a person who is 5.6 feet and weighs 60 kg."
+          "user_message": "Calculate the body mass index for a person who is 6 feet tall and weighs 80 kg, also for a person who is 5.6 feet and weighs 60 kg.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_5",
@@ -2171,7 +2494,13 @@
               }
             }
           ],
-          "user_message": "Find the list of TV shows and their ratings on Netflix for 'Friends', and Hulu for 'The Office' and 'Stranger Things' and sort by its rating"
+          "user_message": "Find the list of TV shows and their ratings on Netflix for 'Friends', and Hulu for 'The Office' and 'Stranger Things' and sort by its rating",
+          "failure_kind": "wrong_value",
+          "failure_kinds": [
+            "partial",
+            "wrong_value"
+          ],
+          "consistent": true
         },
         {
           "id": "parallel_6",
@@ -2210,7 +2539,10 @@
               }
             }
           ],
-          "user_message": "Calculate the amount of sales tax to be added on a purchase amount of $30.45 in Chicago, Illinois, $52.33 in Sacramento, California and $11.23 in Portland, Oregon."
+          "user_message": "Calculate the amount of sales tax to be added on a purchase amount of $30.45 in Chicago, Illinois, $52.33 in Sacramento, California and $11.23 in Portland, Oregon.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_7",
@@ -2243,7 +2575,10 @@
               }
             }
           ],
-          "user_message": "Find the factorial of 5,10 and 15."
+          "user_message": "Find the factorial of 5,10 and 15.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_8",
@@ -2295,7 +2630,12 @@
               }
             }
           ],
-          "user_message": "Fetch the population of New York City, NY,  and Los Angeles, CA from US Census Database, and also get the population data for Alaska state and USA"
+          "user_message": "Fetch the population of New York City, NY,  and Los Angeles, CA from US Census Database, and also get the population data for Alaska state and USA",
+          "failure_kind": "wrong_value",
+          "failure_kinds": [
+            "wrong_value"
+          ],
+          "consistent": true
         },
         {
           "id": "parallel_9",
@@ -2327,7 +2667,12 @@
               }
             }
           ],
-          "user_message": "Find two movie theatres near San Diego with availability for Tenet at 5 pm and No Time To Die at 7:30 pm."
+          "user_message": "Find two movie theatres near San Diego with availability for Tenet at 5 pm and No Time To Die at 7:30 pm.",
+          "failure_kind": "wrong_value",
+          "failure_kinds": [
+            "wrong_value"
+          ],
+          "consistent": true
         },
         {
           "id": "parallel_10",
@@ -2356,7 +2701,10 @@
               }
             }
           ],
-          "user_message": "Compute the Pythagorean Theorem of two side lengths: 3 and 4, 5 and 12."
+          "user_message": "Compute the Pythagorean Theorem of two side lengths: 3 and 4, 5 and 12.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_11",
@@ -2385,7 +2733,10 @@
               }
             }
           ],
-          "user_message": "Predict house price for a house of size 3000 sq ft. in location New York and 4000 sq ft. in Los Angeles using Machine Learning Model."
+          "user_message": "Predict house price for a house of size 3000 sq ft. in location New York and 4000 sq ft. in Los Angeles using Machine Learning Model.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_12",
@@ -2416,7 +2767,10 @@
               }
             }
           ],
-          "user_message": "Build a decision tree classifier model with gini criterion, maximum depth of 5 and random state of 1, another with entropy criterion, maximum depth of 10 and random state of 1."
+          "user_message": "Build a decision tree classifier model with gini criterion, maximum depth of 5 and random state of 1, another with entropy criterion, maximum depth of 10 and random state of 1.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_13",
@@ -2449,7 +2803,10 @@
               }
             }
           ],
-          "user_message": "Can you give me 95% confidence interval for a sample mean with standard deviation of 10, sample size of 50 and sample mean of 25? And can you do the same but for a sample size of 150 instead?"
+          "user_message": "Can you give me 95% confidence interval for a sample mean with standard deviation of 10, sample size of 50 and sample mean of 25? And can you do the same but for a sample size of 150 instead?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_14",
@@ -2488,7 +2845,10 @@
               }
             }
           ],
-          "user_message": "Calculate the Present Value of an investment paying $1000 per year, with an interest rate of 5%, for 10, 20 and 30 years."
+          "user_message": "Calculate the Present Value of an investment paying $1000 per year, with an interest rate of 5%, for 10, 20 and 30 years.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_15",
@@ -2519,7 +2879,10 @@
               }
             }
           ],
-          "user_message": "What will be the capital gains tax for a short term capital gains of $15000, long term gains of $25000 in the state of California and $20000 short term, $50000 long term in Florida?"
+          "user_message": "What will be the capital gains tax for a short term capital gains of $15000, long term gains of $25000 in the state of California and $20000 short term, $50000 long term in Florida?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_16",
@@ -2548,7 +2911,10 @@
               }
             }
           ],
-          "user_message": "Calculate return on investment for an initial investment of $2000 with a gain of $500. Do the same calculation for an initial investment of $5000 with a loss of $1000."
+          "user_message": "Calculate return on investment for an initial investment of $2000 with a gain of $500. Do the same calculation for an initial investment of $5000 with a loss of $1000.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_17",
@@ -2593,7 +2959,10 @@
               }
             }
           ],
-          "user_message": "Get the latest closing prices and volumes for Apple Inc., Google LLC., and Microsoft Corporation in the New York Stock Exchange"
+          "user_message": "Get the latest closing prices and volumes for Apple Inc., Google LLC., and Microsoft Corporation in the New York Stock Exchange",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_18",
@@ -2634,7 +3003,13 @@
               }
             }
           ],
-          "user_message": "Calculate the Future Value of an investment of $1000 with an annual interest rate of 5% for 1,5 and 10 years."
+          "user_message": "Calculate the Future Value of an investment of $1000 with an annual interest rate of 5% for 1,5 and 10 years.",
+          "failure_kind": "wrong_value",
+          "failure_kinds": [
+            "partial",
+            "wrong_value"
+          ],
+          "consistent": true
         },
         {
           "id": "parallel_19",
@@ -2673,7 +3048,10 @@
               }
             }
           ],
-          "user_message": "Calculate the monthly mortgage payment for a loan amount of $400,000, with an annual interest rate of 4% and a loan term of 15, 20 and 30 years."
+          "user_message": "Calculate the monthly mortgage payment for a loan amount of $400,000, with an annual interest rate of 4% and a loan term of 15, 20 and 30 years.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_20",
@@ -2704,7 +3082,10 @@
               }
             }
           ],
-          "user_message": "Can you check my loan eligibility for a home loan of amount $500,000 from HSBC with annual income $100,000 and for Wells Fargo for a amount of $700,000 with annual income of $120,000?"
+          "user_message": "Can you check my loan eligibility for a home loan of amount $500,000 from HSBC with annual income $100,000 and for Wells Fargo for a amount of $700,000 with annual income of $120,000?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_21",
@@ -2735,7 +3116,10 @@
               }
             }
           ],
-          "user_message": "Show me all individuals who were convicted for money laundering from San Francisco in 2019 and ones convicted for the same in Texas in 2018"
+          "user_message": "Show me all individuals who were convicted for money laundering from San Francisco in 2019 and ones convicted for the same in Texas in 2018",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_22",
@@ -2782,7 +3166,10 @@
               }
             }
           ],
-          "user_message": "What is the status and scheduled trial date for case number XY1234 in Los Angeles County Court, and case number GH5678 in Orange County Court?"
+          "user_message": "What is the status and scheduled trial date for case number XY1234 in Los Angeles County Court, and case number GH5678 in Orange County Court?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_23",
@@ -2813,7 +3200,10 @@
               }
             }
           ],
-          "user_message": "Please calculate the amount of alimony the payor spouse would have to pay to the recipient spouse in California for the next 10 years and 20 years if the payor spouse's monthly gross income is $10,000 and the recipient spouse's monthly gross income is $3,000."
+          "user_message": "Please calculate the amount of alimony the payor spouse would have to pay to the recipient spouse in California for the next 10 years and 20 years if the payor spouse's monthly gross income is $10,000 and the recipient spouse's monthly gross income is $3,000.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_24",
@@ -2844,7 +3234,10 @@
               }
             }
           ],
-          "user_message": "Can you find me case law details of Case No 28473 and 64725, their history and details of litigants?"
+          "user_message": "Can you find me case law details of Case No 28473 and 64725, their history and details of litigants?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_25",
@@ -2873,7 +3266,10 @@
               }
             }
           ],
-          "user_message": "List all cases against a company named 'Dara Inc' filed in 2019, Also list cases filed in the year 2018 against the same company."
+          "user_message": "List all cases against a company named 'Dara Inc' filed in 2019, Also list cases filed in the year 2018 against the same company.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_26",
@@ -2915,7 +3311,12 @@
               }
             }
           ],
-          "user_message": "Find details of lawsuits with case numbers '67813', '71249' filed in the New York District court for type 'Civil' and 'Criminal' cases."
+          "user_message": "Find details of lawsuits with case numbers '67813', '71249' filed in the New York District court for type 'Civil' and 'Criminal' cases.",
+          "failure_kind": "wrong_value",
+          "failure_kinds": [
+            "wrong_value"
+          ],
+          "consistent": true
         },
         {
           "id": "parallel_27",
@@ -2952,7 +3353,10 @@
               }
             }
           ],
-          "user_message": "Find a nature reserve around Berkeley within 10 kilometers that has picnic tables and public restrooms, as well as one around Tokyo within 5 kilometers that has playgrounds and biking trails."
+          "user_message": "Find a nature reserve around Berkeley within 10 kilometers that has picnic tables and public restrooms, as well as one around Tokyo within 5 kilometers that has playgrounds and biking trails.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_28",
@@ -2981,7 +3385,10 @@
               }
             }
           ],
-          "user_message": "What is the temperature right now and for the next three hours in Seattle and Los Angeles?"
+          "user_message": "What is the temperature right now and for the next three hours in Seattle and Los Angeles?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_29",
@@ -3021,7 +3428,12 @@
               }
             }
           ],
-          "user_message": "Find out how much waste a family of four generates in Los Angeles, assuming two children and two adults. Also, calculate waste production for a bachelor in New York."
+          "user_message": "Find out how much waste a family of four generates in Los Angeles, assuming two children and two adults. Also, calculate waste production for a bachelor in New York.",
+          "failure_kind": "wrong_value",
+          "failure_kinds": [
+            "wrong_value"
+          ],
+          "consistent": true
         },
         {
           "id": "parallel_30",
@@ -3052,7 +3464,10 @@
               }
             }
           ],
-          "user_message": "Book a flight from San Francisco to Tokyo on May 3rd 2022 and another flight from Tokyo to Sydney on May 18th 2022."
+          "user_message": "Book a flight from San Francisco to Tokyo on May 3rd 2022 and another flight from Tokyo to Sydney on May 18th 2022.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_31",
@@ -3081,7 +3496,10 @@
               }
             }
           ],
-          "user_message": "What was the Treaty of Paris about? Also, what was the importance of Magna Carta in history?"
+          "user_message": "What was the Treaty of Paris about? Also, what was the importance of Magna Carta in history?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_32",
@@ -3108,7 +3526,10 @@
               }
             }
           ],
-          "user_message": "Provide me the major events during the presidency of Abraham Lincoln and George Washington."
+          "user_message": "Provide me the major events during the presidency of Abraham Lincoln and George Washington.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_33",
@@ -3151,7 +3572,10 @@
               }
             }
           ],
-          "user_message": "Find out who was the president of United States in 1980 and 2016, and the vice president in 1975 and 2011."
+          "user_message": "Find out who was the president of United States in 1980 and 2016, and the vice president in 1975 and 2011.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_34",
@@ -3184,7 +3608,10 @@
               }
             }
           ],
-          "user_message": "I want to know the rise and fall of Christianity in Egypt and Turkey from 100 A.D to 1500 A.D."
+          "user_message": "I want to know the rise and fall of Christianity in Egypt and Turkey from 100 A.D to 1500 A.D.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_35",
@@ -3213,7 +3640,10 @@
               }
             }
           ],
-          "user_message": "Fetch the details of the ancient empires Persian Empire and Mauryan Empire with their religious history and influences."
+          "user_message": "Fetch the details of the ancient empires Persian Empire and Mauryan Empire with their religious history and influences.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_36",
@@ -3242,7 +3672,10 @@
               }
             }
           ],
-          "user_message": "Using watercolor, what combination of colors should I mix to get the color magenta and what quantity for each color? Also, I want to know how to get color navy by using acrylic paint and their respective quantities."
+          "user_message": "Using watercolor, what combination of colors should I mix to get the color magenta and what quantity for each color? Also, I want to know how to get color navy by using acrylic paint and their respective quantities.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_37",
@@ -3287,7 +3720,10 @@
               }
             }
           ],
-          "user_message": "What are the RGB and HEX color values for navy, purple and maroon? "
+          "user_message": "What are the RGB and HEX color values for navy, purple and maroon? ",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_38",
@@ -3318,7 +3754,10 @@
               }
             }
           ],
-          "user_message": "What's the driving distance between New York and Washington DC, and between Los Angeles and San Francisco with optional parameter shortest route enabled?"
+          "user_message": "What's the driving distance between New York and Washington DC, and between Los Angeles and San Francisco with optional parameter shortest route enabled?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_39",
@@ -3355,7 +3794,10 @@
               }
             }
           ],
-          "user_message": "Find opening hours and ticket prices for adults and children for the National Museum in Washington D.C. and the Louvre Museum in Paris."
+          "user_message": "Find opening hours and ticket prices for adults and children for the National Museum in Washington D.C. and the Louvre Museum in Paris.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_40",
@@ -3392,7 +3834,10 @@
               }
             }
           ],
-          "user_message": "Give me the detail of the exhibition named 'Wonder of Nature' in the Louvre museum, and 'Age of Reptiles' in the British Museum. Plus their cost per visit for children and adult."
+          "user_message": "Give me the detail of the exhibition named 'Wonder of Nature' in the Louvre museum, and 'Age of Reptiles' in the British Museum. Plus their cost per visit for children and adult.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_41",
@@ -3427,7 +3872,10 @@
               }
             }
           ],
-          "user_message": "Show me the closest music shop where I can purchase a Yamaha acoustic guitar and a Kawai piano in San Francisco, California, and Chicago, Illinois."
+          "user_message": "Show me the closest music shop where I can purchase a Yamaha acoustic guitar and a Kawai piano in San Francisco, California, and Chicago, Illinois.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_42",
@@ -3456,7 +3904,10 @@
               }
             }
           ],
-          "user_message": "Get me the price and stock availability for a Yamaha P125 piano in Berlin and Madrid's music stores."
+          "user_message": "Get me the price and stock availability for a Yamaha P125 piano in Berlin and Madrid's music stores.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_43",
@@ -3503,7 +3954,10 @@
               }
             }
           ],
-          "user_message": "Can you find me any upcoming rock and jazz concerts for the next month in San Francisco, California and New York, New York?"
+          "user_message": "Can you find me any upcoming rock and jazz concerts for the next month in San Francisco, California and New York, New York?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_44",
@@ -3540,7 +3994,10 @@
               }
             }
           ],
-          "user_message": "Find me all the classical concerts near Berlin and Paris happening next Friday, and I am interested only in those with available parking."
+          "user_message": "Find me all the classical concerts near Berlin and Paris happening next Friday, and I am interested only in those with available parking.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_45",
@@ -3569,7 +4026,10 @@
               }
             }
           ],
-          "user_message": "What's the current most played Pop song and also find me the current most played Rock song in Australia."
+          "user_message": "What's the current most played Pop song and also find me the current most played Rock song in Australia.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_46",
@@ -3612,7 +4072,10 @@
               }
             }
           ],
-          "user_message": "Find the winning percentage of Lakers and Bulls in NBA seasons 2018 and 2020."
+          "user_message": "Find the winning percentage of Lakers and Bulls in NBA seasons 2018 and 2020.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_47",
@@ -3641,7 +4104,10 @@
               }
             }
           ],
-          "user_message": "What is the current ranking of Barcelona and Manchester United in the UEFA Champions League and La Liga respectively?"
+          "user_message": "What is the current ranking of Barcelona and Manchester United in the UEFA Champions League and La Liga respectively?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_48",
@@ -3669,7 +4135,10 @@
               }
             }
           ],
-          "user_message": "In a game of Pokemon GO, what moves can a Pikachu learn? Also, check if Bulbasaur can learn a specific move named 'Solar Beam'."
+          "user_message": "In a game of Pokemon GO, what moves can a Pikachu learn? Also, check if Bulbasaur can learn a specific move named 'Solar Beam'.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "parallel_49",
@@ -3708,7 +4177,10 @@
               }
             }
           ],
-          "user_message": "Check if the player with id 3142 in team RocketLeague has achieved top scorer status in seasons 2017, 2018 and 2019."
+          "user_message": "Check if the player with id 3142 in team RocketLeague has achieved top scorer status in seasons 2017, 2018 and 2019.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         }
       ]
     },
@@ -3717,8 +4189,8 @@
         "n": 50,
         "expects_call_n": 50,
         "parse_rate": 1.0,
-        "call_correct": 0.92,
-        "strict_correct": 0.92,
+        "call_correct": 1.0,
+        "strict_correct": 1.0,
         "avg_calls": 1.0,
         "abstain_rate_on_irrelevance": NaN
       },
@@ -3744,7 +4216,10 @@
               }
             }
           ],
-          "user_message": "Find the area of a triangle with a base of 10 units and height of 5 units."
+          "user_message": "Find the area of a triangle with a base of 10 units and height of 5 units.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_1",
@@ -3765,7 +4240,10 @@
               }
             }
           ],
-          "user_message": "Calculate the factorial of 5 using math functions."
+          "user_message": "Calculate the factorial of 5 using math functions.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_2",
@@ -3787,7 +4265,10 @@
               }
             }
           ],
-          "user_message": "Calculate the hypotenuse of a right triangle given the lengths of the other two sides as 4 and 5."
+          "user_message": "Calculate the hypotenuse of a right triangle given the lengths of the other two sides as 4 and 5.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_3",
@@ -3810,7 +4291,10 @@
               }
             }
           ],
-          "user_message": "Find the roots of a quadratic equation with coefficients a=1, b=-3, c=2."
+          "user_message": "Find the roots of a quadratic equation with coefficients a=1, b=-3, c=2.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_4",
@@ -3833,7 +4317,10 @@
               }
             }
           ],
-          "user_message": "Solve a quadratic equation where a=2, b=6, and c=5"
+          "user_message": "Solve a quadratic equation where a=2, b=6, and c=5",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_5",
@@ -3857,7 +4344,10 @@
               }
             }
           ],
-          "user_message": "Find all the roots of a quadratic equation given coefficients a = 3, b = -11, and c = -4."
+          "user_message": "Find all the roots of a quadratic equation given coefficients a = 3, b = -11, and c = -4.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_6",
@@ -3880,7 +4370,10 @@
               }
             }
           ],
-          "user_message": "What are the roots of the quadratic equation where a=2, b=5 and c=3 ?"
+          "user_message": "What are the roots of the quadratic equation where a=2, b=5 and c=3 ?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_7",
@@ -3902,7 +4395,10 @@
               }
             }
           ],
-          "user_message": "What is the circumference of a circle with a radius of 4 inches?"
+          "user_message": "What is the circumference of a circle with a radius of 4 inches?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_8",
@@ -3923,7 +4419,10 @@
               }
             }
           ],
-          "user_message": "What's the area of a circle with a radius of 10?"
+          "user_message": "What's the area of a circle with a radius of 10?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_9",
@@ -3944,7 +4443,10 @@
               }
             }
           ],
-          "user_message": "Calculate the area of a circle with a radius of 5 units."
+          "user_message": "Calculate the area of a circle with a radius of 5 units.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_10",
@@ -3967,7 +4469,10 @@
               }
             }
           ],
-          "user_message": "Calculate the area of a right-angled triangle given the lengths of its base and height as 6cm and 10cm."
+          "user_message": "Calculate the area of a right-angled triangle given the lengths of its base and height as 6cm and 10cm.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_11",
@@ -3989,7 +4494,10 @@
               }
             }
           ],
-          "user_message": "What is the area of a triangle with base of 10 units and height of 5 units?"
+          "user_message": "What is the area of a triangle with base of 10 units and height of 5 units?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_12",
@@ -4010,18 +4518,19 @@
               }
             }
           ],
-          "user_message": "Calculate the circumference of a circle with radius 3"
+          "user_message": "Calculate the circumference of a circle with radius 3",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_13",
           "expects_call": true,
           "parsed": true,
           "n_calls": 1,
-          "call_correct": false,
-          "strict_correct": false,
-          "problems": [
-            "no call matched ['calculate_area_under_curve']; closest attempt: [\"function='x^2' not in ['x**2', 'lambda x: x**2', 'y=x**2']\"]"
-          ],
+          "call_correct": true,
+          "strict_correct": true,
+          "problems": [],
           "category": "simple_python",
           "raw_output": "<tool_call>\n{\"name\": \"calculate_area_under_curve\", \"arguments\": {\"function\": \"x^2\", \"interval\": [1, 3]}}\n</tool_call>",
           "parse_error": null,
@@ -4037,18 +4546,19 @@
               }
             }
           ],
-          "user_message": "Calculate the area under the curve y=x^2 from x=1 to x=3."
+          "user_message": "Calculate the area under the curve y=x^2 from x=1 to x=3.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_14",
           "expects_call": true,
           "parsed": true,
           "n_calls": 1,
-          "call_correct": false,
-          "strict_correct": false,
-          "problems": [
-            "no call matched ['calculate_derivative']; closest attempt: [\"function='3x^2 + 2x - 1' not in ['3x**2 + 2x - 1', 'lambda x: 3x**2 + 2x - 1']\"]"
-          ],
+          "call_correct": true,
+          "strict_correct": true,
+          "problems": [],
           "category": "simple_python",
           "raw_output": "<tool_call>\n{\"name\": \"calculate_derivative\", \"arguments\": {\"function\": \"3x^2 + 2x - 1\"}}\n</tool_call>",
           "parse_error": null,
@@ -4060,18 +4570,19 @@
               }
             }
           ],
-          "user_message": "Calculate the derivative of the function 3x^2 + 2x - 1."
+          "user_message": "Calculate the derivative of the function 3x^2 + 2x - 1.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_15",
           "expects_call": true,
           "parsed": true,
           "n_calls": 1,
-          "call_correct": false,
-          "strict_correct": false,
-          "problems": [
-            "no call matched ['integrate']; closest attempt: [\"function='x^3' not in ['x**3', 'lambda x: x**3']\"]"
-          ],
+          "call_correct": true,
+          "strict_correct": true,
+          "problems": [],
           "category": "simple_python",
           "raw_output": "<tool_call>\n{\"name\": \"integrate\", \"arguments\": {\"function\": \"x^3\", \"start_x\": -2, \"end_x\": 3, \"method\": \"simpson\"}}\n</tool_call>",
           "parse_error": null,
@@ -4086,18 +4597,19 @@
               }
             }
           ],
-          "user_message": "Calculate the area under the curve from x = -2 to x = 3 for the function y = x^3 using simpson method."
+          "user_message": "Calculate the area under the curve from x = -2 to x = 3 for the function y = x^3 using simpson method.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_16",
           "expects_call": true,
           "parsed": true,
           "n_calls": 1,
-          "call_correct": false,
-          "strict_correct": false,
-          "problems": [
-            "no call matched ['calculus.derivative']; closest attempt: [\"function='2x^2' not in ['2x**2', 'lambda x: 2x**2']\"]"
-          ],
+          "call_correct": true,
+          "strict_correct": true,
+          "problems": [],
           "category": "simple_python",
           "raw_output": "<tool_call>\n{\"name\": \"calculus.derivative\", \"arguments\": {\"function\": \"2x^2\", \"value\": 1, \"function_variable\": \"x\"}}\n</tool_call>",
           "parse_error": null,
@@ -4111,7 +4623,10 @@
               }
             }
           ],
-          "user_message": "Calculate the derivative of the function 2x^2 at x = 1."
+          "user_message": "Calculate the derivative of the function 2x^2 at x = 1.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_17",
@@ -4133,7 +4648,10 @@
               }
             }
           ],
-          "user_message": "Find the prime factors of 450"
+          "user_message": "Find the prime factors of 450",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_18",
@@ -4154,7 +4672,10 @@
               }
             }
           ],
-          "user_message": "Find the prime factors of the number 123456."
+          "user_message": "Find the prime factors of the number 123456.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_19",
@@ -4176,7 +4697,10 @@
               }
             }
           ],
-          "user_message": "Calculate the greatest common divisor of two numbers: 40 and 50"
+          "user_message": "Calculate the greatest common divisor of two numbers: 40 and 50",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_20",
@@ -4198,7 +4722,10 @@
               }
             }
           ],
-          "user_message": "Find the highest common factor of 36 and 24."
+          "user_message": "Find the highest common factor of 36 and 24.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_21",
@@ -4220,7 +4747,10 @@
               }
             }
           ],
-          "user_message": "Find the Greatest Common Divisor (GCD) of two numbers, say 36 and 48."
+          "user_message": "Find the Greatest Common Divisor (GCD) of two numbers, say 36 and 48.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_22",
@@ -4242,7 +4772,10 @@
               }
             }
           ],
-          "user_message": "Calculate the greatest common divisor of two given numbers, for example 12 and 15."
+          "user_message": "Calculate the greatest common divisor of two given numbers, for example 12 and 15.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_23",
@@ -4264,7 +4797,10 @@
               }
             }
           ],
-          "user_message": "What is the prime factorization of the number 60? Return them in the form of dictionary"
+          "user_message": "What is the prime factorization of the number 60? Return them in the form of dictionary",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_24",
@@ -4286,7 +4822,10 @@
               }
             }
           ],
-          "user_message": "Find the greatest common divisor (GCD) of 12 and 18"
+          "user_message": "Find the greatest common divisor (GCD) of 12 and 18",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_25",
@@ -4308,7 +4847,10 @@
               }
             }
           ],
-          "user_message": "Calculate the final velocity of an object falling from a 150 meter building, assuming initial velocity is zero."
+          "user_message": "Calculate the final velocity of an object falling from a 150 meter building, assuming initial velocity is zero.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_26",
@@ -4330,7 +4872,10 @@
               }
             }
           ],
-          "user_message": "Calculate the velocity of a car that travels a distance of 50 kilometers for a duration of 2 hours?"
+          "user_message": "Calculate the velocity of a car that travels a distance of 50 kilometers for a duration of 2 hours?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_27",
@@ -4353,7 +4898,10 @@
               }
             }
           ],
-          "user_message": "Calculate the final velocity of a vehicle after accelerating at 2 meters/second^2 for a duration of 5 seconds, starting from a speed of 10 meters/second."
+          "user_message": "Calculate the final velocity of a vehicle after accelerating at 2 meters/second^2 for a duration of 5 seconds, starting from a speed of 10 meters/second.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_28",
@@ -4376,7 +4924,10 @@
               }
             }
           ],
-          "user_message": "Calculate the displacement of a car given the initial velocity of 10 and acceleeration of 9.8 within 5 seconds."
+          "user_message": "Calculate the displacement of a car given the initial velocity of 10 and acceleeration of 9.8 within 5 seconds.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_29",
@@ -4398,7 +4949,10 @@
               }
             }
           ],
-          "user_message": "What is the final speed of an object dropped from rest after falling for 5 seconds if we neglect air resistance?"
+          "user_message": "What is the final speed of an object dropped from rest after falling for 5 seconds if we neglect air resistance?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_30",
@@ -4421,7 +4975,10 @@
               }
             }
           ],
-          "user_message": "What is the final velocity of a vehicle that started from rest and accelerated at 4 m/s^2 for a distance of 300 meters?"
+          "user_message": "What is the final velocity of a vehicle that started from rest and accelerated at 4 m/s^2 for a distance of 300 meters?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_31",
@@ -4444,7 +5001,10 @@
               }
             }
           ],
-          "user_message": "Calculate the final velocity of an object, knowing that it started from rest, accelerated at a rate of 9.8 m/s^2 for a duration of 5 seconds."
+          "user_message": "Calculate the final velocity of an object, knowing that it started from rest, accelerated at a rate of 9.8 m/s^2 for a duration of 5 seconds.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_32",
@@ -4466,7 +5026,10 @@
               }
             }
           ],
-          "user_message": "Calculate the final speed of an object dropped from 100 m without air resistance."
+          "user_message": "Calculate the final speed of an object dropped from 100 m without air resistance.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_33",
@@ -4489,7 +5052,10 @@
               }
             }
           ],
-          "user_message": "Get directions from Sydney to Melbourne using the fastest route."
+          "user_message": "Get directions from Sydney to Melbourne using the fastest route.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_34",
@@ -4513,7 +5079,10 @@
               }
             }
           ],
-          "user_message": "Create an itinerary for a 7 days trip to Tokyo with daily budgets not exceeding $100 and prefer exploring nature."
+          "user_message": "Create an itinerary for a 7 days trip to Tokyo with daily budgets not exceeding $100 and prefer exploring nature.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_35",
@@ -4535,7 +5104,10 @@
               }
             }
           ],
-          "user_message": "Find an all vegan restaurant in New York that opens until at least 11 PM."
+          "user_message": "Find an all vegan restaurant in New York that opens until at least 11 PM.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_36",
@@ -4557,7 +5129,10 @@
               }
             }
           ],
-          "user_message": "Find the shortest driving distance between New York City and Washington D.C."
+          "user_message": "Find the shortest driving distance between New York City and Washington D.C.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_37",
@@ -4583,7 +5158,10 @@
               }
             }
           ],
-          "user_message": "Find the estimated travel time by car from San Francisco to Los Angeles with stops at Santa Barbara and Monterey."
+          "user_message": "Find the estimated travel time by car from San Francisco to Los Angeles with stops at Santa Barbara and Monterey.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_38",
@@ -4606,7 +5184,10 @@
               }
             }
           ],
-          "user_message": "What is the electrostatic potential between two charged bodies of 1e-9 and 2e-9 of distance 0.05?"
+          "user_message": "What is the electrostatic potential between two charged bodies of 1e-9 and 2e-9 of distance 0.05?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_39",
@@ -4628,7 +5209,10 @@
               }
             }
           ],
-          "user_message": "Calculate the electric field at a point 3 meters away from a charge of 2 coulombs."
+          "user_message": "Calculate the electric field at a point 3 meters away from a charge of 2 coulombs.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_40",
@@ -4650,7 +5234,10 @@
               }
             }
           ],
-          "user_message": "Calculate the magnetic field produced at the center of a circular loop carrying current of 5 Ampere with a radius of 4 meters"
+          "user_message": "Calculate the magnetic field produced at the center of a circular loop carrying current of 5 Ampere with a radius of 4 meters",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_41",
@@ -4673,7 +5260,10 @@
               }
             }
           ],
-          "user_message": "Calculate the electromagnetic force between two charges of 5C and 7C placed 3 meters apart."
+          "user_message": "Calculate the electromagnetic force between two charges of 5C and 7C placed 3 meters apart.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_42",
@@ -4696,7 +5286,10 @@
               }
             }
           ],
-          "user_message": "Calculate the resonant frequency of an LC circuit given capacitance of 100µF and inductance of 50mH."
+          "user_message": "Calculate the resonant frequency of an LC circuit given capacitance of 100µF and inductance of 50mH.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_43",
@@ -4718,7 +5311,10 @@
               }
             }
           ],
-          "user_message": "Calculate the magnetic field strength 10 meters away from a long wire carrying a current of 20 Amperes."
+          "user_message": "Calculate the magnetic field strength 10 meters away from a long wire carrying a current of 20 Amperes.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_44",
@@ -4740,7 +5336,10 @@
               }
             }
           ],
-          "user_message": "Calculate the electric field strength 4 meters away from a charge of 0.01 Coulombs."
+          "user_message": "Calculate the electric field strength 4 meters away from a charge of 0.01 Coulombs.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_45",
@@ -4763,7 +5362,10 @@
               }
             }
           ],
-          "user_message": "Calculate the energy (in Joules) absorbed or released during the phase change of 100g of water from liquid to steam at its boiling point."
+          "user_message": "Calculate the energy (in Joules) absorbed or released during the phase change of 100g of water from liquid to steam at its boiling point.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_46",
@@ -4788,7 +5390,10 @@
               }
             }
           ],
-          "user_message": "Calculate the final temperature when 20 kg of water at 30 degree Celsius is mixed with 15 kg of water at 60 degree Celsius."
+          "user_message": "Calculate the final temperature when 20 kg of water at 30 degree Celsius is mixed with 15 kg of water at 60 degree Celsius.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_47",
@@ -4810,7 +5415,10 @@
               }
             }
           ],
-          "user_message": "Find the boiling point and melting point of water under the sea level of 5000m."
+          "user_message": "Find the boiling point and melting point of water under the sea level of 5000m.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_48",
@@ -4833,7 +5441,10 @@
               }
             }
           ],
-          "user_message": "What is the density of a substance with a mass of 45 kg and a volume of 15 m³?"
+          "user_message": "What is the density of a substance with a mass of 45 kg and a volume of 15 m³?",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         },
         {
           "id": "simple_python_49",
@@ -4855,7 +5466,10 @@
               }
             }
           ],
-          "user_message": "Calculate the absolute pressure in pascals given atmospheric pressure of 1 atm and a gauge pressure of 2 atm."
+          "user_message": "Calculate the absolute pressure in pascals given atmospheric pressure of 1 atm and a gauge pressure of 2 atm.",
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "consistent": true
         }
       ]
     }
@@ -4865,10 +5479,11 @@
     "n": 200,
     "expects_call_n": 150,
     "parse_rate": 1.0,
-    "call_correct": 0.91,
-    "strict_correct": 0.91,
+    "call_correct": 0.94,
+    "strict_correct": 0.94,
     "avg_calls": 1.115,
     "abstain_rate_on_irrelevance": 0.94
   },
-  "finished_at": "2026-11-28T21:21:31"
+  "finished_at": "2026-11-28T21:21:31",
+  "scorer_revision": "bfcl-standardized-strings"
 }

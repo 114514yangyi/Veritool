@@ -7,6 +7,13 @@ def _case(gt, tools=None) -> Case:
     return Case(id="x", user_message="do it", tools=tools or [], ground_truth=gt, category="simple_python")
 
 
+def test_strings_follow_bfcl_standardisation():
+    # BFCL strips spaces and ",./-_*^" before comparing strings
+    assert values_match("3x^2 + 2x - 1", ["3x**2 + 2x - 1"])
+    assert values_match("April 1, 2024", ["April 1 2024"])
+    assert not values_match("meters", ["units", ""])
+
+
 def test_acceptable_value_lists_are_respected():
     assert values_match("units", ["units", ""])
     assert values_match("", ["units", ""])

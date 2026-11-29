@@ -16,7 +16,7 @@ def _run(tmp_path: Path) -> Path:
                 "rows": [
                     {"id": "simple_python_0", "raw_output": '{"name": "calculate_triangle_area", "arguments": {"base": 10, "height": 5, "unit": "units"}}', "call_correct": True},
                     {"id": "simple_python_2", "raw_output": '{"name": "math.hypot", "arguments": {"x": 4, "y": 5}}', "call_correct": True},
-                    {"id": "simple_python_14", "raw_output": '{"name": "calculate_derivative", "arguments": {"function": "3x^2 + 2x - 1"}}', "call_correct": False},
+                    {"id": "simple_python_14", "raw_output": '{"name": "calculate_derivative", "arguments": {"function": "2x + 7"}}', "call_correct": False},
                 ],
             }
         },

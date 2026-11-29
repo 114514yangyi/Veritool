@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable
@@ -108,6 +109,14 @@ def load_cases(
 # ------------------------------------------------------------------------------- matching
 
 
+_STRIP = re.compile(r"[ \,\.\/\-\_\*\^]")
+
+
+def _standardize_string(text: str) -> str:
+    """BFCL's `standardize_string`: drop spaces and `,./-_*^`, lowercase, unify quotes."""
+    return _STRIP.sub("", text).lower().replace("'", '"')
+
+
 def _as_number(value: Any) -> float | None:
     if isinstance(value, bool):
         return None
@@ -122,12 +131,17 @@ def _as_number(value: Any) -> float | None:
 
 
 def values_match(actual: Any, acceptable: list[Any]) -> bool:
-    """True when `actual` is one of the accepted spellings."""
+    """True when `actual` is one of the accepted spellings.
+
+    String comparison follows BFCL's own rule: spaces and `,./-_*^` are stripped and case is
+    ignored before comparing, so `3x^2 + 2x` matches `3x**2 + 2x`. Without this the scorer is
+    stricter than the benchmark it claims to measure and every math answer looks wrong.
+    """
     for candidate in acceptable:
         if candidate == "" and actual in ("", None):
             return True
         if isinstance(actual, str) and isinstance(candidate, str):
-            if actual.strip().lower() == candidate.strip().lower():
+            if _standardize_string(actual) == _standardize_string(candidate):
                 return True
             continue
         num_a, num_b = _as_number(actual), _as_number(candidate)

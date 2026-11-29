@@ -1,6 +1,6 @@
 # BFCL failure analysis
 
-200 cases, 182 correct (0.910), 200/200 re-scored consistently with the stored result.
+200 cases, 188 correct (0.940), 200/200 re-scored consistently with the stored result.
 
 A case can be counted under more than one failure kind when it has several expected calls: a parallel request can be half right.
 
@@ -9,33 +9,34 @@ A case can be counted under more than one failure kind when it has several expec
 | category | ok | no_call | spurious_call | wrong_tool | missing_argument | wrong_value | extra_arguments | partial |
 |---|---|---|---|---|---|---|---|---|
 | irrelevance | 47 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
-| multiple | 45 | 0 | 0 | 1 | 0 | 4 | 0 | 0 |
+| multiple | 47 | 0 | 0 | 1 | 0 | 2 | 0 | 0 |
 | parallel | 44 | 0 | 0 | 0 | 0 | 6 | 0 | 2 |
-| simple_python | 46 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
+| simple_python | 50 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Where the errors are
 
-- **wrong_value** — 14 cases (6.9% of all classified outcomes)
+- **wrong_value** — 8 cases (4.0% of all classified outcomes)
 - **spurious_call** — 3 cases (1.5% of all classified outcomes)
 - **partial** — 2 cases (1.0% of all classified outcomes)
 - **wrong_tool** — 1 cases (0.5% of all classified outcomes)
 
 ### Examples: wrong_value
 
-**simple_python_14** (simple_python)
+**multiple_9** (multiple)
 
-- model output: `<tool_call> {"name": "calculate_derivative", "arguments": {"function": "3x^2 + 2x - 1"}} </tool_call>`
-- problem: `no call matched ['calculate_derivative']; closest attempt: ["function='3x^2 + 2x - 1' not in ['3x**2 + 2x - 1', 'lambda x: 3x**2 + 2x - 1']"]`
+- model output: `<tool_call> {"name": "calculate_average", "arguments": {"gradeDict": {"math": 90, "science": 75, "history": 82, "music": 89}}} </tool_call>`
+- problem: `no call matched ['calculate_average']; closest attempt: ["gradeDict={'math': 90, 'science': 75, 'history': 82, 'music': 89} not in [{'math': [90], 'science': [75], 'history': [82], 'music': [89]}]"]`
 
-**multiple_33** (multiple)
+**parallel_9** (parallel)
 
-- model output: `<tool_call> {"name": "calculate_integral", "arguments": {"func": "3x^2", "a": 1, "b": 2}} </tool_call>`
-- problem: `no call matched ['calculate_integral']; closest attempt: ["func='3x^2' not in ['3x**2', 'lambda x: 3x**2']"]`
+- model output: `<tool_call> {"name": "find_movie_showing", "arguments": {"location": "San Diego, CA", "movie": ["Tenet", "No Time To Die"], "time": ["5 pm", "7:30 pm"]}} </tool_call>`
+- problem: `no call matched ['find_movie_showing']; closest attempt: ["movie=['Tenet', 'No Time To Die'] not in [['Tenet']]", "time=['5 pm', '7:30 pm'] not in [['5 pm'], ['17:00']]"]`
+- problem: `no call matched ['find_movie_showing']; closest attempt: ["movie=['Tenet', 'No Time To Die'] not in [['No Time To Die']]", "time=['5 pm', '7:30 pm'] not in [['7:30 pm'], ['19:30']]"]`
 
-**multiple_29** (multiple)
+**multiple_8** (multiple)
 
-- model output: `<tool_call> {"name": "functions.intersect", "arguments": {"function1": "3x+2", "function2": "2x+3"}} </tool_call>`
-- problem: `no call matched ['functions.intersect']; closest attempt: ["function1='3x+2' not in ['3x + 2', 'lambda x: 3x + 2']", "function2='2x+3' not in ['2x + 3', 'lambda x: 2x + 3']"]`
+- model output: `<tool_call> {"name": "realestate.find_properties", "arguments": {"location": "San Diego, CA", "propertyType": "villa", "bedrooms": 3, "budget": {"min": 300000, "max": 400000}}} </tool_call>`
+- problem: `no call matched ['realestate.find_properties']; closest attempt: ["budget={'min': 300000, 'max': 400000} not in [{'min': [300000], 'max': [400000]}]"]`
 
 ### Examples: spurious_call
 

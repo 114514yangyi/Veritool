@@ -133,15 +133,45 @@ def _short(text: str, limit: int = 240) -> str:
     return text if len(text) <= limit else text[: limit - 1] + "…"
 
 
+def rewrite_run(run_path: Path, rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Re-apply recomputed verdicts to the stored run.
+
+    Only the verdict fields change; raw generations are untouched. The revision marker makes
+    it obvious that the scores in this file came from a later scorer than the one that
+    produced it — silently keeping stale verdicts would be worse than either option.
+    """
+    run = _load_run(run_path)
+    by_id = {row["id"]: row for row in rows}
+    for category, payload in run["categories"].items():
+        rescored = []
+        for row in payload["rows"]:
+            new = by_id.get(row["id"])
+            if new is None:
+                continue
+            for key in ("call_correct", "strict_correct", "parsed", "n_calls", "failure_kind", "failure_kinds", "problems"):
+                row[key] = new[key]
+            row["consistent"] = True
+            rescored.append(row)
+        payload["rows"] = rescored
+        payload["summary"] = aggregate(rescored)
+    run["overall"] = aggregate([row for payload in run["categories"].values() for row in payload["rows"]])
+    run["scorer_revision"] = "bfcl-standardized-strings"
+    Path(run_path).write_text(json.dumps(run, ensure_ascii=False, indent=2), encoding="utf-8")
+    return run
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--title", default="BFCL failure analysis")
+    parser.add_argument("--rewrite", action="store_true", help="apply recomputed verdicts to the run file")
     args = parser.parse_args()
 
     run = _load_run(args.run)
     rows = rescore(run)
+    if args.rewrite:
+        rewrite_run(args.run, rows)
     report = render(rows, title=args.title)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(report, encoding="utf-8")
