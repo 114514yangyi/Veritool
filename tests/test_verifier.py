@@ -149,3 +149,26 @@ def test_length_ratio_guard_drops_padding_wins():
     terse = '{"name": "move_file", "arguments": {"source": "a", "destination": "c"}}'
     pairs = build_pairs("p", [verbose, terse], TOOLS, _executor, min_margin=0, max_length_ratio=2.0)
     assert pairs == []
+
+
+def test_messy_type_names_are_cleaned_instead_of_crashing():
+    # Public corpora contain values like "str, optional"; passing them to jsonschema raises
+    # UnknownType, which used to kill an entire evaluation run.
+    assert normalize({"type": "str, optional"}) == {"type": "string"}
+    assert normalize({"type": "dict, optional"}) == {"type": "object"}
+    assert "type" not in normalize({"type": "mystery"}), "unmappable types are dropped"
+
+
+def test_verifier_survives_a_messy_schema():
+    tools = [{
+        "name": "get_quote",
+        "description": "quote",
+        "parameters": {
+            "type": "dict",
+            "properties": {"region": {"type": "str, optional"}},
+            "required": ["region"],
+        },
+    }]
+    verdict = verify({"name": "get_quote", "arguments": {"region": "UK"}}, tools)
+    assert verdict.schema_ok is True
+    assert verdict.error_type == "ok"

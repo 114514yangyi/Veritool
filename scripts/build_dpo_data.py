@@ -94,46 +94,52 @@ def main() -> None:
 
     rows = json.loads(Path(args.data).read_text(encoding="utf-8"))[: args.limit]
     pairs: list[dict] = []
-    stats = {"prompts": 0, "kept": 0, "no_better": 0}
+    stats = {"prompts": 0, "kept": 0, "no_better": 0, "errors": 0}
 
     for row in rows:
         stats["prompts"] += 1
-        tools = json.loads(row["tools"])
-        prompt = tokenizer.apply_chat_template(
-            [{"role": "user", "content": row["conversations"][0]["value"]}],
-            tools=tools,
-            add_generation_prompt=True,
-            tokenize=False,
-        )
-        encoded = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=3072).to(model.device)
-        with torch.inference_mode():
-            output = model.generate(
-                **encoded,
-                max_new_tokens=args.max_new_tokens,
-                do_sample=True,
-                temperature=args.temperature,
-                top_p=0.95,
-                num_return_sequences=args.samples,
-                pad_token_id=tokenizer.pad_token_id or tokenizer.eos_token_id,
+        try:
+            tools = json.loads(row["tools"])
+            prompt = tokenizer.apply_chat_template(
+                [{"role": "user", "content": row["conversations"][0]["value"]}],
+                tools=tools,
+                add_generation_prompt=True,
+                tokenize=False,
             )
-        texts = tokenizer.batch_decode(output[:, encoded["input_ids"].shape[1]:], skip_special_tokens=True)
-        ref = reference_call(row)
-        scored = sorted(((score_output(t, tools, ref), t) for t in texts), key=lambda item: item[0], reverse=True)
-        best_score, best = scored[0]
-        worst_score, worst = scored[-1]
-        if best_score < 3 or best_score - worst_score < 1 or best.strip() == worst.strip():
-            stats["no_better"] += 1
+            encoded = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=3072).to(model.device)
+            with torch.inference_mode():
+                output = model.generate(
+                    **encoded,
+                    max_new_tokens=args.max_new_tokens,
+                    do_sample=True,
+                    temperature=args.temperature,
+                    top_p=0.95,
+                    num_return_sequences=args.samples,
+                    pad_token_id=tokenizer.pad_token_id or tokenizer.eos_token_id,
+                )
+            texts = tokenizer.batch_decode(output[:, encoded["input_ids"].shape[1]:], skip_special_tokens=True)
+            ref = reference_call(row)
+            scored = sorted(((score_output(t, tools, ref), t) for t in texts), key=lambda item: item[0], reverse=True)
+            best_score, best = scored[0]
+            worst_score, worst = scored[-1]
+            if best_score < 3 or best_score - worst_score < 1 or best.strip() == worst.strip():
+                stats["no_better"] += 1
+                continue
+            pairs.append(
+                {
+                    "conversations": [{"from": "human", "value": row["conversations"][0]["value"]}],
+                    "chosen": {"from": "gpt", "value": best},
+                    "rejected": {"from": "gpt", "value": worst},
+                    "tools": row["tools"],
+                    "scores": {"chosen": best_score, "rejected": worst_score},
+                }
+            )
+            stats["kept"] += 1
+
+        except Exception as exc:  # one malformed record must not end a long sampling run
+            stats["errors"] += 1
+            print(f"[skip] {row.get('id')}: {type(exc).__name__}: {exc}", flush=True)
             continue
-        pairs.append(
-            {
-                "conversations": [{"from": "human", "value": row["conversations"][0]["value"]}],
-                "chosen": {"from": "gpt", "value": best},
-                "rejected": {"from": "gpt", "value": worst},
-                "tools": row["tools"],
-                "scores": {"chosen": best_score, "rejected": worst_score},
-            }
-        )
-        stats["kept"] += 1
 
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "train.json").write_text(json.dumps(pairs, ensure_ascii=False), encoding="utf-8")

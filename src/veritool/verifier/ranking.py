@@ -33,7 +33,11 @@ def score_output(text: str, tools: list[dict[str, Any]], reference: dict[str, An
     if name_matches:
         score += 1
     if call["name"] in by_name:
-        if jsonschema.Draft202012Validator(tool_schema(by_name[call["name"]])).is_valid(call["arguments"]):
+        try:
+            valid = jsonschema.Draft202012Validator(tool_schema(by_name[call["name"]])).is_valid(call["arguments"])
+        except Exception:  # a malformed schema is a data defect, not a model failure
+            valid = False
+        if valid:
             score += 1
     if name_matches:
         expected = reference.get("arguments", {})
