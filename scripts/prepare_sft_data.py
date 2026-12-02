@@ -8,8 +8,11 @@ Arms are matched on **total examples and steps**, not on distinct source tasks:
 * `clean`  — 3,000 original records, no augmentation;
 * `robust` — 3,000 records, of which 1,000 are augmented variants (2:1 mix).
 
-The robust arm therefore sees fewer distinct originals. That is inherent to augmentation and
-is stated in the report rather than hidden by a different step count.
+**Composition is controlled, not left to chance.** The source corpus is 55 % abstention
+examples ("do not call a tool"), and sampling it uniformly taught the model to answer instead
+of calling: the first clean arm dropped BFCL simple_python from 1.00 to 0.80 and parallel from
+0.88 to 0.44, with average calls falling to 0.82. The quotas below keep abstention as a
+minority signal.
 """
 
 from __future__ import annotations
@@ -17,11 +20,15 @@ from __future__ import annotations
 import argparse
 import json
 import random
+from collections import Counter, defaultdict
 from pathlib import Path
 
 CLEAN_SIZE = 3000
 ROBUST_ORIGINALS = 2000
 ROBUST_AUGMENTED = 1000
+
+# Share of the *original* portion, by target type.
+QUOTAS = {"call": 0.70, "abstain": 0.20, "text": 0.10}
 
 DATASET_INFO = {
     "sft_train": {
@@ -51,6 +58,35 @@ def to_sharegpt(record: dict) -> dict:
     }
 
 
+def sample_by_target(pool: list[dict], total: int, rng: random.Random) -> tuple[list[dict], Counter]:
+    """Take `total` records with the target mix defined by QUOTAS, filling shortfalls."""
+    by_target: dict[str, list[dict]] = defaultdict(list)
+    for record in pool:
+        by_target[record["target"]].append(record)
+    for rows in by_target.values():
+        rng.shuffle(rows)
+
+    picked: list[dict] = []
+    for target, share in QUOTAS.items():
+        want = int(total * share)
+        rows = by_target.get(target, [])
+        picked.extend(rows[:want])
+        by_target[target] = rows[want:]
+
+    # Fill any shortfall (a target with fewer rows than its quota) from what is left,
+    # call examples first, so the mix never silently drifts towards abstention.
+    shortfall = total - len(picked)
+    for target in ("call", "text", "abstain"):
+        if shortfall <= 0:
+            break
+        take = by_target.get(target, [])[:shortfall]
+        picked.extend(take)
+        shortfall -= len(take)
+
+    rng.shuffle(picked)
+    return picked, Counter(record["target"] for record in picked)
+
+
 def write_arm(out: Path, rows: list[dict]) -> None:
     out.mkdir(parents=True, exist_ok=True)
     (out / "train.json").write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
@@ -70,19 +106,21 @@ def main() -> None:
     print(f"pool: originals={len(originals)} augmented={len(augmented)}")
 
     rng = random.Random(args.seed)
-    rng.shuffle(originals)
-    rng.shuffle(augmented)
 
-    clean = [to_sharegpt(r) for r in originals[:CLEAN_SIZE]]
-    robust_mix = originals[:ROBUST_ORIGINALS] + augmented[:ROBUST_AUGMENTED]
-    rng.shuffle(robust_mix)
-    robust = [to_sharegpt(r) for r in robust_mix]
-
+    clean_picked, clean_mix = sample_by_target(originals, CLEAN_SIZE, rng)
+    clean = [to_sharegpt(r) for r in clean_picked]
     write_arm(args.out / "clean", clean)
+
+    robust_originals, robust_mix = sample_by_target(originals, ROBUST_ORIGINALS, rng)
+    rng.shuffle(augmented)
+    robust_mix_rows = robust_originals + augmented[:ROBUST_AUGMENTED]
+    rng.shuffle(robust_mix_rows)
+    robust = [to_sharegpt(r) for r in robust_mix_rows]
     write_arm(args.out / "robust", robust)
 
-    for name, arm in (("clean", clean), ("robust", robust)):
-        print(f"{name}: {len(arm)} examples")
+    aug_mix = Counter(r["target"] for r in augmented[:ROBUST_AUGMENTED])
+    print(f"clean : {len(clean)} examples  mix={dict(clean_mix)}")
+    print(f"robust: {len(robust)} examples  originals={dict(robust_mix)} augmented={dict(aug_mix)}")
     print(f"written to {args.out}")
 
 
