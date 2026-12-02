@@ -32,7 +32,7 @@ import torch  # noqa: E402
 from peft import PeftModel  # noqa: E402
 from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
 
-from veritool.verifier import score_output  # noqa: E402
+from veritool.verifier import extract_calls, score_output  # noqa: E402
 
 DATASET_INFO = {
     "dpo_train": {
@@ -50,12 +50,22 @@ DATASET_INFO = {
 
 
 def reference_call(row: dict) -> dict | None:
+    """Read the reference call from either representation.
+
+    The SFT data moved to rendering calls as `<tool_call>` blocks inside an assistant message;
+    an older builder wrote them as `function_call` turns. Both are accepted so the script keeps
+    working across data versions — the first version of this function only understood the old
+    shape and returned None for every row, which silently produced zero pairs.
+    """
     for turn in row["conversations"]:
         if turn.get("from") == "function_call":
             try:
                 return json.loads(turn["value"])
             except json.JSONDecodeError:
-                return None
+                continue
+        calls, _ = extract_calls(turn.get("value") or "")
+        if calls:
+            return calls[0]
     return None
 
 
