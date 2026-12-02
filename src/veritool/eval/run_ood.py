@@ -18,7 +18,9 @@ from typing import Any
 from .model import LocalChatModel
 from .ood import aggregate, load_ood, score_record
 
-DEFAULT_DATA = Path(__file__).resolve().parents[3] / "data/processed/ood.jsonl"
+_ROOT = Path(__file__).resolve().parents[3]          # the repository
+_CANDIDATES = [_ROOT / "data/processed/ood.jsonl", _ROOT.parent / "data/processed/ood.jsonl"]
+DEFAULT_DATA = next((p for p in _CANDIDATES if p.exists()), _CANDIDATES[0])
 
 
 def run(
