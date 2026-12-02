@@ -8,8 +8,8 @@ post-training pipeline (SFT → DPO) that measurably reduces the four failure mo
 dominate tool calling.
 
 > Status: **working end to end**. Base model, two SFT arms and both evaluation suites are
-> measured; results are in [`docs/RESULTS.md`](docs/RESULTS.md). DPO and multi-turn evaluation
-> are not run yet.
+> measured; results are in [`docs/RESULTS.md`](docs/RESULTS.md). DPO was run and did not help
+> (both attempts are documented); multi-turn evaluation is not covered.
 
 ---
 
@@ -184,7 +184,7 @@ docs/         data card, experiment report, model card
 | Data pipeline: adapt, dedup, tool-family split, augmentation | done |
 | Robustness augmentation | done |
 | SFT baseline (clean vs robustness) | done: BFCL flat, OOD +7 |
-| Verifier-ranked DPO | planned |
+| Verifier-ranked DPO | run, negative result (`docs/RESULTS.md`) |
 | OOD tool-family evaluation (`eval/ood.py`, `eval/run_ood.py`) | done |
 
 ## Relation to prior work
