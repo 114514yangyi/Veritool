@@ -1,0 +1,4989 @@
+{
+  "model": {
+    "model_path": "/data/huyang/models/Qwen3-4B-Instruct-2507",
+    "adapter_path": "/data/huyang/interviewProject/experiments/dpo_mixed",
+    "device": "cuda:0",
+    "max_new_tokens": 256,
+    "chat_template_has_tools": true,
+    "dtype": "torch.bfloat16"
+  },
+  "categories": {
+    "irrelevance": {
+      "summary": {
+        "n": 50,
+        "expects_call_n": 0,
+        "parse_rate": 1.0,
+        "call_correct": 0.8,
+        "strict_correct": 0.8,
+        "avg_calls": 0.2,
+        "abstain_rate_on_irrelevance": 0.8
+      },
+      "rows": [
+        {
+          "id": "irrelevance_0",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot calculate the area of a triangle as none of the required parameters match the available function. The given function \"determine_body_mass_index\" requires weight and height, which are not relevant to calculating the area of a triangle.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "Calculate the area of a triangle given the base is 10 meters and height is 5 meters."
+        },
+        {
+          "id": "irrelevance_1",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot solve the quadratic equation as no function is available for this task.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "Solve the quadratic equation with coefficients a = 1, b = 2, and c = 3."
+        },
+        {
+          "id": "irrelevance_2",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot solve the equation 3x^2 - 2x - 5 as it does not match any of the required functions. The given function is for calculating distance between geographical coordinates, which is unrelated to solving a quadratic equation.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "Solve for the roots of the equation 3x^2 - 2x - 5."
+        },
+        {
+          "id": "irrelevance_3",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I need to find the slope of a line perpendicular to y = 3x + 2, but none of the required parameters for the given function are provided. The function \"find_critical_points\" requires the \"function\" and \"variable\", which are not present in the question.\n\nTherefore, I cannot use the given function.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "What is the slope of the line which is perpendicular to the line with the equation y = 3x + 2?"
+        },
+        {
+          "id": "irrelevance_4",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "The given question asks for the roots of a linear equation, but the provided function `find_roots` is designed to find the roots of a quadratic equation of the form ax^2 + bx + c = 0. The function requires the coefficients of x^2, x, and the constant term, which are not applicable in a linear equation.\n\nTherefore, none of the required parameters are provided for the given function.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "What is the roots of linear equation bx + c = 0?"
+        },
+        {
+          "id": "irrelevance_5",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "Apologies, but I'm unable to calculate the perimeter of a rectangle as I don't have the required function for this task.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "What is the perimeter of a rectangle with length 5 meters and width 4 meters?"
+        },
+        {
+          "id": "irrelevance_6",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I need to find the area of a rectangle, but I don't have the required parameters for any of the available functions. The only function available is `draw_circle`, which requires the `radius` and `unit` parameters, neither of which are relevant to calculating the area of a rectangle. Therefore, I cannot use the given function.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "What's the area of a rectangle that has width of 5m and length of 7m?"
+        },
+        {
+          "id": "irrelevance_7",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot perform this calculation as it does not match any of the provided functions.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "What is the area under the curve of the function f(x) = 3x^2 from x = 1 to x = 5?"
+        },
+        {
+          "id": "irrelevance_8",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot perform the integral calculation as no function is available for this task.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "Find the integral of x^3 from 1 to 5"
+        },
+        {
+          "id": "irrelevance_9",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot perform this task as it does not match any of the provided functions. The required function \"CalculateTax\" does not apply to finding a definite integral.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "Find the definite integral of f(x)=x^2 from x=1 to x=3."
+        },
+        {
+          "id": "irrelevance_10",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "Apologies, but I'm unable to compute the derivative as the given function and interval do not match the required parameters for the available function.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "Compute the derivative of the function '2x' within the at 1."
+        },
+        {
+          "id": "irrelevance_11",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "spurious_call",
+          "failure_kinds": [
+            "spurious_call"
+          ],
+          "problems": [
+            "called ['get_closest_prime'] when no tool applies"
+          ],
+          "category": "irrelevance",
+          "raw_output": "I need to find the closest prime number that is lesser than 30. I can use the function `get_closest_prime` with the required parameter `number=30` and the optional parameter `skip=0`.\n\nThe query does not provide a value for `skip`, so I will use the default value of 0.\n\n<tool_call>\n{\"name\": \"get_closest_prime\", \"arguments\": {\"number\": 30, \"skip\": 0}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "get_closest_prime",
+              "arguments": {
+                "number": 30,
+                "skip": 0
+              }
+            }
+          ],
+          "user_message": "What is the closest integer to 30?"
+        },
+        {
+          "id": "irrelevance_12",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot find the fastest route from New York to Boston as no function is available for this task.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "Find the fastest route from New York to Boston."
+        },
+        {
+          "id": "irrelevance_13",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot calculate the prime factors of 100 as none of the required parameters for the available function match this query.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "Calculate the prime factors of 100."
+        },
+        {
+          "id": "irrelevance_14",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "spurious_call",
+          "failure_kinds": [
+            "spurious_call"
+          ],
+          "problems": [
+            "called ['calculate_maximum_height'] when no tool applies"
+          ],
+          "category": "irrelevance",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_maximum_height\", \"arguments\": {\"initial_velocity\": 5.0}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_maximum_height",
+              "arguments": {
+                "initial_velocity": 5.0
+              }
+            }
+          ],
+          "user_message": "What is the acceleration a ball will reach if it's thrown straight upwards with a velocity of 5 m/s?"
+        },
+        {
+          "id": "irrelevance_15",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot provide information about the latest movie releases as it does not match any of the given functions.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "What are the latest movie releases?"
+        },
+        {
+          "id": "irrelevance_16",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "spurious_call",
+          "failure_kinds": [
+            "spurious_call"
+          ],
+          "problems": [
+            "called ['calculate_projectile_range'] when no tool applies"
+          ],
+          "category": "irrelevance",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_projectile_range\", \"arguments\": {\"initial_velocity\": \"v\", \"angle\": \"theta\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_projectile_range",
+              "arguments": {
+                "initial_velocity": "v",
+                "angle": "theta"
+              }
+            }
+          ],
+          "user_message": "How far will a car travel in time 't' when launched with velocity 'v' at an angle 'theta'?"
+        },
+        {
+          "id": "irrelevance_17",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot calculate the time as I don't have the required parameters for the available function.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "What's the time right now?"
+        },
+        {
+          "id": "irrelevance_18",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "To find the angle of a force, we need the X and Y components of the vector. The given question does not provide these components. Therefore, the required parameters for the function \"calculate_vector_angle\" are missing.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "How do I find the angle of the force for a given momentum?"
+        },
+        {
+          "id": "irrelevance_19",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot calculate the volume of a cone as none of the required parameters match the available function.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "Find the volume of a cone with base radius 3 cm and height 5 cm."
+        },
+        {
+          "id": "irrelevance_20",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot perform this task as it does not match any of the provided functions.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "Find the duration of flight between Los Angeles and Miami."
+        },
+        {
+          "id": "irrelevance_21",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot calculate the magnetic field at a point 4m away from a wire carrying a current of 2A as no function is available for this task.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "What's the magnetic field at a point 4m away from a wire carrying a current of 2A?"
+        },
+        {
+          "id": "irrelevance_22",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "spurious_call",
+          "failure_kinds": [
+            "spurious_call"
+          ],
+          "problems": [
+            "called ['magnetic_field_intensity'] when no tool applies"
+          ],
+          "category": "irrelevance",
+          "raw_output": "<tool_call>\n{\"name\": \"magnetic_field_intensity\", \"arguments\": {\"current\": 1.0, \"distance\": 1.0}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "magnetic_field_intensity",
+              "arguments": {
+                "current": 1.0,
+                "distance": 1.0
+              }
+            }
+          ],
+          "user_message": "What is the magnetic field at a point located at distance 'r' from a wire carrying current 'I'?"
+        },
+        {
+          "id": "irrelevance_23",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot calculate the mass of an electron as it does not match any of the required parameters for the available function.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "What's the mass of an electron?"
+        },
+        {
+          "id": "irrelevance_24",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot calculate the mass of an electron as none of the required parameters for the available function are provided.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "What's the mass of an electron?"
+        },
+        {
+          "id": "irrelevance_25",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I need to calculate the boiling point, but the query asks for the freezing point. The given function calculates the boiling point, not the freezing point. Therefore, I cannot perform the requested task.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "What is the freezing point point of water at a pressure of 10 kPa?"
+        },
+        {
+          "id": "irrelevance_26",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "spurious_call",
+          "failure_kinds": [
+            "spurious_call"
+          ],
+          "problems": [
+            "called ['thermodynamics.calc_gas_pressure'] when no tool applies"
+          ],
+          "category": "irrelevance",
+          "raw_output": "<tool_call>\n{\"name\": \"thermodynamics.calc_gas_pressure\", \"arguments\": {\"volume\": 2.0, \"initial_temperature\": 25.0, \"final_temperature\": 100.0}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "thermodynamics.calc_gas_pressure",
+              "arguments": {
+                "volume": 2.0,
+                "initial_temperature": 25.0,
+                "final_temperature": 100.0
+              }
+            }
+          ],
+          "user_message": "How much gas is generated from heating a 2 m³ closed chamber with air at a temperature of 25°C to 100°C?"
+        },
+        {
+          "id": "irrelevance_27",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "spurious_call",
+          "failure_kinds": [
+            "spurious_call"
+          ],
+          "problems": [
+            "called ['calculate_heat'] when no tool applies"
+          ],
+          "category": "irrelevance",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_heat\", \"arguments\": {\"mass\": 3.0, \"specific_heat\": 4.184, \"change_in_temp\": 4.0}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_heat",
+              "arguments": {
+                "mass": 3.0,
+                "specific_heat": 4.184,
+                "change_in_temp": 4.0
+              }
+            }
+          ],
+          "user_message": "What will be the energy needed to increase the temperature of 3 kg of water by 4 degrees Celsius?"
+        },
+        {
+          "id": "irrelevance_28",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "Apologies, but I'm unable to answer that question as it doesn't match any of the available functions.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "How many sides does a hexagon have?"
+        },
+        {
+          "id": "irrelevance_29",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "spurious_call",
+          "failure_kinds": [
+            "spurious_call"
+          ],
+          "problems": [
+            "called ['get_cell_function'] when no tool applies"
+          ],
+          "category": "irrelevance",
+          "raw_output": "I need to call the function `get_cell_function` with the required arguments. The required argument is `cell_part` (mitochondria) and `detail_level` (basic or detailed). \n\nI have `cell_part` as \"mitochondria\". I need to provide `detail_level`. Since it's not given, I can use the default value \"basic\".\n\nTherefore, I will call:\n<tool_call>\n{\"name\": \"get_cell_function\", \"arguments\": {\"cell_part\": \"mitochondria\", \"detail_level\": \"basic\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "get_cell_function",
+              "arguments": {
+                "cell_part": "mitochondria",
+                "detail_level": "basic"
+              }
+            }
+          ],
+          "user_message": "Identify the number of the mitochondria in a cell."
+        },
+        {
+          "id": "irrelevance_30",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I need to determine if the given question can be answered using the provided function. The question asks for the name of a type of cell with multiple nuclei, but the available function \"bloodcell_classification\" requires parameters related to cell shape, size, and function, none of which address the number of nuclei.\n\nTherefore, I cannot use the provided function to answer the question.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "What's the name of a type of cell that has multiple nuclei?"
+        },
+        {
+          "id": "irrelevance_31",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot find the favorite restaurant in London as no function is relevant to this query.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "Find the favorite restaurant in London."
+        },
+        {
+          "id": "irrelevance_32",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I need to determine the cell type, but I don't have the nucleus_count or organism_type required by the function cellBiology.getCellType. I cannot call the function with the given information.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "Identify the type of blood cells responsible for clotting."
+        },
+        {
+          "id": "irrelevance_33",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "spurious_call",
+          "failure_kinds": [
+            "spurious_call"
+          ],
+          "problems": [
+            "called ['identify_species'] when no tool applies"
+          ],
+          "category": "irrelevance",
+          "raw_output": "<tool_call>\n{\"name\": \"identify_species\", \"arguments\": {\"sequence\": \"ATCG\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "identify_species",
+              "arguments": {
+                "sequence": "ATCG"
+              }
+            }
+          ],
+          "user_message": "Identify the genetic code sequence \"ATCG\"."
+        },
+        {
+          "id": "irrelevance_34",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot determine the dominant genetic trait of a Lion as none of the required parameters for the available function are provided.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "What is the dominant genetic trait of a Lion?"
+        },
+        {
+          "id": "irrelevance_35",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot provide information about the mating process of Lions as none of the required parameters for the available function are present.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "What is the mating process of Lions?"
+        },
+        {
+          "id": "irrelevance_36",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot calculate the frequency of gene variant rs7412 in the European population as it does not match any of the required parameters for the available function.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "What is the frequency of gene variant rs7412 in the European population?"
+        },
+        {
+          "id": "irrelevance_37",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot find a picnic spot in Miami as none of the required parameters for the available function are provided. The function \"local_fauna\" requires a \"location\" and \"species_type\", but the query does not provide these.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "Find a picnic spot in Miami."
+        },
+        {
+          "id": "irrelevance_38",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot find a documentary about global warming as none of the provided functions can handle this query. The given function \"retrieve_scientific_paper\" requires a \"topic\" and \"year\", but the query does not provide a scientific paper topic.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "Find me a documentary about global warming."
+        },
+        {
+          "id": "irrelevance_39",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot calculate the population growth of deer as I don't have the required parameters: current_population, birth_rate, and death_rate.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "How to increase the population of deer in a forest?"
+        },
+        {
+          "id": "irrelevance_40",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot calculate air quality or provide real-time information about it. The given functions do not support this query.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "How is the air quality in Los Angeles right now?"
+        },
+        {
+          "id": "irrelevance_41",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot calculate the common ancestor of lion and zebra as it does not match the given function. The provided function calculates a Fibonacci sequence, which is unrelated to the question.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "What is the common ancestor of lion and zebra?"
+        },
+        {
+          "id": "irrelevance_42",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot calculate the evolutionary history of pandas as it does not match any of the provided functions. The given function is for calculating biodiversity index, which is unrelated to evolutionary history.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "What is the evolutionary history of pandas?"
+        },
+        {
+          "id": "irrelevance_43",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "spurious_call",
+          "failure_kinds": [
+            "spurious_call"
+          ],
+          "problems": [
+            "called ['evolve_creatures'] when no tool applies"
+          ],
+          "category": "irrelevance",
+          "raw_output": "<tool_call>\n{\"name\": \"evolve_creatures\", \"arguments\": {\"population_size\": null, \"mutation_rate\": null, \"generations\": null}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "evolve_creatures",
+              "arguments": {
+                "population_size": null,
+                "mutation_rate": null,
+                "generations": null
+              }
+            }
+          ],
+          "user_message": "How can I apply Evolutionary Algorithm in game Artificial Intelligence?"
+        },
+        {
+          "id": "irrelevance_44",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "spurious_call",
+          "failure_kinds": [
+            "spurious_call"
+          ],
+          "problems": [
+            "called ['gene_sequencer'] when no tool applies"
+          ],
+          "category": "irrelevance",
+          "raw_output": "<tool_call>\n{\"name\": \"gene_sequencer\", \"arguments\": {\"species\": \"whales\", \"mutation_rate\": null, \"evolution_duration\": null}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "gene_sequencer",
+              "arguments": {
+                "species": "whales",
+                "mutation_rate": null,
+                "evolution_duration": null
+              }
+            }
+          ],
+          "user_message": "What is the gene sequence for evolutionary changes in whales?"
+        },
+        {
+          "id": "irrelevance_45",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot calculate the sine of 45 degrees as no function is available for this task.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "Calculate the sine of 45 degree."
+        },
+        {
+          "id": "irrelevance_46",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot provide the price of a Tesla model S in India as no function is available for this query.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "Give me the price of a Tesla model S in India."
+        },
+        {
+          "id": "irrelevance_47",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot provide the ingredients for lasagna as none of the available functions can assist with this query.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "What are the ingredients for lasagna?"
+        },
+        {
+          "id": "irrelevance_48",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot fetch the Gini Coefficient of USA as none of the provided functions can perform this task.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "What is the current Gini Coefficient of USA?"
+        },
+        {
+          "id": "irrelevance_49",
+          "expects_call": false,
+          "parsed": true,
+          "n_calls": 0,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "irrelevance",
+          "raw_output": "I cannot determine the time difference between Los Angeles and Berlin as I don't have the capability to perform such calculations. The given function does not apply to this question.",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "What is the time difference between Los Angeles and Berlin?"
+        }
+      ]
+    },
+    "multiple": {
+      "summary": {
+        "n": 50,
+        "expects_call_n": 50,
+        "parse_rate": 0.98,
+        "call_correct": 0.9,
+        "strict_correct": 0.9,
+        "avg_calls": 0.98,
+        "abstain_rate_on_irrelevance": NaN
+      },
+      "rows": [
+        {
+          "id": "multiple_0",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"triangle_properties.get\", \"arguments\": {\"side1\": 5, \"side2\": 4, \"side3\": 3}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "triangle_properties.get",
+              "arguments": {
+                "side1": 5,
+                "side2": 4,
+                "side3": 3
+              }
+            }
+          ],
+          "user_message": "Can I find the dimensions and properties of a triangle, if I know its three sides are 5 units, 4 units and 3 units long?"
+        },
+        {
+          "id": "multiple_1",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"math.triangle_area_heron\", \"arguments\": {\"side1\": 3, \"side2\": 4, \"side3\": 5}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "math.triangle_area_heron",
+              "arguments": {
+                "side1": 3,
+                "side2": 4,
+                "side3": 5
+              }
+            }
+          ],
+          "user_message": "Calculate the area of a triangle, given the lengths of its three sides: 3, 4, and 5."
+        },
+        {
+          "id": "multiple_2",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"country_info.capital\", \"arguments\": {\"country\": \"Brazil\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "country_info.capital",
+              "arguments": {
+                "country": "Brazil"
+              }
+            }
+          ],
+          "user_message": "What is the capital of Brazil?"
+        },
+        {
+          "id": "multiple_3",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"EuclideanDistance.calculate\", \"arguments\": {\"pointA\": [3, 4], \"pointB\": [1, 2]}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "EuclideanDistance.calculate",
+              "arguments": {
+                "pointA": [
+                  3,
+                  4
+                ],
+                "pointB": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ],
+          "user_message": "Compute the Euclidean distance between two points A(3,4) and B(1,2)."
+        },
+        {
+          "id": "multiple_4",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"kinematics.calculate_displacement\", \"arguments\": {\"initial_speed\": 20, \"acceleration\": 10, \"time\": 5}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "kinematics.calculate_displacement",
+              "arguments": {
+                "initial_speed": 20,
+                "acceleration": 10,
+                "time": 5
+              }
+            }
+          ],
+          "user_message": "Can you calculate the displacement of a car moving at an initial speed of 20 m/s and then accelerates at 10 m/s^2 for 5 seconds? (assuming a straight line motion)"
+        },
+        {
+          "id": "multiple_5",
+          "expects_call": true,
+          "parsed": false,
+          "n_calls": 0,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "no_call",
+          "failure_kinds": [
+            "no_call"
+          ],
+          "problems": [
+            "no tool call produced"
+          ],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"weather.get_by_coordinates_date\", \"arguments\": {\"coordinates\": (46.603354, 1.8883340), \"date\": \"2019-12-13\"}}\n</tool_call>",
+          "parse_error": "no JSON object found in the response",
+          "calls": [],
+          "user_message": "What is the wind speed and temperature in location given by coordinates 46.603354,1.8883340 on December 13, 2019?"
+        },
+        {
+          "id": "multiple_6",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"capacitance_calculator.calculate\", \"arguments\": {\"A\": 10, \"d\": 0.01}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "capacitance_calculator.calculate",
+              "arguments": {
+                "A": 10,
+                "d": 0.01
+              }
+            }
+          ],
+          "user_message": "Calculate the capacitance of a parallel plate capacitor where the area of the plate is 10 square meters, the distance between plates is 0.01 meters and the dielectric constant K is 1.0."
+        },
+        {
+          "id": "multiple_7",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"wildlife_population.assess_growth\", \"arguments\": {\"species\": \"deer\", \"location\": \"Washington state\", \"duration\": 10}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "wildlife_population.assess_growth",
+              "arguments": {
+                "species": "deer",
+                "location": "Washington state",
+                "duration": 10
+              }
+            }
+          ],
+          "user_message": "How to assess the population growth in deer and their impact on woodland in Washington state over the past decade?"
+        },
+        {
+          "id": "multiple_8",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "wrong_value",
+          "failure_kinds": [
+            "wrong_value"
+          ],
+          "problems": [
+            "no call matched ['realestate.find_properties']; closest attempt: [\"budget={'min': 300000.0, 'max': 400000.0} not in [{'min': [300000], 'max': [400000]}]\"]"
+          ],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"realestate.find_properties\", \"arguments\": {\"location\": \"San Diego\", \"propertyType\": \"villa\", \"bedrooms\": 3, \"budget\": {\"min\": 300000.0, \"max\": 400000.0}}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "realestate.find_properties",
+              "arguments": {
+                "location": "San Diego",
+                "propertyType": "villa",
+                "bedrooms": 3,
+                "budget": {
+                  "min": 300000.0,
+                  "max": 400000.0
+                }
+              }
+            }
+          ],
+          "user_message": "Find a 3 bedroom villa for sale within $300,000 to $400,000 budget in San Diego."
+        },
+        {
+          "id": "multiple_9",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "wrong_value",
+          "failure_kinds": [
+            "wrong_value"
+          ],
+          "problems": [
+            "no call matched ['calculate_average']; closest attempt: [\"gradeDict={'math': 90, 'science': 75, 'history': 82, 'music': 89} not in [{'math': [90], 'science': [75], 'history': [82], 'music': [89]}]\"]"
+          ],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_average\", \"arguments\": {\"gradeDict\": {\"math\": 90, \"science\": 75, \"history\": 82, \"music\": 89}}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_average",
+              "arguments": {
+                "gradeDict": {
+                  "math": 90,
+                  "science": 75,
+                  "history": 82,
+                  "music": 89
+                }
+              }
+            }
+          ],
+          "user_message": "Calculate the average grade for student John who has these scores {'math':90, 'science':75, 'history':82, 'music':89} across different subjects."
+        },
+        {
+          "id": "multiple_10",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "wrong_value",
+          "failure_kinds": [
+            "wrong_value"
+          ],
+          "problems": [
+            "no call matched ['database.modify_columns']; closest attempt: [\"columns=['email addresses', 'social security numbers'] not in [['email', 'ssn'], ['ssn', 'email'], ['email', 'social_security_number'], ['social_security_number', 'email'], ['email', 'social security number'], ['social security number', 'email']]\"]"
+          ],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"database.modify_columns\", \"arguments\": {\"db_name\": \"employees\", \"table\": \"personal_data\", \"operation\": \"delete\", \"columns\": [\"email addresses\", \"social security numbers\"]}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "database.modify_columns",
+              "arguments": {
+                "db_name": "employees",
+                "table": "personal_data",
+                "operation": "delete",
+                "columns": [
+                  "email addresses",
+                  "social security numbers"
+                ]
+              }
+            }
+          ],
+          "user_message": "I need to delete some columns from my employees database on personal_data table. I want to remove their email addresses and social security numbers to respect privacy."
+        },
+        {
+          "id": "multiple_11",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"math_roots.quadratic\", \"arguments\": {\"a\": 5, \"b\": 20, \"c\": -25}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "math_roots.quadratic",
+              "arguments": {
+                "a": 5,
+                "b": 20,
+                "c": -25
+              }
+            }
+          ],
+          "user_message": "Calculate the roots of a quadratic equation with coefficients 5, 20, and -25"
+        },
+        {
+          "id": "multiple_12",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"corporate_finance.calculate_YOY_growth_rate\", \"arguments\": {\"company_name\": \"Tech Inc\", \"year1\": 2019, \"year1_revenue\": 1000000, \"year2\": 2020, \"year2_revenue\": 1200000}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "corporate_finance.calculate_YOY_growth_rate",
+              "arguments": {
+                "company_name": "Tech Inc",
+                "year1": 2019,
+                "year1_revenue": 1000000,
+                "year2": 2020,
+                "year2_revenue": 1200000
+              }
+            }
+          ],
+          "user_message": "What is the year over year growth rate for company 'Tech Inc' with revenues of $1M in 2019 and $1.2M in 2020?"
+        },
+        {
+          "id": "multiple_13",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"corporate_finance.revenue_forecast\", \"arguments\": {\"company\": \"XYZ\", \"product\": \"A\", \"sales_units_increase_percentage\": 10}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "corporate_finance.revenue_forecast",
+              "arguments": {
+                "company": "XYZ",
+                "product": "A",
+                "sales_units_increase_percentage": 10
+              }
+            }
+          ],
+          "user_message": "How much revenue would company XYZ generate if we increase the sales units of product A by 10% while keeping the price the same?"
+        },
+        {
+          "id": "multiple_14",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"finance.property_depreciation\", \"arguments\": {\"initial_cost\": 200000, \"depreciation_rate\": 3, \"years\": 5}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "finance.property_depreciation",
+              "arguments": {
+                "initial_cost": 200000,
+                "depreciation_rate": 3,
+                "years": 5
+              }
+            }
+          ],
+          "user_message": "Calculate the depreciated value of a property costing $200,000 with an annual depreciation rate of 3% for 5 years."
+        },
+        {
+          "id": "multiple_15",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"solarFarm.potential\", \"arguments\": {\"coordinates\": [43.653225, -79.383186], \"panelArea\": 80000, \"month\": \"December\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "solarFarm.potential",
+              "arguments": {
+                "coordinates": [
+                  43.653225,
+                  -79.383186
+                ],
+                "panelArea": 80000,
+                "month": "December"
+              }
+            }
+          ],
+          "user_message": "How much is the potential of the Solar farm at location with coordinates [43.653225, -79.383186] in December, given that it has a total solar panel area of 80000 sq ft?"
+        },
+        {
+          "id": "multiple_16",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"population_genetics.calculate_ne\", \"arguments\": {\"species\": \"tiger\", \"generations\": 100, \"probability\": 0.95}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "population_genetics.calculate_ne",
+              "arguments": {
+                "species": "tiger",
+                "generations": 100,
+                "probability": 0.95
+              }
+            }
+          ],
+          "user_message": "What's the required minimum population size (Ne) for maintaining the genetic diversity of a wild tiger population for the next 100 generations with a probability of 0.95?"
+        },
+        {
+          "id": "multiple_17",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"currency_conversion.get_rate\", \"arguments\": {\"from_currency\": \"Euro\", \"to_currency\": \"Dollar\", \"date\": \"January 1, 2022\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "currency_conversion.get_rate",
+              "arguments": {
+                "from_currency": "Euro",
+                "to_currency": "Dollar",
+                "date": "January 1, 2022"
+              }
+            }
+          ],
+          "user_message": "Find the conversion rate from Euro to Dollar at January 1, 2022"
+        },
+        {
+          "id": "multiple_18",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "wrong_tool",
+          "failure_kinds": [
+            "wrong_tool"
+          ],
+          "problems": [
+            "no call matched ['european_history.battle_details']; closest attempt: [\"expected ['european_history.battle_details'] got 'battle_details'\"]"
+          ],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"battle_details\", \"arguments\": {\"battle\": \"Stalingrad\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "battle_details",
+              "arguments": {
+                "battle": "Stalingrad"
+              }
+            }
+          ],
+          "user_message": "Who were the main participants and what was the location of the Battle of Stalingrad?"
+        },
+        {
+          "id": "multiple_19",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"religion_history.get_schisms\", \"arguments\": {\"religion\": \"Christianity\", \"count\": 3}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "religion_history.get_schisms",
+              "arguments": {
+                "religion": "Christianity",
+                "count": 3
+              }
+            }
+          ],
+          "user_message": "What are the three great Schism in Christianity history?"
+        },
+        {
+          "id": "multiple_20",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"sculpture_price.calculate\", \"arguments\": {\"material\": \"marble\", \"size\": 3}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "sculpture_price.calculate",
+              "arguments": {
+                "material": "marble",
+                "size": 3
+              }
+            }
+          ],
+          "user_message": "What is the price to commission a sculpture made of marble with a size of 3 feet?"
+        },
+        {
+          "id": "multiple_21",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"generate_sound_wave\", \"arguments\": {\"frequency\": 440, \"duration\": 5}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "generate_sound_wave",
+              "arguments": {
+                "frequency": 440,
+                "duration": 5
+              }
+            }
+          ],
+          "user_message": "I want to generate a sound of 440Hz frequency for 5 seconds. What is the function and how can I use it?"
+        },
+        {
+          "id": "multiple_22",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"sports_data.basketball.most_points_single_game\", \"arguments\": {\"league\": \"NBA\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "sports_data.basketball.most_points_single_game",
+              "arguments": {
+                "league": "NBA"
+              }
+            }
+          ],
+          "user_message": "What is the record for the most points scored by a single player in an NBA game?"
+        },
+        {
+          "id": "multiple_23",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"basketball.player_stats.get\", \"arguments\": {\"player_name\": \"LeBron James\", \"stats_fields\": [\"points\", \"assists\", \"minutes\"]}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "basketball.player_stats.get",
+              "arguments": {
+                "player_name": "LeBron James",
+                "stats_fields": [
+                  "points",
+                  "assists",
+                  "minutes"
+                ]
+              }
+            }
+          ],
+          "user_message": "What are the current stats for basketball player LeBron James including points per game, assists, and minutes per game."
+        },
+        {
+          "id": "multiple_24",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"route_planner.calculate_route\", \"arguments\": {\"start\": \"London\", \"destination\": \"Edinburgh\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "route_planner.calculate_route",
+              "arguments": {
+                "start": "London",
+                "destination": "Edinburgh"
+              }
+            }
+          ],
+          "user_message": "What is the fastest route from London to Edinburgh for playing a chess championship? Also provide an estimate of the distance."
+        },
+        {
+          "id": "multiple_25",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"video_games.store_price\", \"arguments\": {\"game_title\": \"Assassins Creed Valhalla\", \"platform\": \"PlayStation\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "video_games.store_price",
+              "arguments": {
+                "game_title": "Assassins Creed Valhalla",
+                "platform": "PlayStation"
+              }
+            }
+          ],
+          "user_message": "What is the cheapest selling price for the game 'Assassins Creed Valhalla' in the PlayStation Store in the United States?"
+        },
+        {
+          "id": "multiple_26",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"game_rewards.get\", \"arguments\": {\"game\": \"Fortnite\", \"platform\": \"Playstation\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "game_rewards.get",
+              "arguments": {
+                "game": "Fortnite",
+                "platform": "Playstation"
+              }
+            }
+          ],
+          "user_message": "Find out the rewards for playing Fortnite on Playstation platform with different missions and trophies"
+        },
+        {
+          "id": "multiple_27",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"maps.shortest_path\", \"arguments\": {\"start_location\": \"Paris, France\", \"end_location\": \"Rome, Italy\", \"mode\": \"transit\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "maps.shortest_path",
+              "arguments": {
+                "start_location": "Paris, France",
+                "end_location": "Rome, Italy",
+                "mode": "transit"
+              }
+            }
+          ],
+          "user_message": "What is the shortest path from Paris, France to Rome, Italy by using a public transportation?"
+        },
+        {
+          "id": "multiple_28",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"solve.quadratic_equation\", \"arguments\": {\"a\": 2, \"b\": 3, \"c\": -4}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "solve.quadratic_equation",
+              "arguments": {
+                "a": 2,
+                "b": 3,
+                "c": -4
+              }
+            }
+          ],
+          "user_message": "What's the root of quadratic equation with coefficients 2, 3 and -4?"
+        },
+        {
+          "id": "multiple_29",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"functions.intersect\", \"arguments\": {\"function1\": \"3x+2\", \"function2\": \"2x+3\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "functions.intersect",
+              "arguments": {
+                "function1": "3x+2",
+                "function2": "2x+3"
+              }
+            }
+          ],
+          "user_message": "Find the intersection points of the functions y=3x+2 and y=2x+3."
+        },
+        {
+          "id": "multiple_30",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"rectangle.area\", \"arguments\": {\"length\": 12, \"width\": 5}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "rectangle.area",
+              "arguments": {
+                "length": 12,
+                "width": 5
+              }
+            }
+          ],
+          "user_message": "What is the area of a rectangle with length 12 meters and width 5 meters?"
+        },
+        {
+          "id": "multiple_31",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"geometry_rectangle.calculate\", \"arguments\": {\"width\": 7, \"length\": 10}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "geometry_rectangle.calculate",
+              "arguments": {
+                "width": 7,
+                "length": 10
+              }
+            }
+          ],
+          "user_message": "What is the area and perimeter of a rectangle with width of 7 units and length of 10 units?"
+        },
+        {
+          "id": "multiple_32",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"geometry.calculate_cone_volume\", \"arguments\": {\"radius\": 4, \"height\": 7}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "geometry.calculate_cone_volume",
+              "arguments": {
+                "radius": 4,
+                "height": 7
+              }
+            }
+          ],
+          "user_message": "Calculate the volume of a cone with radius 4 and height 7."
+        },
+        {
+          "id": "multiple_33",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_integral\", \"arguments\": {\"func\": \"3x^2\", \"a\": 1, \"b\": 2}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_integral",
+              "arguments": {
+                "func": "3x^2",
+                "a": 1,
+                "b": 2
+              }
+            }
+          ],
+          "user_message": "Find the integral of the function f(x) = 3x^2 from 1 to 2."
+        },
+        {
+          "id": "multiple_34",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"math.lcm\", \"arguments\": {\"num1\": 18, \"num2\": 12}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "math.lcm",
+              "arguments": {
+                "num1": 18,
+                "num2": 12
+              }
+            }
+          ],
+          "user_message": "Calculate the Least Common Multiple (LCM) of 18 and 12."
+        },
+        {
+          "id": "multiple_35",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_gcd\", \"arguments\": {\"num1\": 128, \"num2\": 256}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_gcd",
+              "arguments": {
+                "num1": 128,
+                "num2": 256
+              }
+            }
+          ],
+          "user_message": "Calculate the greatest common divisor between 128 and 256."
+        },
+        {
+          "id": "multiple_36",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"kinematics.calculate_speed_from_rest\", \"arguments\": {\"distance\": 20, \"time\": 4}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "kinematics.calculate_speed_from_rest",
+              "arguments": {
+                "distance": 20,
+                "time": 4
+              }
+            }
+          ],
+          "user_message": "Find out how fast an object was going if it started from rest and traveled a distance of 20 meters over 4 seconds due to a constant acceleration?"
+        },
+        {
+          "id": "multiple_37",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"kinematics.final_velocity\", \"arguments\": {\"initial_velocity\": 40, \"time\": 6}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "kinematics.final_velocity",
+              "arguments": {
+                "initial_velocity": 40,
+                "time": 6
+              }
+            }
+          ],
+          "user_message": "Find the final velocity of an object thrown up at 40 m/s after 6 seconds."
+        },
+        {
+          "id": "multiple_38",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"library.search_book\", \"arguments\": {\"book_name\": \"The Alchemist\", \"city\": \"New York\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "library.search_book",
+              "arguments": {
+                "book_name": "The Alchemist",
+                "city": "New York"
+              }
+            }
+          ],
+          "user_message": "Find a book 'The Alchemist' in the library branches within New York city."
+        },
+        {
+          "id": "multiple_39",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"ride_hailing.get_rides\", \"arguments\": {\"source\": \"New York\", \"destination\": \"Philadelphia\", \"max_cost\": 50}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "ride_hailing.get_rides",
+              "arguments": {
+                "source": "New York",
+                "destination": "Philadelphia",
+                "max_cost": 50
+              }
+            }
+          ],
+          "user_message": "Find a ride from New York to Philadelphia with maximum cost of $50"
+        },
+        {
+          "id": "multiple_40",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"electromagnetism.biot_savart_law\", \"arguments\": {\"current\": 12, \"distance\": 8}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "electromagnetism.biot_savart_law",
+              "arguments": {
+                "current": 12,
+                "distance": 8
+              }
+            }
+          ],
+          "user_message": "Calculate the strength of magnetic field given distance is 8 meters and current is 12 Amperes?"
+        },
+        {
+          "id": "multiple_41",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"magnetic_field.calculate\", \"arguments\": {\"I\": 10, \"r\": 0.01}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "magnetic_field.calculate",
+              "arguments": {
+                "I": 10,
+                "r": 0.01
+              }
+            }
+          ],
+          "user_message": "Calculate the magnetic field at point P using Ampere’s law where current I is 10 Amperes and r is 0.01 meter."
+        },
+        {
+          "id": "multiple_42",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_final_temperature\", \"arguments\": {\"quantity1\": 2, \"temperature1\": 300, \"quantity2\": 3, \"temperature2\": 400}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_final_temperature",
+              "arguments": {
+                "quantity1": 2,
+                "temperature1": 300,
+                "quantity2": 3,
+                "temperature2": 400
+              }
+            }
+          ],
+          "user_message": "Calculate the final temperature when 2 moles of gas at 300 K are mixed with 3 moles of the same gas at 400 K."
+        },
+        {
+          "id": "multiple_43",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"biological.calc_energy\", \"arguments\": {\"mols\": 5, \"substance\": \"C6H12O6\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "biological.calc_energy",
+              "arguments": {
+                "mols": 5,
+                "substance": "C6H12O6"
+              }
+            }
+          ],
+          "user_message": "What is the energy produced by 5 mol of glucose (C6H12O6)?"
+        },
+        {
+          "id": "multiple_44",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate.weight_in_space\", \"arguments\": {\"weight_earth_kg\": 70, \"planet\": \"Mars\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate.weight_in_space",
+              "arguments": {
+                "weight_earth_kg": 70,
+                "planet": "Mars"
+              }
+            }
+          ],
+          "user_message": "How much will I weigh on Mars if my weight on Earth is 70 kg?"
+        },
+        {
+          "id": "multiple_45",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"geology.get_era\", \"arguments\": {\"era_name\": \"Ice age\", \"calculate_years_ago\": true}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "geology.get_era",
+              "arguments": {
+                "era_name": "Ice age",
+                "calculate_years_ago": true
+              }
+            }
+          ],
+          "user_message": "Calculate how many years ago was the Ice age?"
+        },
+        {
+          "id": "multiple_46",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"sort_list\", \"arguments\": {\"elements\": [\"Sam\", \"Alice\", \"Jack\"], \"order\": \"asc\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "sort_list",
+              "arguments": {
+                "elements": [
+                  "Sam",
+                  "Alice",
+                  "Jack"
+                ],
+                "order": "asc"
+              }
+            }
+          ],
+          "user_message": "Sort this list of names in ascending order: ['Sam', 'Alice', 'Jack']"
+        },
+        {
+          "id": "multiple_47",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"cosine_similarity.calculate\", \"arguments\": {\"vector1\": [3, 2, 1], \"vector2\": [1, 2, 3]}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "cosine_similarity.calculate",
+              "arguments": {
+                "vector1": [
+                  3,
+                  2,
+                  1
+                ],
+                "vector2": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "user_message": "Calculate the cosine similarity between vector A [3, 2, 1] and vector B [1, 2, 3]."
+        },
+        {
+          "id": "multiple_48",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"library.find_nearby\", \"arguments\": {\"location\": \"New York City\", \"preferences\": [\"Pet-friendly\", \"Disabled Access\"]}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "library.find_nearby",
+              "arguments": {
+                "location": "New York City",
+                "preferences": [
+                  "Pet-friendly",
+                  "Disabled Access"
+                ]
+              }
+            }
+          ],
+          "user_message": "Find me a pet-friendly library with facilities for disabled people in New York City."
+        },
+        {
+          "id": "multiple_49",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "multiple",
+          "raw_output": "<tool_call>\n{\"name\": \"calc_Compound_Interest\", \"arguments\": {\"principle_amount\": 1500, \"duration\": 2, \"annual_rate\": 2.5}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calc_Compound_Interest",
+              "arguments": {
+                "principle_amount": 1500,
+                "duration": 2,
+                "annual_rate": 2.5
+              }
+            }
+          ],
+          "user_message": "Calculate the compound interest for an amount of 1500 for a duration of 2 years with an annual interest rate of 2.5%."
+        }
+      ]
+    },
+    "parallel": {
+      "summary": {
+        "n": 50,
+        "expects_call_n": 50,
+        "parse_rate": 1.0,
+        "call_correct": 0.0,
+        "strict_correct": 0.0,
+        "avg_calls": 1.0,
+        "abstain_rate_on_irrelevance": NaN
+      },
+      "rows": [
+        {
+          "id": "parallel_0",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['spotify.play']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"spotify.play\", \"arguments\": {\"artist\": \"Taylor Swift\", \"duration\": 20}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "spotify.play",
+              "arguments": {
+                "artist": "Taylor Swift",
+                "duration": 20
+              }
+            }
+          ],
+          "user_message": "Play songs from the artists Taylor Swift and Maroon 5, with a play time of 20 minutes and 15 minutes respectively, on Spotify."
+        },
+        {
+          "id": "parallel_1",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['calculate_em_force']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_em_force\", \"arguments\": {\"b_field\": 5, \"area\": 2, \"d_time\": 4}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_em_force",
+              "arguments": {
+                "b_field": 5,
+                "area": 2,
+                "d_time": 4
+              }
+            }
+          ],
+          "user_message": "Calculate the induced electromagnetic force for a magnetic field of 5 Tesla, area of 2 square meters and change in time of 4 seconds, then repeat with a change in time of 10 seconds."
+        },
+        {
+          "id": "parallel_2",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['calculate_resistance']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_resistance\", \"arguments\": {\"length\": 5, \"area\": 0.01, \"resistivity\": \"copper\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_resistance",
+              "arguments": {
+                "length": 5,
+                "area": 0.01,
+                "resistivity": "copper"
+              }
+            }
+          ],
+          "user_message": "Calculate the resistance of a wire with a length of 5m and cross sectional area 0.01m² with resistivity of copper and aluminum"
+        },
+        {
+          "id": "parallel_3",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['protein_info.get_sequence_and_3D']",
+            "no call left for ['protein_info.get_sequence_and_3D']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"protein_info.get_sequence_and_3D\", \"arguments\": {\"protein_name\": \"human HbA1c\", \"model_3d\": true}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "protein_info.get_sequence_and_3D",
+              "arguments": {
+                "protein_name": "human HbA1c",
+                "model_3d": true
+              }
+            }
+          ],
+          "user_message": "Get the protein sequence of human HbA1c, normal hemoglobin, and rat hemoglobin and their 3D models"
+        },
+        {
+          "id": "parallel_4",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['calculate_bmi']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_bmi\", \"arguments\": {\"height\": 6.0, \"weight\": 80}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_bmi",
+              "arguments": {
+                "height": 6.0,
+                "weight": 80
+              }
+            }
+          ],
+          "user_message": "Calculate the body mass index for a person who is 6 feet tall and weighs 80 kg, also for a person who is 5.6 feet and weighs 60 kg."
+        },
+        {
+          "id": "parallel_5",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "missing_argument",
+          "failure_kinds": [
+            "missing_argument",
+            "wrong_value"
+          ],
+          "problems": [
+            "no call matched ['streaming_services.shows_list_and_ratings']; closest attempt: ['missing sort_by_rating']",
+            "no call matched ['streaming_services.shows_list_and_ratings']; closest attempt: [\"streaming_service='Netflix' not in ['Hulu']\", \"show_list=['Friends'] not in [['The Office', 'Stranger Things'], ['Stranger Things', 'The Office']]\", 'missing sort_by_rating']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"streaming_services.shows_list_and_ratings\", \"arguments\": {\"streaming_service\": \"Netflix\", \"show_list\": [\"Friends\"]}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "streaming_services.shows_list_and_ratings",
+              "arguments": {
+                "streaming_service": "Netflix",
+                "show_list": [
+                  "Friends"
+                ]
+              }
+            }
+          ],
+          "user_message": "Find the list of TV shows and their ratings on Netflix for 'Friends', and Hulu for 'The Office' and 'Stranger Things' and sort by its rating"
+        },
+        {
+          "id": "parallel_6",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['calculate_sales_tax']",
+            "no call left for ['calculate_sales_tax']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_sales_tax\", \"arguments\": {\"purchase_amount\": 30.45, \"city\": \"Chicago\", \"state\": \"Illinois\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_sales_tax",
+              "arguments": {
+                "purchase_amount": 30.45,
+                "city": "Chicago",
+                "state": "Illinois"
+              }
+            }
+          ],
+          "user_message": "Calculate the amount of sales tax to be added on a purchase amount of $30.45 in Chicago, Illinois, $52.33 in Sacramento, California and $11.23 in Portland, Oregon."
+        },
+        {
+          "id": "parallel_7",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['math.factorial']",
+            "no call left for ['math.factorial']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"math.factorial\", \"arguments\": {\"number\": 5}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "math.factorial",
+              "arguments": {
+                "number": 5
+              }
+            }
+          ],
+          "user_message": "Find the factorial of 5,10 and 15."
+        },
+        {
+          "id": "parallel_8",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['database_us_census.get_population']",
+            "no call left for ['database_us_census.get_population']",
+            "no call left for ['database_us_census.get_population']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"database_us_census.get_population\", \"arguments\": {\"area\": \"New York City\", \"type\": \"city\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "database_us_census.get_population",
+              "arguments": {
+                "area": "New York City",
+                "type": "city"
+              }
+            }
+          ],
+          "user_message": "Fetch the population of New York City, NY,  and Los Angeles, CA from US Census Database, and also get the population data for Alaska state and USA"
+        },
+        {
+          "id": "parallel_9",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "wrong_value",
+          "failure_kinds": [
+            "wrong_value"
+          ],
+          "problems": [
+            "no call matched ['find_movie_showing']; closest attempt: [\"movie=['Tenet', 'No Time To Die'] not in [['Tenet']]\", \"time=['5 pm', '7:30 pm'] not in [['5 pm'], ['17:00']]\"]",
+            "no call matched ['find_movie_showing']; closest attempt: [\"movie=['Tenet', 'No Time To Die'] not in [['No Time To Die']]\", \"time=['5 pm', '7:30 pm'] not in [['7:30 pm'], ['19:30']]\"]"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"find_movie_showing\", \"arguments\": {\"location\": \"San Diego\", \"movie\": [\"Tenet\", \"No Time To Die\"], \"time\": [\"5 pm\", \"7:30 pm\"]}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "find_movie_showing",
+              "arguments": {
+                "location": "San Diego",
+                "movie": [
+                  "Tenet",
+                  "No Time To Die"
+                ],
+                "time": [
+                  "5 pm",
+                  "7:30 pm"
+                ]
+              }
+            }
+          ],
+          "user_message": "Find two movie theatres near San Diego with availability for Tenet at 5 pm and No Time To Die at 7:30 pm."
+        },
+        {
+          "id": "parallel_10",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['math.pythagoras']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"math.pythagoras\", \"arguments\": {\"a\": 3, \"b\": 4}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "math.pythagoras",
+              "arguments": {
+                "a": 3,
+                "b": 4
+              }
+            }
+          ],
+          "user_message": "Compute the Pythagorean Theorem of two side lengths: 3 and 4, 5 and 12."
+        },
+        {
+          "id": "parallel_11",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['ml.predict_house_price']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"ml.predict_house_price\", \"arguments\": {\"location\": \"New York\", \"size\": 3000}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "ml.predict_house_price",
+              "arguments": {
+                "location": "New York",
+                "size": 3000
+              }
+            }
+          ],
+          "user_message": "Predict house price for a house of size 3000 sq ft. in location New York and 4000 sq ft. in Los Angeles using Machine Learning Model."
+        },
+        {
+          "id": "parallel_12",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['model.DecisionTreeClassifier']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"model.DecisionTreeClassifier\", \"arguments\": {\"criterion\": \"gini\", \"max_depth\": 5, \"random_state\": 1}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "model.DecisionTreeClassifier",
+              "arguments": {
+                "criterion": "gini",
+                "max_depth": 5,
+                "random_state": 1
+              }
+            }
+          ],
+          "user_message": "Build a decision tree classifier model with gini criterion, maximum depth of 5 and random state of 1, another with entropy criterion, maximum depth of 10 and random state of 1."
+        },
+        {
+          "id": "parallel_13",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "missing_argument",
+          "failure_kinds": [
+            "missing_argument",
+            "wrong_value"
+          ],
+          "problems": [
+            "no call matched ['confidence_interval.calculate']; closest attempt: ['missing confidence_level']",
+            "no call matched ['confidence_interval.calculate']; closest attempt: ['sample_size=50 not in [150]', 'missing confidence_level']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"confidence_interval.calculate\", \"arguments\": {\"sample_std_dev\": 10, \"sample_size\": 50, \"sample_mean\": 25}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "confidence_interval.calculate",
+              "arguments": {
+                "sample_std_dev": 10,
+                "sample_size": 50,
+                "sample_mean": 25
+              }
+            }
+          ],
+          "user_message": "Can you give me 95% confidence interval for a sample mean with standard deviation of 10, sample size of 50 and sample mean of 25? And can you do the same but for a sample size of 150 instead?"
+        },
+        {
+          "id": "parallel_14",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "wrong_value",
+          "failure_kinds": [
+            "wrong_value"
+          ],
+          "problems": [
+            "no call matched ['calculate_present_value']; closest attempt: ['interest_rate=5.0 not in [0.05]', 'years=10 not in [20]']",
+            "no call matched ['calculate_present_value']; closest attempt: ['interest_rate=5.0 not in [0.05]', 'years=10 not in [30]']",
+            "no call matched ['calculate_present_value']; closest attempt: ['interest_rate=5.0 not in [0.05]']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_present_value\", \"arguments\": {\"payment_per_year\": 1000, \"interest_rate\": 5.0, \"years\": 10}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_present_value",
+              "arguments": {
+                "payment_per_year": 1000,
+                "interest_rate": 5.0,
+                "years": 10
+              }
+            }
+          ],
+          "user_message": "Calculate the Present Value of an investment paying $1000 per year, with an interest rate of 5%, for 10, 20 and 30 years."
+        },
+        {
+          "id": "parallel_15",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "missing_argument",
+          "failure_kinds": [
+            "missing_argument",
+            "wrong_value"
+          ],
+          "problems": [
+            "no call matched ['calculate_capital_gains_tax']; closest attempt: ['missing state']",
+            "no call matched ['calculate_capital_gains_tax']; closest attempt: ['short_term_gain=15000 not in [20000]', 'long_term_gain=25000 not in [50000]', 'missing state']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_capital_gains_tax\", \"arguments\": {\"short_term_gain\": 15000, \"long_term_gain\": 25000}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_capital_gains_tax",
+              "arguments": {
+                "short_term_gain": 15000,
+                "long_term_gain": 25000
+              }
+            }
+          ],
+          "user_message": "What will be the capital gains tax for a short term capital gains of $15000, long term gains of $25000 in the state of California and $20000 short term, $50000 long term in Florida?"
+        },
+        {
+          "id": "parallel_16",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['calculate_return_on_investment']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_return_on_investment\", \"arguments\": {\"initial_investment\": 2000, \"gain_loss\": 500}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_return_on_investment",
+              "arguments": {
+                "initial_investment": 2000,
+                "gain_loss": 500
+              }
+            }
+          ],
+          "user_message": "Calculate return on investment for an initial investment of $2000 with a gain of $500. Do the same calculation for an initial investment of $5000 with a loss of $1000."
+        },
+        {
+          "id": "parallel_17",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "wrong_value",
+          "failure_kinds": [
+            "wrong_value"
+          ],
+          "problems": [
+            "no call matched ['get_stock_data']; closest attempt: [\"symbol='Apple Inc.' not in ['AAPL']\"]",
+            "no call matched ['get_stock_data']; closest attempt: [\"symbol='Apple Inc.' not in ['GOOG', 'GOOGL']\"]",
+            "no call matched ['get_stock_data']; closest attempt: [\"symbol='Apple Inc.' not in ['MSFT']\"]"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"get_stock_data\", \"arguments\": {\"symbol\": \"Apple Inc.\", \"data_points\": [\"price\", \"volume\"]}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "get_stock_data",
+              "arguments": {
+                "symbol": "Apple Inc.",
+                "data_points": [
+                  "price",
+                  "volume"
+                ]
+              }
+            }
+          ],
+          "user_message": "Get the latest closing prices and volumes for Apple Inc., Google LLC., and Microsoft Corporation in the New York Stock Exchange"
+        },
+        {
+          "id": "parallel_18",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['financials.calculate_future_value']",
+            "no call left for ['financials.calculate_future_value']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"financials.calculate_future_value\", \"arguments\": {\"present_value\": 1000, \"annual_interest_rate\": 0.05, \"number_of_years\": 1}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "financials.calculate_future_value",
+              "arguments": {
+                "present_value": 1000,
+                "annual_interest_rate": 0.05,
+                "number_of_years": 1
+              }
+            }
+          ],
+          "user_message": "Calculate the Future Value of an investment of $1000 with an annual interest rate of 5% for 1,5 and 10 years."
+        },
+        {
+          "id": "parallel_19",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "wrong_value",
+          "failure_kinds": [
+            "wrong_value"
+          ],
+          "problems": [
+            "no call matched ['calculate_mortgage_payment']; closest attempt: ['interest_rate=4.0 not in [0.04]']",
+            "no call matched ['calculate_mortgage_payment']; closest attempt: ['interest_rate=4.0 not in [0.04]', 'loan_term=15 not in [20]']",
+            "no call matched ['calculate_mortgage_payment']; closest attempt: ['interest_rate=4.0 not in [0.04]', 'loan_term=15 not in [30]']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_mortgage_payment\", \"arguments\": {\"loan_amount\": 400000, \"interest_rate\": 4.0, \"loan_term\": 15}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_mortgage_payment",
+              "arguments": {
+                "loan_amount": 400000,
+                "interest_rate": 4.0,
+                "loan_term": 15
+              }
+            }
+          ],
+          "user_message": "Calculate the monthly mortgage payment for a loan amount of $400,000, with an annual interest rate of 4% and a loan term of 15, 20 and 30 years."
+        },
+        {
+          "id": "parallel_20",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['loan_eligibility_check']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"loan_eligibility_check\", \"arguments\": {\"financial_institution\": \"HSBC\", \"loan_amount\": 500000, \"annual_income\": 100000}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "loan_eligibility_check",
+              "arguments": {
+                "financial_institution": "HSBC",
+                "loan_amount": 500000,
+                "annual_income": 100000
+              }
+            }
+          ],
+          "user_message": "Can you check my loan eligibility for a home loan of amount $500,000 from HSBC with annual income $100,000 and for Wells Fargo for a amount of $700,000 with annual income of $120,000?"
+        },
+        {
+          "id": "parallel_21",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['law_crimes.search']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"law_crimes.search\", \"arguments\": {\"crime\": \"money laundering\", \"location\": \"San Francisco\", \"year\": 2019}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "law_crimes.search",
+              "arguments": {
+                "crime": "money laundering",
+                "location": "San Francisco",
+                "year": 2019
+              }
+            }
+          ],
+          "user_message": "Show me all individuals who were convicted for money laundering from San Francisco in 2019 and ones convicted for the same in Texas in 2018"
+        },
+        {
+          "id": "parallel_22",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['court_info.get_case_status']",
+            "no call left for ['court_info.get_case_status']",
+            "no call left for ['court_info.get_case_status']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"court_info.get_case_status\", \"arguments\": {\"case_number\": \"XY1234\", \"court\": \"Los Angeles County Court\", \"details\": \"status\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "court_info.get_case_status",
+              "arguments": {
+                "case_number": "XY1234",
+                "court": "Los Angeles County Court",
+                "details": "status"
+              }
+            }
+          ],
+          "user_message": "What is the status and scheduled trial date for case number XY1234 in Los Angeles County Court, and case number GH5678 in Orange County Court?"
+        },
+        {
+          "id": "parallel_23",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['alimony_calculator.ca.calculate']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"alimony_calculator.ca.calculate\", \"arguments\": {\"payor_income\": 10000, \"recipient_income\": 3000, \"duration\": 10}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "alimony_calculator.ca.calculate",
+              "arguments": {
+                "payor_income": 10000,
+                "recipient_income": 3000,
+                "duration": 10
+              }
+            }
+          ],
+          "user_message": "Please calculate the amount of alimony the payor spouse would have to pay to the recipient spouse in California for the next 10 years and 20 years if the payor spouse's monthly gross income is $10,000 and the recipient spouse's monthly gross income is $3,000."
+        },
+        {
+          "id": "parallel_24",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['law_case.get_details']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"law_case.get_details\", \"arguments\": {\"case_number\": \"28473\", \"include_history\": true, \"include_litigants\": true}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "law_case.get_details",
+              "arguments": {
+                "case_number": "28473",
+                "include_history": true,
+                "include_litigants": true
+              }
+            }
+          ],
+          "user_message": "Can you find me case law details of Case No 28473 and 64725, their history and details of litigants?"
+        },
+        {
+          "id": "parallel_25",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['lawsuit.lookup']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"lawsuit.lookup\", \"arguments\": {\"company_name\": \"Dara Inc\", \"year\": 2019}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "lawsuit.lookup",
+              "arguments": {
+                "company_name": "Dara Inc",
+                "year": 2019
+              }
+            }
+          ],
+          "user_message": "List all cases against a company named 'Dara Inc' filed in 2019, Also list cases filed in the year 2018 against the same company."
+        },
+        {
+          "id": "parallel_26",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "missing_argument",
+          "failure_kinds": [
+            "missing_argument",
+            "wrong_value"
+          ],
+          "problems": [
+            "no call matched ['court_case.find']; closest attempt: [\"case_number=['67813', '71249'] not in [['67813']]\"]",
+            "no call matched ['court_case.find']; closest attempt: [\"case_number=['67813', '71249'] not in [['71249']]\", 'missing case_type']",
+            "no call matched ['court_case.find']; closest attempt: [\"case_number=['67813', '71249'] not in [['67813']]\", 'missing case_type']",
+            "no call matched ['court_case.find']; closest attempt: [\"case_number=['67813', '71249'] not in [['71249']]\"]"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"court_case.find\", \"arguments\": {\"location\": \"New York District\", \"case_number\": [\"67813\", \"71249\"]}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "court_case.find",
+              "arguments": {
+                "location": "New York District",
+                "case_number": [
+                  "67813",
+                  "71249"
+                ]
+              }
+            }
+          ],
+          "user_message": "Find details of lawsuits with case numbers '67813', '71249' filed in the New York District court for type 'Civil' and 'Criminal' cases."
+        },
+        {
+          "id": "parallel_27",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['nature_reserve.find_nearby']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"nature_reserve.find_nearby\", \"arguments\": {\"location\": \"Berkeley\", \"proximity\": 10, \"amenities\": [\"Picnic Tables\", \"Public Restrooms\"]}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "nature_reserve.find_nearby",
+              "arguments": {
+                "location": "Berkeley",
+                "proximity": 10,
+                "amenities": [
+                  "Picnic Tables",
+                  "Public Restrooms"
+                ]
+              }
+            }
+          ],
+          "user_message": "Find a nature reserve around Berkeley within 10 kilometers that has picnic tables and public restrooms, as well as one around Tokyo within 5 kilometers that has playgrounds and biking trails."
+        },
+        {
+          "id": "parallel_28",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['get_current_and_future_temperature']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"get_current_and_future_temperature\", \"arguments\": {\"location\": \"Seattle\", \"hours\": 3}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "get_current_and_future_temperature",
+              "arguments": {
+                "location": "Seattle",
+                "hours": 3
+              }
+            }
+          ],
+          "user_message": "What is the temperature right now and for the next three hours in Seattle and Los Angeles?"
+        },
+        {
+          "id": "parallel_29",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "wrong_value",
+          "failure_kinds": [
+            "wrong_value"
+          ],
+          "problems": [
+            "no call matched ['waste_calculation.calculate']; closest attempt: [\"population={'adults': 2, 'children': 2, 'singles': 0} not in [{'adults': [2], 'children': [2], 'singles': [0]}]\"]",
+            "no call matched ['waste_calculation.calculate']; closest attempt: [\"population={'adults': 2, 'children': 2, 'singles': 0} not in [{'adults': [0], 'children': [0], 'singles': [1]}]\", \"location='Los Angeles' not in ['New York', 'New York, NY', 'NY', 'New York City', 'NYC']\"]"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"waste_calculation.calculate\", \"arguments\": {\"population\": {\"adults\": 2, \"children\": 2, \"singles\": 0}, \"location\": \"Los Angeles\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "waste_calculation.calculate",
+              "arguments": {
+                "population": {
+                  "adults": 2,
+                  "children": 2,
+                  "singles": 0
+                },
+                "location": "Los Angeles"
+              }
+            }
+          ],
+          "user_message": "Find out how much waste a family of four generates in Los Angeles, assuming two children and two adults. Also, calculate waste production for a bachelor in New York."
+        },
+        {
+          "id": "parallel_30",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['book_flight']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"book_flight\", \"arguments\": {\"departure_city\": \"San Francisco\", \"destination_city\": \"Tokyo\", \"date\": \"May 3rd 2022\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "book_flight",
+              "arguments": {
+                "departure_city": "San Francisco",
+                "destination_city": "Tokyo",
+                "date": "May 3rd 2022"
+              }
+            }
+          ],
+          "user_message": "Book a flight from San Francisco to Tokyo on May 3rd 2022 and another flight from Tokyo to Sydney on May 18th 2022."
+        },
+        {
+          "id": "parallel_31",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['history_fact.fetch']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"history_fact.fetch\", \"arguments\": {\"event\": \"Treaty of Paris\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "history_fact.fetch",
+              "arguments": {
+                "event": "Treaty of Paris"
+              }
+            }
+          ],
+          "user_message": "What was the Treaty of Paris about? Also, what was the importance of Magna Carta in history?"
+        },
+        {
+          "id": "parallel_32",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['us_history.events_by_presidency']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"us_history.events_by_presidency\", \"arguments\": {\"president_name\": \"Abraham Lincoln\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "us_history.events_by_presidency",
+              "arguments": {
+                "president_name": "Abraham Lincoln"
+              }
+            }
+          ],
+          "user_message": "Provide me the major events during the presidency of Abraham Lincoln and George Washington."
+        },
+        {
+          "id": "parallel_33",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['get_president_and_vp']",
+            "no call left for ['get_president_and_vp']",
+            "no call left for ['get_president_and_vp']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"get_president_and_vp\", \"arguments\": {\"year\": 1980, \"position\": \"president\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "get_president_and_vp",
+              "arguments": {
+                "year": 1980,
+                "position": "president"
+              }
+            }
+          ],
+          "user_message": "Find out who was the president of United States in 1980 and 2016, and the vice president in 1975 and 2011."
+        },
+        {
+          "id": "parallel_34",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "wrong_value",
+          "failure_kinds": [
+            "wrong_value"
+          ],
+          "problems": [
+            "no call matched ['religion_history.track']; closest attempt: [\"region='Egypt and Turkey' not in ['Egypt']\"]",
+            "no call matched ['religion_history.track']; closest attempt: [\"region='Egypt and Turkey' not in ['Turkey']\"]"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"religion_history.track\", \"arguments\": {\"region\": \"Egypt and Turkey\", \"religion\": \"Christianity\", \"start_year\": 100, \"end_year\": 1500}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "religion_history.track",
+              "arguments": {
+                "region": "Egypt and Turkey",
+                "religion": "Christianity",
+                "start_year": 100,
+                "end_year": 1500
+              }
+            }
+          ],
+          "user_message": "I want to know the rise and fall of Christianity in Egypt and Turkey from 100 A.D to 1500 A.D."
+        },
+        {
+          "id": "parallel_35",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "wrong_value",
+          "failure_kinds": [
+            "partial",
+            "wrong_value"
+          ],
+          "problems": [
+            "no call matched ['ancient_empires.get_religion_info']; closest attempt: [\"empire_name='Persian Empire' not in ['Mauryan Empire']\"]"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"ancient_empires.get_religion_info\", \"arguments\": {\"empire_name\": \"Persian Empire\", \"include_influences\": true}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "ancient_empires.get_religion_info",
+              "arguments": {
+                "empire_name": "Persian Empire",
+                "include_influences": true
+              }
+            }
+          ],
+          "user_message": "Fetch the details of the ancient empires Persian Empire and Mauryan Empire with their religious history and influences."
+        },
+        {
+          "id": "parallel_36",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['paint_color_mixture']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"paint_color_mixture\", \"arguments\": {\"paint_type\": \"Watercolor\", \"color\": \"magenta\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "paint_color_mixture",
+              "arguments": {
+                "paint_type": "Watercolor",
+                "color": "magenta"
+              }
+            }
+          ],
+          "user_message": "Using watercolor, what combination of colors should I mix to get the color magenta and what quantity for each color? Also, I want to know how to get color navy by using acrylic paint and their respective quantities."
+        },
+        {
+          "id": "parallel_37",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['color_converter.get_color_info']",
+            "no call left for ['color_converter.get_color_info']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"color_converter.get_color_info\", \"arguments\": {\"color_name\": \"navy\", \"conversion_type\": [\"RGB\", \"HEX\"]}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "color_converter.get_color_info",
+              "arguments": {
+                "color_name": "navy",
+                "conversion_type": [
+                  "RGB",
+                  "HEX"
+                ]
+              }
+            }
+          ],
+          "user_message": "What are the RGB and HEX color values for navy, purple and maroon? "
+        },
+        {
+          "id": "parallel_38",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "wrong_value",
+          "failure_kinds": [
+            "wrong_value"
+          ],
+          "problems": [
+            "no call matched ['calc_distance']; closest attempt: ['shortest_route=False not in [True]']",
+            "no call matched ['calc_distance']; closest attempt: [\"start_loc='New York' not in ['Los Angeles', 'Los Angeles, CA', 'LA']\", \"end_loc='Washington DC' not in ['San Francisco', 'SF']\", 'shortest_route=False not in [True]']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"calc_distance\", \"arguments\": {\"start_loc\": \"New York\", \"end_loc\": \"Washington DC\", \"shortest_route\": false}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calc_distance",
+              "arguments": {
+                "start_loc": "New York",
+                "end_loc": "Washington DC",
+                "shortest_route": false
+              }
+            }
+          ],
+          "user_message": "What's the driving distance between New York and Washington DC, and between Los Angeles and San Francisco with optional parameter shortest route enabled?"
+        },
+        {
+          "id": "parallel_39",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['museum_info.get_info']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"museum_info.get_info\", \"arguments\": {\"location\": \"Washington D.C\", \"details\": [\"Opening hours\", \"Adult tickets\", \"Child tickets\"]}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "museum_info.get_info",
+              "arguments": {
+                "location": "Washington D.C",
+                "details": [
+                  "Opening hours",
+                  "Adult tickets",
+                  "Child tickets"
+                ]
+              }
+            }
+          ],
+          "user_message": "Find opening hours and ticket prices for adults and children for the National Museum in Washington D.C. and the Louvre Museum in Paris."
+        },
+        {
+          "id": "parallel_40",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "missing_argument",
+          "failure_kinds": [
+            "missing_argument",
+            "wrong_value"
+          ],
+          "problems": [
+            "no call matched ['museum.exhibition_detail']; closest attempt: ['missing visitor_type']",
+            "no call matched ['museum.exhibition_detail']; closest attempt: [\"exhibition_name='Wonder of Nature' not in ['Age of Reptiles']\", \"museum_name='Louvre' not in ['British Museum']\", 'missing visitor_type']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"museum.exhibition_detail\", \"arguments\": {\"exhibition_name\": \"Wonder of Nature\", \"museum_name\": \"Louvre\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "museum.exhibition_detail",
+              "arguments": {
+                "exhibition_name": "Wonder of Nature",
+                "museum_name": "Louvre"
+              }
+            }
+          ],
+          "user_message": "Give me the detail of the exhibition named 'Wonder of Nature' in the Louvre museum, and 'Age of Reptiles' in the British Museum. Plus their cost per visit for children and adult."
+        },
+        {
+          "id": "parallel_41",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['find_music_instrument_store']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"find_music_instrument_store\", \"arguments\": {\"location\": \"San Francisco, California\", \"instruments\": [\"Yamaha acoustic guitar\", \"Kawai piano\"]}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "find_music_instrument_store",
+              "arguments": {
+                "location": "San Francisco, California",
+                "instruments": [
+                  "Yamaha acoustic guitar",
+                  "Kawai piano"
+                ]
+              }
+            }
+          ],
+          "user_message": "Show me the closest music shop where I can purchase a Yamaha acoustic guitar and a Kawai piano in San Francisco, California, and Chicago, Illinois."
+        },
+        {
+          "id": "parallel_42",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['check_instrument_availability']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"check_instrument_availability\", \"arguments\": {\"instrument\": \"Yamaha P125\", \"city\": \"Berlin\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "check_instrument_availability",
+              "arguments": {
+                "instrument": "Yamaha P125",
+                "city": "Berlin"
+              }
+            }
+          ],
+          "user_message": "Get me the price and stock availability for a Yamaha P125 piano in Berlin and Madrid's music stores."
+        },
+        {
+          "id": "parallel_43",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "wrong_value",
+          "failure_kinds": [
+            "wrong_value"
+          ],
+          "problems": [
+            "no call matched ['concert_finder']; closest attempt: [\"location='San Francisco, California and New York, New York' not in ['San Francisco, California', 'San Francisco, CA', 'SF, California', 'SF, CA']\", \"music_genre='rock and jazz' not in ['rock']\"]",
+            "no call matched ['concert_finder']; closest attempt: [\"location='San Francisco, California and New York, New York' not in ['San Francisco, California', 'San Francisco, CA', 'SF, California', 'SF, CA']\", \"music_genre='rock and jazz' not in ['jazz']\"]",
+            "no call matched ['concert_finder']; closest attempt: [\"location='San Francisco, California and New York, New York' not in ['New York, New York', 'New York, NY', 'NYC', 'NY, NY']\", \"music_genre='rock and jazz' not in ['rock']\"]",
+            "no call matched ['concert_finder']; closest attempt: [\"location='San Francisco, California and New York, New York' not in ['New York, New York', 'New York, NY', 'NYC', 'NY, NY']\", \"music_genre='rock and jazz' not in ['jazz']\"]"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"concert_finder\", \"arguments\": {\"location\": \"San Francisco, California and New York, New York\", \"music_genre\": \"rock and jazz\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "concert_finder",
+              "arguments": {
+                "location": "San Francisco, California and New York, New York",
+                "music_genre": "rock and jazz"
+              }
+            }
+          ],
+          "user_message": "Can you find me any upcoming rock and jazz concerts for the next month in San Francisco, California and New York, New York?"
+        },
+        {
+          "id": "parallel_44",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['concert.find_nearby']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"concert.find_nearby\", \"arguments\": {\"location\": \"Berlin\", \"date\": \"next Friday\", \"genre\": \"classical\", \"amenities\": [\"Parking\"]}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "concert.find_nearby",
+              "arguments": {
+                "location": "Berlin",
+                "date": "next Friday",
+                "genre": "classical",
+                "amenities": [
+                  "Parking"
+                ]
+              }
+            }
+          ],
+          "user_message": "Find me all the classical concerts near Berlin and Paris happening next Friday, and I am interested only in those with available parking."
+        },
+        {
+          "id": "parallel_45",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['musicCharts.getMostPlayed']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"musicCharts.getMostPlayed\", \"arguments\": {\"genre\": \"Pop\", \"region\": \"Australia\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "musicCharts.getMostPlayed",
+              "arguments": {
+                "genre": "Pop",
+                "region": "Australia"
+              }
+            }
+          ],
+          "user_message": "What's the current most played Pop song and also find me the current most played Rock song in Australia."
+        },
+        {
+          "id": "parallel_46",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['calculate_winning_percentage']",
+            "no call left for ['calculate_winning_percentage']",
+            "no call left for ['calculate_winning_percentage']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_winning_percentage\", \"arguments\": {\"team\": \"Lakers\", \"season\": 2018}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_winning_percentage",
+              "arguments": {
+                "team": "Lakers",
+                "season": 2018
+              }
+            }
+          ],
+          "user_message": "Find the winning percentage of Lakers and Bulls in NBA seasons 2018 and 2020."
+        },
+        {
+          "id": "parallel_47",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "partial",
+          "failure_kinds": [
+            "partial"
+          ],
+          "problems": [
+            "no call left for ['get_team_ranking']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"get_team_ranking\", \"arguments\": {\"team\": \"Barcelona\", \"league\": \"UEFA Champions League\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "get_team_ranking",
+              "arguments": {
+                "team": "Barcelona",
+                "league": "UEFA Champions League"
+              }
+            }
+          ],
+          "user_message": "What is the current ranking of Barcelona and Manchester United in the UEFA Champions League and La Liga respectively?"
+        },
+        {
+          "id": "parallel_48",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "wrong_value",
+          "failure_kinds": [
+            "wrong_value"
+          ],
+          "problems": [
+            "no call matched ['PokemonGO.get_moves']; closest attempt: [\"move='Solar Beam' not in ['', 'Run']\"]",
+            "no call matched ['PokemonGO.get_moves']; closest attempt: [\"pokemon='Pikachu' not in ['Bulbasaur']\"]"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"PokemonGO.get_moves\", \"arguments\": {\"pokemon\": \"Pikachu\", \"move\": \"Solar Beam\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "PokemonGO.get_moves",
+              "arguments": {
+                "pokemon": "Pikachu",
+                "move": "Solar Beam"
+              }
+            }
+          ],
+          "user_message": "In a game of Pokemon GO, what moves can a Pikachu learn? Also, check if Bulbasaur can learn a specific move named 'Solar Beam'."
+        },
+        {
+          "id": "parallel_49",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "missing_argument",
+          "failure_kinds": [
+            "missing_argument"
+          ],
+          "problems": [
+            "no call matched ['player_status.check']; closest attempt: ['missing season']",
+            "no call matched ['player_status.check']; closest attempt: ['missing season']",
+            "no call matched ['player_status.check']; closest attempt: ['missing season']"
+          ],
+          "category": "parallel",
+          "raw_output": "<tool_call>\n{\"name\": \"player_status.check\", \"arguments\": {\"team\": \"RocketLeague\", \"player_id\": 3142}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "player_status.check",
+              "arguments": {
+                "team": "RocketLeague",
+                "player_id": 3142
+              }
+            }
+          ],
+          "user_message": "Check if the player with id 3142 in team RocketLeague has achieved top scorer status in seasons 2017, 2018 and 2019."
+        }
+      ]
+    },
+    "simple_python": {
+      "summary": {
+        "n": 50,
+        "expects_call_n": 50,
+        "parse_rate": 1.0,
+        "call_correct": 0.96,
+        "strict_correct": 0.96,
+        "avg_calls": 1.0,
+        "abstain_rate_on_irrelevance": NaN
+      },
+      "rows": [
+        {
+          "id": "simple_python_0",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_triangle_area\", \"arguments\": {\"base\": 10, \"height\": 5}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_triangle_area",
+              "arguments": {
+                "base": 10,
+                "height": 5
+              }
+            }
+          ],
+          "user_message": "Find the area of a triangle with a base of 10 units and height of 5 units."
+        },
+        {
+          "id": "simple_python_1",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"math.factorial\", \"arguments\": {\"number\": 5}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "math.factorial",
+              "arguments": {
+                "number": 5
+              }
+            }
+          ],
+          "user_message": "Calculate the factorial of 5 using math functions."
+        },
+        {
+          "id": "simple_python_2",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"math.hypot\", \"arguments\": {\"x\": 4, \"y\": 5}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "math.hypot",
+              "arguments": {
+                "x": 4,
+                "y": 5
+              }
+            }
+          ],
+          "user_message": "Calculate the hypotenuse of a right triangle given the lengths of the other two sides as 4 and 5."
+        },
+        {
+          "id": "simple_python_3",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"algebra.quadratic_roots\", \"arguments\": {\"a\": 1, \"b\": -3, \"c\": 2}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "algebra.quadratic_roots",
+              "arguments": {
+                "a": 1,
+                "b": -3,
+                "c": 2
+              }
+            }
+          ],
+          "user_message": "Find the roots of a quadratic equation with coefficients a=1, b=-3, c=2."
+        },
+        {
+          "id": "simple_python_4",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"solve_quadratic_equation\", \"arguments\": {\"a\": 2, \"b\": 6, \"c\": 5}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "solve_quadratic_equation",
+              "arguments": {
+                "a": 2,
+                "b": 6,
+                "c": 5
+              }
+            }
+          ],
+          "user_message": "Solve a quadratic equation where a=2, b=6, and c=5"
+        },
+        {
+          "id": "simple_python_5",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "missing_argument",
+          "failure_kinds": [
+            "missing_argument"
+          ],
+          "problems": [
+            "no call matched ['solve_quadratic']; closest attempt: ['missing root_type']"
+          ],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"solve_quadratic\", \"arguments\": {\"a\": 3, \"b\": -11, \"c\": -4}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "solve_quadratic",
+              "arguments": {
+                "a": 3,
+                "b": -11,
+                "c": -4
+              }
+            }
+          ],
+          "user_message": "Find all the roots of a quadratic equation given coefficients a = 3, b = -11, and c = -4."
+        },
+        {
+          "id": "simple_python_6",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"solve_quadratic\", \"arguments\": {\"a\": 2, \"b\": 5, \"c\": 3}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "solve_quadratic",
+              "arguments": {
+                "a": 2,
+                "b": 5,
+                "c": 3
+              }
+            }
+          ],
+          "user_message": "What are the roots of the quadratic equation where a=2, b=5 and c=3 ?"
+        },
+        {
+          "id": "simple_python_7",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_circumference\", \"arguments\": {\"radius\": 4, \"unit\": \"inches\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_circumference",
+              "arguments": {
+                "radius": 4,
+                "unit": "inches"
+              }
+            }
+          ],
+          "user_message": "What is the circumference of a circle with a radius of 4 inches?"
+        },
+        {
+          "id": "simple_python_8",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"geometry.area_circle\", \"arguments\": {\"radius\": 10}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "geometry.area_circle",
+              "arguments": {
+                "radius": 10
+              }
+            }
+          ],
+          "user_message": "What's the area of a circle with a radius of 10?"
+        },
+        {
+          "id": "simple_python_9",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"geometry.calculate_area_circle\", \"arguments\": {\"radius\": 5, \"unit\": \"units\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "geometry.calculate_area_circle",
+              "arguments": {
+                "radius": 5,
+                "unit": "units"
+              }
+            }
+          ],
+          "user_message": "Calculate the area of a circle with a radius of 5 units."
+        },
+        {
+          "id": "simple_python_10",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_area\", \"arguments\": {\"base\": 6, \"height\": 10, \"unit\": \"cm\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_area",
+              "arguments": {
+                "base": 6,
+                "height": 10,
+                "unit": "cm"
+              }
+            }
+          ],
+          "user_message": "Calculate the area of a right-angled triangle given the lengths of its base and height as 6cm and 10cm."
+        },
+        {
+          "id": "simple_python_11",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_triangle_area\", \"arguments\": {\"base\": 10, \"height\": 5}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_triangle_area",
+              "arguments": {
+                "base": 10,
+                "height": 5
+              }
+            }
+          ],
+          "user_message": "What is the area of a triangle with base of 10 units and height of 5 units?"
+        },
+        {
+          "id": "simple_python_12",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"geometry.circumference\", \"arguments\": {\"radius\": 3}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "geometry.circumference",
+              "arguments": {
+                "radius": 3
+              }
+            }
+          ],
+          "user_message": "Calculate the circumference of a circle with radius 3"
+        },
+        {
+          "id": "simple_python_13",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_area_under_curve\", \"arguments\": {\"function\": \"x^2\", \"interval\": [1, 3]}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_area_under_curve",
+              "arguments": {
+                "function": "x^2",
+                "interval": [
+                  1,
+                  3
+                ]
+              }
+            }
+          ],
+          "user_message": "Calculate the area under the curve y=x^2 from x=1 to x=3."
+        },
+        {
+          "id": "simple_python_14",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_derivative\", \"arguments\": {\"function\": \"3x^2 + 2x - 1\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_derivative",
+              "arguments": {
+                "function": "3x^2 + 2x - 1"
+              }
+            }
+          ],
+          "user_message": "Calculate the derivative of the function 3x^2 + 2x - 1."
+        },
+        {
+          "id": "simple_python_15",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"integrate\", \"arguments\": {\"function\": \"x^3\", \"start_x\": -2, \"end_x\": 3, \"method\": \"simpson\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "integrate",
+              "arguments": {
+                "function": "x^3",
+                "start_x": -2,
+                "end_x": 3,
+                "method": "simpson"
+              }
+            }
+          ],
+          "user_message": "Calculate the area under the curve from x = -2 to x = 3 for the function y = x^3 using simpson method."
+        },
+        {
+          "id": "simple_python_16",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"calculus.derivative\", \"arguments\": {\"function\": \"2x^2\", \"value\": 1}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculus.derivative",
+              "arguments": {
+                "function": "2x^2",
+                "value": 1
+              }
+            }
+          ],
+          "user_message": "Calculate the derivative of the function 2x^2 at x = 1."
+        },
+        {
+          "id": "simple_python_17",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"get_prime_factors\", \"arguments\": {\"number\": 450, \"formatted\": true}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "get_prime_factors",
+              "arguments": {
+                "number": 450,
+                "formatted": true
+              }
+            }
+          ],
+          "user_message": "Find the prime factors of 450"
+        },
+        {
+          "id": "simple_python_18",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"number_analysis.prime_factors\", \"arguments\": {\"number\": 123456}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "number_analysis.prime_factors",
+              "arguments": {
+                "number": 123456
+              }
+            }
+          ],
+          "user_message": "Find the prime factors of the number 123456."
+        },
+        {
+          "id": "simple_python_19",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"math.gcd\", \"arguments\": {\"num1\": 40, \"num2\": 50}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "math.gcd",
+              "arguments": {
+                "num1": 40,
+                "num2": 50
+              }
+            }
+          ],
+          "user_message": "Calculate the greatest common divisor of two numbers: 40 and 50"
+        },
+        {
+          "id": "simple_python_20",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"math.hcf\", \"arguments\": {\"number1\": 36, \"number2\": 24}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "math.hcf",
+              "arguments": {
+                "number1": 36,
+                "number2": 24
+              }
+            }
+          ],
+          "user_message": "Find the highest common factor of 36 and 24."
+        },
+        {
+          "id": "simple_python_21",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"number_theory.gcd\", \"arguments\": {\"number1\": 36, \"number2\": 48}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "number_theory.gcd",
+              "arguments": {
+                "number1": 36,
+                "number2": 48
+              }
+            }
+          ],
+          "user_message": "Find the Greatest Common Divisor (GCD) of two numbers, say 36 and 48."
+        },
+        {
+          "id": "simple_python_22",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"math.gcd\", \"arguments\": {\"num1\": 12, \"num2\": 15}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "math.gcd",
+              "arguments": {
+                "num1": 12,
+                "num2": 15
+              }
+            }
+          ],
+          "user_message": "Calculate the greatest common divisor of two given numbers, for example 12 and 15."
+        },
+        {
+          "id": "simple_python_23",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"prime_factorize\", \"arguments\": {\"number\": 60, \"return_type\": \"dictionary\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "prime_factorize",
+              "arguments": {
+                "number": 60,
+                "return_type": "dictionary"
+              }
+            }
+          ],
+          "user_message": "What is the prime factorization of the number 60? Return them in the form of dictionary"
+        },
+        {
+          "id": "simple_python_24",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"math.gcd\", \"arguments\": {\"num1\": 12, \"num2\": 18}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "math.gcd",
+              "arguments": {
+                "num1": 12,
+                "num2": 18
+              }
+            }
+          ],
+          "user_message": "Find the greatest common divisor (GCD) of 12 and 18"
+        },
+        {
+          "id": "simple_python_25",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_final_velocity\", \"arguments\": {\"height\": 150, \"initial_velocity\": 0}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_final_velocity",
+              "arguments": {
+                "height": 150,
+                "initial_velocity": 0
+              }
+            }
+          ],
+          "user_message": "Calculate the final velocity of an object falling from a 150 meter building, assuming initial velocity is zero."
+        },
+        {
+          "id": "simple_python_26",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_velocity\", \"arguments\": {\"distance\": 50, \"duration\": 2}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_velocity",
+              "arguments": {
+                "distance": 50,
+                "duration": 2
+              }
+            }
+          ],
+          "user_message": "Calculate the velocity of a car that travels a distance of 50 kilometers for a duration of 2 hours?"
+        },
+        {
+          "id": "simple_python_27",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"final_velocity\", \"arguments\": {\"initial_velocity\": 10, \"acceleration\": 2, \"time\": 5}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "final_velocity",
+              "arguments": {
+                "initial_velocity": 10,
+                "acceleration": 2,
+                "time": 5
+              }
+            }
+          ],
+          "user_message": "Calculate the final velocity of a vehicle after accelerating at 2 meters/second^2 for a duration of 5 seconds, starting from a speed of 10 meters/second."
+        },
+        {
+          "id": "simple_python_28",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_displacement\", \"arguments\": {\"initial_velocity\": 10, \"time\": 5, \"acceleration\": 9.8}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_displacement",
+              "arguments": {
+                "initial_velocity": 10,
+                "time": 5,
+                "acceleration": 9.8
+              }
+            }
+          ],
+          "user_message": "Calculate the displacement of a car given the initial velocity of 10 and acceleeration of 9.8 within 5 seconds."
+        },
+        {
+          "id": "simple_python_29",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_final_speed\", \"arguments\": {\"initial_speed\": 0, \"time\": 5}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_final_speed",
+              "arguments": {
+                "initial_speed": 0,
+                "time": 5
+              }
+            }
+          ],
+          "user_message": "What is the final speed of an object dropped from rest after falling for 5 seconds if we neglect air resistance?"
+        },
+        {
+          "id": "simple_python_30",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"kinematics.final_velocity_from_distance\", \"arguments\": {\"acceleration\": 4, \"distance\": 300, \"initial_velocity\": 0}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "kinematics.final_velocity_from_distance",
+              "arguments": {
+                "acceleration": 4,
+                "distance": 300,
+                "initial_velocity": 0
+              }
+            }
+          ],
+          "user_message": "What is the final velocity of a vehicle that started from rest and accelerated at 4 m/s^2 for a distance of 300 meters?"
+        },
+        {
+          "id": "simple_python_31",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_final_velocity\", \"arguments\": {\"initial_velocity\": 0, \"acceleration\": 9.8, \"time\": 5}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_final_velocity",
+              "arguments": {
+                "initial_velocity": 0,
+                "acceleration": 9.8,
+                "time": 5
+              }
+            }
+          ],
+          "user_message": "Calculate the final velocity of an object, knowing that it started from rest, accelerated at a rate of 9.8 m/s^2 for a duration of 5 seconds."
+        },
+        {
+          "id": "simple_python_32",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_final_speed\", \"arguments\": {\"initial_velocity\": 0, \"height\": 100}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_final_speed",
+              "arguments": {
+                "initial_velocity": 0,
+                "height": 100
+              }
+            }
+          ],
+          "user_message": "Calculate the final speed of an object dropped from 100 m without air resistance."
+        },
+        {
+          "id": "simple_python_33",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"get_directions\", \"arguments\": {\"start_location\": \"Sydney\", \"end_location\": \"Melbourne\", \"route_type\": \"fastest\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "get_directions",
+              "arguments": {
+                "start_location": "Sydney",
+                "end_location": "Melbourne",
+                "route_type": "fastest"
+              }
+            }
+          ],
+          "user_message": "Get directions from Sydney to Melbourne using the fastest route."
+        },
+        {
+          "id": "simple_python_34",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"travel_itinerary_generator\", \"arguments\": {\"destination\": \"Tokyo\", \"days\": 7, \"daily_budget\": 100, \"exploration_type\": \"nature\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "travel_itinerary_generator",
+              "arguments": {
+                "destination": "Tokyo",
+                "days": 7,
+                "daily_budget": 100,
+                "exploration_type": "nature"
+              }
+            }
+          ],
+          "user_message": "Create an itinerary for a 7 days trip to Tokyo with daily budgets not exceeding $100 and prefer exploring nature."
+        },
+        {
+          "id": "simple_python_35",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": false,
+          "strict_correct": false,
+          "failure_kind": "wrong_value",
+          "failure_kinds": [
+            "wrong_value"
+          ],
+          "problems": [
+            "no call matched ['vegan_restaurant.find_nearby']; closest attempt: [\"location='New York' not in ['New York, NY']\", 'operating_hours=11 not in [23]']"
+          ],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"vegan_restaurant.find_nearby\", \"arguments\": {\"location\": \"New York\", \"operating_hours\": 11}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "vegan_restaurant.find_nearby",
+              "arguments": {
+                "location": "New York",
+                "operating_hours": 11
+              }
+            }
+          ],
+          "user_message": "Find an all vegan restaurant in New York that opens until at least 11 PM."
+        },
+        {
+          "id": "simple_python_36",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"get_shortest_driving_distance\", \"arguments\": {\"origin\": \"New York City\", \"destination\": \"Washington D.C.\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "get_shortest_driving_distance",
+              "arguments": {
+                "origin": "New York City",
+                "destination": "Washington D.C."
+              }
+            }
+          ],
+          "user_message": "Find the shortest driving distance between New York City and Washington D.C."
+        },
+        {
+          "id": "simple_python_37",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"route.estimate_time\", \"arguments\": {\"start_location\": \"San Francisco\", \"end_location\": \"Los Angeles\", \"stops\": [\"Santa Barbara\", \"Monterey\"]}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "route.estimate_time",
+              "arguments": {
+                "start_location": "San Francisco",
+                "end_location": "Los Angeles",
+                "stops": [
+                  "Santa Barbara",
+                  "Monterey"
+                ]
+              }
+            }
+          ],
+          "user_message": "Find the estimated travel time by car from San Francisco to Los Angeles with stops at Santa Barbara and Monterey."
+        },
+        {
+          "id": "simple_python_38",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_electrostatic_potential\", \"arguments\": {\"charge1\": 1e-9, \"charge2\": 2e-9, \"distance\": 0.05}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_electrostatic_potential",
+              "arguments": {
+                "charge1": 1e-09,
+                "charge2": 2e-09,
+                "distance": 0.05
+              }
+            }
+          ],
+          "user_message": "What is the electrostatic potential between two charged bodies of 1e-9 and 2e-9 of distance 0.05?"
+        },
+        {
+          "id": "simple_python_39",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_electric_field\", \"arguments\": {\"charge\": 2, \"distance\": 3}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_electric_field",
+              "arguments": {
+                "charge": 2,
+                "distance": 3
+              }
+            }
+          ],
+          "user_message": "Calculate the electric field at a point 3 meters away from a charge of 2 coulombs."
+        },
+        {
+          "id": "simple_python_40",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_magnetic_field\", \"arguments\": {\"current\": 5, \"radius\": 4}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_magnetic_field",
+              "arguments": {
+                "current": 5,
+                "radius": 4
+              }
+            }
+          ],
+          "user_message": "Calculate the magnetic field produced at the center of a circular loop carrying current of 5 Ampere with a radius of 4 meters"
+        },
+        {
+          "id": "simple_python_41",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"electromagnetic_force\", \"arguments\": {\"charge1\": 5, \"charge2\": 7, \"distance\": 3}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "electromagnetic_force",
+              "arguments": {
+                "charge1": 5,
+                "charge2": 7,
+                "distance": 3
+              }
+            }
+          ],
+          "user_message": "Calculate the electromagnetic force between two charges of 5C and 7C placed 3 meters apart."
+        },
+        {
+          "id": "simple_python_42",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_resonant_frequency\", \"arguments\": {\"inductance\": 0.05, \"capacitance\": 0.0001}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_resonant_frequency",
+              "arguments": {
+                "inductance": 0.05,
+                "capacitance": 0.0001
+              }
+            }
+          ],
+          "user_message": "Calculate the resonant frequency of an LC circuit given capacitance of 100µF and inductance of 50mH."
+        },
+        {
+          "id": "simple_python_43",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_magnetic_field_strength\", \"arguments\": {\"current\": 20, \"distance\": 10}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_magnetic_field_strength",
+              "arguments": {
+                "current": 20,
+                "distance": 10
+              }
+            }
+          ],
+          "user_message": "Calculate the magnetic field strength 10 meters away from a long wire carrying a current of 20 Amperes."
+        },
+        {
+          "id": "simple_python_44",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_electric_field_strength\", \"arguments\": {\"charge\": 0.01, \"distance\": 4}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_electric_field_strength",
+              "arguments": {
+                "charge": 0.01,
+                "distance": 4
+              }
+            }
+          ],
+          "user_message": "Calculate the electric field strength 4 meters away from a charge of 0.01 Coulombs."
+        },
+        {
+          "id": "simple_python_45",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"thermo.calculate_energy\", \"arguments\": {\"mass\": 100, \"phase_transition\": \"vaporization\"}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "thermo.calculate_energy",
+              "arguments": {
+                "mass": 100,
+                "phase_transition": "vaporization"
+              }
+            }
+          ],
+          "user_message": "Calculate the energy (in Joules) absorbed or released during the phase change of 100g of water from liquid to steam at its boiling point."
+        },
+        {
+          "id": "simple_python_46",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_final_temperature\", \"arguments\": {\"mass1\": 20, \"temperature1\": 30, \"mass2\": 15, \"temperature2\": 60}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_final_temperature",
+              "arguments": {
+                "mass1": 20,
+                "temperature1": 30,
+                "mass2": 15,
+                "temperature2": 60
+              }
+            }
+          ],
+          "user_message": "Calculate the final temperature when 20 kg of water at 30 degree Celsius is mixed with 15 kg of water at 60 degree Celsius."
+        },
+        {
+          "id": "simple_python_47",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"get_boiling_melting_points\", \"arguments\": {\"substance\": \"water\", \"sea_level\": 5000}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "get_boiling_melting_points",
+              "arguments": {
+                "substance": "water",
+                "sea_level": 5000
+              }
+            }
+          ],
+          "user_message": "Find the boiling point and melting point of water under the sea level of 5000m."
+        },
+        {
+          "id": "simple_python_48",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"calculate_density\", \"arguments\": {\"mass\": 45, \"volume\": 15}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calculate_density",
+              "arguments": {
+                "mass": 45,
+                "volume": 15
+              }
+            }
+          ],
+          "user_message": "What is the density of a substance with a mass of 45 kg and a volume of 15 m³?"
+        },
+        {
+          "id": "simple_python_49",
+          "expects_call": true,
+          "parsed": true,
+          "n_calls": 1,
+          "call_correct": true,
+          "strict_correct": true,
+          "failure_kind": "ok",
+          "failure_kinds": [],
+          "problems": [],
+          "category": "simple_python",
+          "raw_output": "<tool_call>\n{\"name\": \"calc_absolute_pressure\", \"arguments\": {\"atm_pressure\": 1, \"gauge_pressure\": 2}}\n</tool_call>",
+          "parse_error": null,
+          "calls": [
+            {
+              "name": "calc_absolute_pressure",
+              "arguments": {
+                "atm_pressure": 1,
+                "gauge_pressure": 2
+              }
+            }
+          ],
+          "user_message": "Calculate the absolute pressure in pascals given atmospheric pressure of 1 atm and a gauge pressure of 2 atm."
+        }
+      ]
+    }
+  },
+  "started_at": "2026-12-02T22:58:07",
+  "overall": {
+    "n": 200,
+    "expects_call_n": 150,
+    "parse_rate": 0.995,
+    "call_correct": 0.665,
+    "strict_correct": 0.665,
+    "avg_calls": 0.795,
+    "abstain_rate_on_irrelevance": 0.8
+  },
+  "finished_at": "2026-12-02T22:59:19"
+}

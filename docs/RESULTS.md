@@ -5,13 +5,13 @@ Greedy decoding, 50 cases per BFCL category, 200 OOD cases.
 
 ## BFCL v4 subset
 
-| category | base | clean SFT | robust SFT | Δ clean | Δ robust |
-|---|---:|---:|---:|---:|---:|
-| simple_python | 1.000 | 0.980 | 0.980 | −0.020 | −0.020 |
-| multiple | 0.940 | 0.840 | **0.920** | **−0.100** | **−0.020** |
-| parallel | 0.880 | **0.920** | 0.880 | +0.040 | +0.000 |
-| irrelevance | 0.940 | 0.980 | 0.960 | +0.040 | +0.020 |
-| **overall** | **0.940** | 0.930 | 0.935 | −0.010 | −0.005 |
+| arm | simple | multiple | parallel | irrelevance | overall | OOD correct |
+|---|---:|---:|---:|---:|---:|---:|
+| base | 1.000 | 0.940 | 0.880 | 0.940 | **0.940** | 0.655 |
+| clean SFT | 0.980 | 0.840 | **0.920** | 0.980 | 0.930 | **0.735** |
+| robust SFT | 0.980 | **0.920** | 0.880 | 0.960 | 0.935 | 0.725 |
+| + DPO (call-only pairs) | 0.980 | 0.920 | 0.880 | 0.760 | 0.885 | 0.695 |
+| + DPO (mixed pairs) | 0.960 | 0.900 | **0.000** | 0.800 | 0.665 | 0.675 |
 
 ## OOD: unseen tool families
 
@@ -22,6 +22,30 @@ Greedy decoding, 50 cases per BFCL category, 200 OOD cases.
 | base | 0.655 | 0.697 | 0.978 | 0.983 | 0.950 | 0.318 |
 | clean SFT | **0.735** | 0.775 | 0.978 | 0.989 | 0.940 | 0.455 |
 | robust SFT | 0.725 | **0.781** | 0.983 | 0.994 | 0.960 | 0.318 |
+
+## DPO: two attempts, two opposite failures
+
+DPO was run twice from the robust adapter, with preference pairs built by the verifier.
+
+**Attempt 1 — 232 pairs, every chosen answer a tool call.** Training never reached reward
+accuracy above 0.5 (0.39 → 0.45 → 0.31), and the model learned to call unconditionally:
+BFCL irrelevance 0.960 → 0.760, OOD abstention 0.318 → 0.045. Every pair taught "this call is
+better than that call"; none taught "do not call".
+
+**Attempt 2 — 632 pairs: the same 232 call pairs plus 400 abstention pairs** (a correct answer
+paired with a call that should not have been made). Training looked healthy this time (accuracy
+0.70 → 0.95, margin +5 → +15), and irrelevance recovered slightly to 0.800 — but **parallel
+collapsed to 0.000** with exactly one call per request, and OOD fell to 0.675.
+
+The two failures are mirror images: a set of call-only pairs teaches "always call", a set that
+is 63 % abstention teaches "call once at most". The second effect is the same one that broke the
+first SFT arm, which is a useful reminder that the call/no-call ratio is the dominant variable in
+this pipeline, not the optimisation algorithm.
+
+**Conclusion: DPO did not improve anything at this scale.** 232 pairs from a 4B model's own
+samples are too few and too fine-grained (a third differed by a single argument), and the two
+boundaries that matter — call versus not-call, one call versus many — cannot both be taught by a
+single unbalanced mixture. The honest state is "implemented and measured, negative result".
 
 ## What the numbers say
 
@@ -56,8 +80,8 @@ experiment was built to show.
 - **No BFCL improvement.** If the goal is a leaderboard number, this recipe does not deliver one;
   the base model is already strong on these four categories.
 - **No variance.** One seed per arm. Category differences of ±4 points are within noise.
-- **No DPO.** The verifier-driven preference stage has code and a config
-  (`configs/llamafactory/qwen3_4b_dpo.yaml`) but has not been run.
+- **DPO is negative.** Both attempts are reported above; neither improved any metric and both
+  degraded at least one. The code path is complete, the verdict is not.
 - **No multi-turn BFCL categories.** `multi_turn_base`, `multi_turn_miss_func` and friends are
   untouched; the trained model has no multi-turn supervision.
 
