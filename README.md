@@ -161,6 +161,9 @@ python -m veritool.eval --config configs/eval_bfcl.yaml
 
 ## Repository layout
 
+Docs: [`RESULTS.md`](docs/RESULTS.md) · [`TRAINING.md`](docs/TRAINING.md) ·
+[`INTERVIEW_REPORT.md`](docs/INTERVIEW_REPORT.md) · [`MODEL_CARD.md`](docs/MODEL_CARD.md)
+
 ```
 src/veritool/
   data/       normalise, dedup, split, robustness augmentation
