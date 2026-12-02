@@ -47,8 +47,14 @@ def to_sharegpt(record: dict) -> dict:
     conversations = [{"from": "human", "value": record["messages"][0]["content"]}]
     assistant = record["messages"][1]
     if record["target"] == "call":
-        for call in assistant["tool_calls"]:
-            conversations.append({"from": "function_call", "value": json.dumps(call, ensure_ascii=False)})
+        # All calls go in ONE assistant turn, as consecutive <tool_call> blocks. Emitting one
+        # `function_call` turn per call taught the model "one call per turn": BFCL parallel
+        # fell from 0.88 to 0.06 because it never emitted two calls in a single message.
+        blocks = [
+            f"<tool_call>\n{json.dumps(call, ensure_ascii=False)}\n</tool_call>"
+            for call in assistant["tool_calls"]
+        ]
+        conversations.append({"from": "gpt", "value": "\n".join(blocks)})
     else:
         conversations.append({"from": "gpt", "value": assistant["content"]})
     return {

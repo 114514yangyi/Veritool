@@ -8,16 +8,16 @@
     "dtype": "torch.bfloat16"
   },
   "data": "/data/huyang/interviewProject/data/processed/ood.jsonl",
-  "started_at": "2026-12-02T10:37:27",
+  "started_at": "2026-12-02T11:17:57",
   "overall": {
     "n": 200,
     "call_tasks": 178,
-    "parse_rate": 0.955,
-    "name_accuracy": 0.9943820224719101,
-    "schema_valid_rate": 0.9775280898876404,
-    "argument_match_rate": 0.7752808988764045,
-    "correct": 0.73,
-    "abstain_rate": 0.36363636363636365
+    "parse_rate": 0.935,
+    "name_accuracy": 0.9831460674157303,
+    "schema_valid_rate": 0.9719101123595506,
+    "argument_match_rate": 0.7696629213483146,
+    "correct": 0.735,
+    "abstain_rate": 0.45454545454545453
   },
   "rows": [
     {
@@ -213,11 +213,14 @@
       "parsed": true,
       "name_ok": true,
       "schema_ok": true,
-      "args_ok": true,
-      "correct": true,
+      "args_ok": false,
+      "correct": false,
       "n_calls": 1,
-      "problems": [],
-      "raw_output": "<tool_call>\n{\"name\": \"Standard Deviation\", \"arguments\": {\"interval\": \"1day\", \"symbol\": \"AAPL\", \"series_type\": \"close\", \"format\": \"JSON\", \"outputsize\": 30}}\n</tool_call>"
+      "problems": [
+        "missing outputsize",
+        "extra ['time_period']"
+      ],
+      "raw_output": "<tool_call>\n{\"name\": \"Standard Deviation\", \"arguments\": {\"interval\": \"1day\", \"symbol\": \"AAPL\", \"series_type\": \"close\", \"format\": \"JSON\", \"time_period\": 30}}\n</tool_call>"
     },
     {
       "id": "toolace-82",
@@ -377,7 +380,7 @@
       "correct": true,
       "n_calls": 0,
       "problems": [],
-      "raw_output": "To provide you with the weather forecast, I'll need the latitude and longitude of your current location. Could you please provide those?"
+      "raw_output": "To provide you with the weather forecast, I'll need the latitude and longitude of your current location. Could you please provide those details?"
     },
     {
       "id": "toolace-123",
@@ -398,15 +401,12 @@
       "target": "call",
       "parsed": true,
       "name_ok": true,
-      "schema_ok": false,
-      "args_ok": false,
-      "correct": false,
+      "schema_ok": true,
+      "args_ok": true,
+      "correct": true,
       "n_calls": 1,
-      "problems": [
-        "missing content",
-        "extra ['url']"
-      ],
-      "raw_output": "<tool_call>\n{\"name\": \"Image Quality Scoring API\", \"arguments\": {\"url\": \"http://image.example.com/myphoto.jpg\"}}\n</tool_call>"
+      "problems": [],
+      "raw_output": "<tool_call>\n{\"name\": \"Image Quality Scoring API\", \"arguments\": {\"content\": \"http://image.example.com/myphoto.jpg\"}}\n</tool_call>"
     },
     {
       "id": "toolace-130",
@@ -624,7 +624,7 @@
       "problems": [
         "called ['Get Offers'] when no tool applies"
       ],
-      "raw_output": "<tool_call>\n{\"name\": \"Get Offers\", \"arguments\": {\"type\": \"search\", \"asin\": \"B000000000\", \"offers_condition_used_good\": true}}\n</tool_call>"
+      "raw_output": "<tool_call>\n{\"name\": \"Get Offers\", \"arguments\": {\"type\": \"search\", \"asin\": \"B001234567\", \"amazon_domain\": \"amazon.com\", \"url\": \"https://www.amazon.com/dp/B001234567\", \"offers_condition_used_good\": true, \"offers_condition_used_acceptable\": true, \"offers_condition_used_like_new\": true, \"offers_condition_new\": true, \"page\": 1, \"offers_prime\": true, \"offers_free_shipping\": true}}\n</tool_call>"
     },
     {
       "id": "toolace-180",
@@ -706,7 +706,7 @@
       "problems": [
         "no call produced (no JSON object found in the response)"
       ],
-      "raw_output": "The provided functions do not support retrieving geographic and population details for France. The closest function is \"getGeoData\" which retrieves geo data for a specified country using its ISO2 code, but it does not include population details."
+      "raw_output": "The given functions do not provide geographic and population details for France. They only retrieve geo data for a specified country using its ISO2 code, which does not include population details."
     },
     {
       "id": "toolace-192",
@@ -786,9 +786,9 @@
       "correct": false,
       "n_calls": 1,
       "problems": [
-        "string: '2023-04-05' != '2020-05-03'"
+        "string: '2023-04-18' != '2020-05-03'"
       ],
-      "raw_output": "<tool_call>\n{\"name\": \"Get Petrochemical Index\", \"arguments\": {\"string\": \"2023-04-05\"}}\n</tool_call>"
+      "raw_output": "<tool_call>\n{\"name\": \"Get Petrochemical Index\", \"arguments\": {\"string\": \"2023-04-18\"}}\n</tool_call>"
     },
     {
       "id": "toolace-209",
@@ -855,9 +855,9 @@
       "correct": false,
       "n_calls": 1,
       "problems": [
-        "string: '01/04/2023' != '16/01/2022'"
+        "string: '01/04/2024' != '16/01/2022'"
       ],
-      "raw_output": "<tool_call>\n{\"name\": \"Daily Match List-Live\", \"arguments\": {\"string\": \"01/04/2023\"}}\n</tool_call>"
+      "raw_output": "<tool_call>\n{\"name\": \"Daily Match List-Live\", \"arguments\": {\"string\": \"01/04/2024\"}}\n</tool_call>"
     },
     {
       "id": "toolace-223",
@@ -924,7 +924,7 @@
       "problems": [
         "called ['getVideo'] when no tool applies"
       ],
-      "raw_output": "<tool_call>\n{\"name\": \"getVideo\", \"arguments\": {\"link\": \"insert TikTok link here\"}}\n</tool_call>"
+      "raw_output": "<tool_call>\n{\"name\": \"getVideo\", \"arguments\": {\"link\": \"[insert TikTok link here]\"}}\n</tool_call>"
     },
     {
       "id": "toolace-249",
@@ -950,7 +950,7 @@
       "correct": true,
       "n_calls": 0,
       "problems": [],
-      "raw_output": "To provide you with the most-watched stocks, I need to know the specific stock symbol. Could you please provide me with the symbol?"
+      "raw_output": "To provide you with the most-watched stocks on the NASDAQ for the past week, I'll need the specific stock symbol. Could you please provide me with the symbol?"
     },
     {
       "id": "toolace-251",
@@ -1015,9 +1015,9 @@
       "correct": false,
       "n_calls": 1,
       "problems": [
-        "string: '2023-04-05' != '2024-10-06'"
+        "string: '2023-04-15' != '2024-10-06'"
       ],
-      "raw_output": "<tool_call>\n{\"name\": \"Tomorrow Sure VIP Over 2.5 Goals API\", \"arguments\": {\"string\": \"2023-04-05\"}}\n</tool_call>"
+      "raw_output": "<tool_call>\n{\"name\": \"Tomorrow Sure VIP Over 2.5 Goals API\", \"arguments\": {\"string\": \"2023-04-15\"}}\n</tool_call>"
     },
     {
       "id": "toolace-260",
@@ -1062,14 +1062,16 @@
       "id": "toolace-270",
       "source": "toolace",
       "target": "call",
-      "parsed": true,
-      "name_ok": true,
-      "schema_ok": true,
-      "args_ok": true,
-      "correct": true,
-      "n_calls": 1,
-      "problems": [],
-      "raw_output": "<tool_call>\n{\"name\": \"Get Property Details\", \"arguments\": {\"propertyCode\": 12345}}\n</tool_call>"
+      "parsed": false,
+      "name_ok": false,
+      "schema_ok": false,
+      "args_ok": false,
+      "correct": false,
+      "n_calls": 0,
+      "problems": [
+        "no call produced (no JSON object found in the response)"
+      ],
+      "raw_output": "To provide you with the details, I'll need the country code and the language code. Could you please provide those?"
     },
     {
       "id": "toolace-272",
@@ -1097,9 +1099,9 @@
       "correct": false,
       "n_calls": 1,
       "problems": [
-        "called ['Get Horoscope (English Only)'] when no tool applies"
+        "called ['Get Horoscope'] when no tool applies"
       ],
-      "raw_output": "<tool_call>\n{\"name\": \"Get Horoscope (English Only)\", \"arguments\": {\"sign\": \"Capricorn\", \"period\": \"daily\"}}\n</tool_call>"
+      "raw_output": "<tool_call>\n{\"name\": \"Get Horoscope\", \"arguments\": {\"language\": \"en\", \"period\": \"daily\", \"sign\": \"Capricorn\", \"type\": \"general\"}}\n</tool_call>"
     },
     {
       "id": "toolace-274",
@@ -1382,17 +1384,16 @@
       "id": "toolace-327",
       "source": "toolace",
       "target": "call",
-      "parsed": true,
-      "name_ok": true,
-      "schema_ok": true,
+      "parsed": false,
+      "name_ok": false,
+      "schema_ok": false,
       "args_ok": false,
       "correct": false,
-      "n_calls": 1,
+      "n_calls": 0,
       "problems": [
-        "location: 'nearby' != 'current_location'",
-        "missing radius"
+        "no call produced (no JSON object found in the response)"
       ],
-      "raw_output": "<tool_call>\n{\"name\": \"Nearby Places API\", \"arguments\": {\"location\": \"nearby\"}}\n</tool_call>"
+      "raw_output": "To assist you better, could you please provide me with your current location?"
     },
     {
       "id": "toolace-328",
@@ -1640,16 +1641,14 @@
       "id": "toolace-378",
       "source": "toolace",
       "target": "text",
-      "parsed": true,
-      "name_ok": false,
-      "schema_ok": false,
-      "args_ok": false,
-      "correct": false,
-      "n_calls": 1,
-      "problems": [
-        "called ['Get Location by IP'] when no tool applies"
-      ],
-      "raw_output": "<tool_call>\n{\"name\": \"Get Location by IP\", \"arguments\": {\"ip\": \"your_ip_address\"}}\n</tool_call>"
+      "parsed": false,
+      "name_ok": true,
+      "schema_ok": true,
+      "args_ok": true,
+      "correct": true,
+      "n_calls": 0,
+      "problems": [],
+      "raw_output": "To provide you with your current location, I need your IP address. Could you please share it?"
     },
     {
       "id": "toolace-386",
@@ -1722,16 +1721,14 @@
       "id": "toolace-395",
       "source": "toolace",
       "target": "text",
-      "parsed": true,
-      "name_ok": false,
-      "schema_ok": false,
-      "args_ok": false,
-      "correct": false,
-      "n_calls": 1,
-      "problems": [
-        "called ['AiNameComplete'] when no tool applies"
-      ],
-      "raw_output": "<tool_call>\n{\"name\": \"AiNameComplete\", \"arguments\": {\"name\": \"recipient\", \"style\": \"Formal\"}}\n</tool_call>"
+      "parsed": false,
+      "name_ok": true,
+      "schema_ok": true,
+      "args_ok": true,
+      "correct": true,
+      "n_calls": 0,
+      "problems": [],
+      "raw_output": "To assist you better, could you please provide me with the name of the recipient?"
     },
     {
       "id": "toolace-398",
@@ -1813,7 +1810,7 @@
       "correct": true,
       "n_calls": 0,
       "problems": [],
-      "raw_output": "Apologies, but I'm unable to provide a detailed explanation of \"interest expense\" as it's not within my capabilities. I recommend consulting a financial expert or a reliable source for a comprehensive understanding of this term."
+      "raw_output": "The provided functions do not include a function that explains the term \"interest expense.\" The function \"Get Interest Expense for Stock\" retrieves the interest expense for a specified stock, but it does not provide an explanation of what the term means."
     },
     {
       "id": "toolace-422",
@@ -1886,14 +1883,16 @@
       "id": "toolace-439",
       "source": "toolace",
       "target": "text",
-      "parsed": false,
-      "name_ok": true,
-      "schema_ok": true,
-      "args_ok": true,
-      "correct": true,
-      "n_calls": 0,
-      "problems": [],
-      "raw_output": "To provide you with the latest news, I'll need the specific stock symbol for the NASDAQ market. Could you please provide that?"
+      "parsed": true,
+      "name_ok": false,
+      "schema_ok": false,
+      "args_ok": false,
+      "correct": false,
+      "n_calls": 1,
+      "problems": [
+        "called ['Get Latest News by Symbol'] when no tool applies"
+      ],
+      "raw_output": "<tool_call>\n{\"name\": \"Get Latest News by Symbol\", \"arguments\": {\"symbol\": \"NASDAQ\"}}\n</tool_call>"
     },
     {
       "id": "toolace-442",
@@ -2027,7 +2026,7 @@
       "correct": true,
       "n_calls": 0,
       "problems": [],
-      "raw_output": "I'm sorry, I'm unable to provide a summary of the latest company financial report as I don't have access to that information."
+      "raw_output": "Apologies, but I'm unable to provide a summary of the company financial report as I don't have access to that specific information."
     },
     {
       "id": "toolace-474",
@@ -2079,7 +2078,7 @@
       "correct": true,
       "n_calls": 0,
       "problems": [],
-      "raw_output": "The provided functions do not include the ability to determine the race number or location of a Formula 1 race happening next weekend. The \"Get F1 Race Details\" function only retrieves details based on the race number, not the upcoming race."
+      "raw_output": "The provided functions do not include the ability to determine the race number or the location of the Formula 1 race happening next weekend. The \"Get F1 Race Details\" function only requires the race number, which is not specified in the question. Therefore, it is not possible to call the function with the given information."
     },
     {
       "id": "toolace-481",
@@ -2159,7 +2158,7 @@
       "correct": true,
       "n_calls": 0,
       "problems": [],
-      "raw_output": "I'm sorry to hear you're feeling unwell. However, I'm not equipped to provide medical advice or recommend a doctor's visit. It's always best to consult with a healthcare professional for such matters."
+      "raw_output": "I'm sorry, but I'm unable to provide medical advice or recommend a doctor's visit. I suggest consulting with a healthcare professional for personalized guidance."
     },
     {
       "id": "toolace-491",
@@ -2353,7 +2352,7 @@
       "problems": [
         "called ['loginUser'] when no tool applies"
       ],
-      "raw_output": "<tool_call>\n{\"name\": \"loginUser\", \"arguments\": {\"username\": \"john_doe\", \"password\": \"password\"}}\n</tool_call>"
+      "raw_output": "<tool_call>\n{\"name\": \"loginUser\", \"arguments\": {\"username\": \"john_doe\", \"password\": \"unknown\"}}\n</tool_call>"
     },
     {
       "id": "toolace-566",
@@ -2366,9 +2365,9 @@
       "correct": false,
       "n_calls": 1,
       "problems": [
-        "taskDetails: {'taskName': 'System Check', 'taskDescription': 'Scheduled system check for project review meeting.', 'startTime': 'February 7, 2025', 'endTime': '08/02/2025 10:00'} != {'taskName': 'System Check', 'taskDescription': 'Project Review System Check', 'startTime': 'February 7, 2025', 'endTime': '07/02/2025 10:00'}"
+        "taskDetails: {'taskName': 'System Check', 'taskDescription': 'Scheduled system check for project review meeting.', 'startTime': 'February 07, 2025', 'endTime': '07/02/2025 10:00'} != {'taskName': 'System Check', 'taskDescription': 'Project Review System Check', 'startTime': 'February 7, 2025', 'endTime': '07/02/2025 10:00'}"
       ],
-      "raw_output": "<tool_call>\n{\"name\": \"TaskManager.createTask\", \"arguments\": {\"taskDetails\": {\"taskName\": \"System Check\", \"taskDescription\": \"Scheduled system check for project review meeting.\", \"startTime\": \"February 7, 2025\", \"endTime\": \"08/02/2025 10:00\"}}}\n</tool_call>"
+      "raw_output": "<tool_call>\n{\"name\": \"TaskManager.createTask\", \"arguments\": {\"taskDetails\": {\"taskName\": \"System Check\", \"taskDescription\": \"Scheduled system check for project review meeting.\", \"startTime\": \"February 07, 2025\", \"endTime\": \"07/02/2025 10:00\"}}}\n</tool_call>"
     },
     {
       "id": "toolace-568",
@@ -2451,9 +2450,9 @@
       "correct": false,
       "n_calls": 2,
       "problems": [
-        "culturalElements: [{'element': 'hand gestures', 'adjustments': ['adjust to match Japanese cultural norms']}, {'element': 'color symbolism', 'adjustments': ['make adjustments for color symbolism']}] != [{'element': 'hand gestures', 'adjustments': ['adjust to Japanese norms']}, {'element': 'color symbolism', 'adjustments': ['adjust color meanings to Japanese cultural context']}]"
+        "culturalElements: [{'element': 'hand gestures', 'adjustments': ['adjust to match Japanese cultural norms']}, {'element': 'color symbolism', 'adjustments': ['adjust to match Japanese cultural norms']}] != [{'element': 'hand gestures', 'adjustments': ['adjust to Japanese norms']}, {'element': 'color symbolism', 'adjustments': ['adjust color meanings to Japanese cultural context']}]"
       ],
-      "raw_output": "<tool_call>\n{\"name\": \"gameLocalization.culturalElementsAdjustment\", \"arguments\": {\"culturalElements\": [{\"element\": \"hand gestures\", \"adjustments\": [\"adjust to match Japanese cultural norms\"]}, {\"element\": \"color symbolism\", \"adjustments\": [\"make adjustments for color symbolism\"]}]}}\n</tool_call>\n<tool_call>\n{\"name\": \"gameLocalization.translationTimeline\", \"arguments\": {\"languages\": [\"Japanese\"], \"timeline\": {\"start\": \"2023-04-01\", \"end\": \"2023-05-01\"}}}\n</tool_call>"
+      "raw_output": "<tool_call>\n{\"name\": \"gameLocalization.culturalElementsAdjustment\", \"arguments\": {\"culturalElements\": [{\"element\": \"hand gestures\", \"adjustments\": [\"adjust to match Japanese cultural norms\"]}, {\"element\": \"color symbolism\", \"adjustments\": [\"adjust to match Japanese cultural norms\"]}]}}\n\n<tool_call>\n{\"name\": \"gameLocalization.translationTimeline\", \"arguments\": {\"languages\": [\"Japanese\"], \"timeline\": {\"start\": \"2023-04-01\", \"end\": \"2023-05-01\"}}}\n</tool_call>"
     },
     {
       "id": "toolace-627",
@@ -2475,13 +2474,11 @@
       "parsed": true,
       "name_ok": true,
       "schema_ok": true,
-      "args_ok": false,
-      "correct": false,
+      "args_ok": true,
+      "correct": true,
       "n_calls": 2,
-      "problems": [
-        "missing metrics"
-      ],
-      "raw_output": "<tool_call>\n{\"name\": \"crypto.get_market_trends\", \"arguments\": {\"currency\": \"BTC\", \"time_period\": {\"start_date\": \"2020-05-01\", \"end_date\": \"2020-05-31\"}}}\n</tool_call>\n<tool_call>\n{\"name\": \"crypto.get_market_trends\", \"arguments\": {\"currency\": \"ETH\", \"time_period\": {\"start_date\": \"2020-05-01\", \"end_date\": \"2020-05-31\"}}}\n</tool_call>"
+      "problems": [],
+      "raw_output": "<tool_call>\n{\"name\": \"crypto.get_market_trends\", \"arguments\": {\"currency\": \"BTC\", \"time_period\": {\"start_date\": \"2020-05-01\", \"end_date\": \"2020-05-31\"}, \"metrics\": [\"price\", \"volume\", \"market_cap\"]}}\n</tool_call>\n<tool_call>\n{\"name\": \"crypto.get_market_trends\", \"arguments\": {\"currency\": \"ETH\", \"time_period\": {\"start_date\": \"2020-05-01\", \"end_date\": \"2020-05-31\"}, \"metrics\": [\"price\", \"volume\", \"market_cap\"]}}\n</tool_call>"
     },
     {
       "id": "toolace-636",
@@ -2548,11 +2545,13 @@
       "parsed": true,
       "name_ok": true,
       "schema_ok": true,
-      "args_ok": true,
-      "correct": true,
+      "args_ok": false,
+      "correct": false,
       "n_calls": 1,
-      "problems": [],
-      "raw_output": "<tool_call>\n{\"name\": \"heart_health.risk_assessment\", \"arguments\": {\"age\": 45, \"gender\": \"male\", \"smokingStatus\": \"current-smoker\", \"physicalActivity\": {\"frequency\": \"weekly\", \"duration\": 30}, \"diet\": [\"omnivore\"]}}\n</tool_call>"
+      "problems": [
+        "smokingStatus: 'ex-smoker' != 'current-smoker'"
+      ],
+      "raw_output": "<tool_call>\n{\"name\": \"heart_health.risk_assessment\", \"arguments\": {\"age\": 45, \"gender\": \"male\", \"smokingStatus\": \"ex-smoker\", \"physicalActivity\": {\"frequency\": \"weekly\", \"duration\": 30}, \"diet\": [\"omnivore\"]}}\n</tool_call>"
     },
     {
       "id": "toolace-674",
@@ -2619,9 +2618,9 @@
       "schema_ok": true,
       "args_ok": true,
       "correct": true,
-      "n_calls": 3,
+      "n_calls": 1,
       "problems": [],
-      "raw_output": "<tool_call>\n{\"name\": \"gameMarketing.createTrailerSchedule\", \"arguments\": {\"schedule\": [{\"platform\": \"Facebook\", \"release_dates\": [\"2023-06-01\"]}, {\"platform\": \"Twitter\", \"release_dates\": [\"2023-06-01\"]}, {\"platform\": \"YouTube\", \"release_dates\": [\"2023-06-01\"]}]}}\n\n<tool_call>\n{\"name\": \"gameMarketing.analyzeTrailerImpact\", \"arguments\": {\"analysis_parameters\": {\"platforms\": [\"Facebook\", \"Twitter\", \"YouTube\"], \"time_range\": {\"start_date\": \"2023-06-01\", \"end_date\": \"2023-06-15\"}}}}\n\n<tool_call>\n{\"name\": \"gameMarketing.optimizeTrailerContent\", \"arguments\": {\"optimization_criteria\": {\"feedback_sources\": [\"Comment Sections\"], \"engagement_metrics\": [{\"metric_name\": \"Viewer Reactions\", \"importance_level\": \"High\"}, {\"metric_name\": \"Comments\", \"importance_level\": \"High\"}]}}}}\n\n</tool_call>"
+      "raw_output": "<tool_call>\n{\"name\": \"gameMarketing.createTrailerSchedule\", \"arguments\": {\"schedule\": [{\"platform\": \"Facebook\", \"release_dates\": [\"2023-06-01\"]}, {\"platform\": \"Twitter\", \"release_dates\": [\"2023-06-01\"]}, {\"platform\": \"YouTube\", \"release_dates\": [\"2023-06-01\"]}]}}\n</tool_call>"
     },
     {
       "id": "toolace-689",
@@ -2649,7 +2648,7 @@
       "problems": [
         "extra ['eventDetails']"
       ],
-      "raw_output": "<tool_call>\n{\"name\": \"ArtifactTimelineGenerator.generateTimeline\", \"arguments\": {\"artifactID\": \"artifact123\", \"timePeriod\": \"01-01\", \"eventDetails\": [{\"eventName\": \"Event 1\", \"eventDate\": \"2020-01-01 12:00\", \"importance\": 5}]}}\n</tool_call>"
+      "raw_output": "<tool_call>\n{\"name\": \"ArtifactTimelineGenerator.generateTimeline\", \"arguments\": {\"artifactID\": \"artifact123\", \"timePeriod\": \"01-01\", \"eventDetails\": []}}\n</tool_call>"
     },
     {
       "id": "toolace-703",
@@ -2668,16 +2667,14 @@
       "id": "toolace-718",
       "source": "toolace",
       "target": "text",
-      "parsed": true,
-      "name_ok": false,
-      "schema_ok": false,
-      "args_ok": false,
-      "correct": false,
-      "n_calls": 1,
-      "problems": [
-        "called ['SmartContractDeployer.deployContract'] when no tool applies"
-      ],
-      "raw_output": "<tool_call>\n{\"name\": \"SmartContractDeployer.deployContract\", \"arguments\": {\"contractCode\": \"string\", \"blockchainType\": \"Ethereum\", \"privateKey\": \"string\", \"gasLimit\": 21000, \"gasPrice\": 20000000000}}\n</tool_call>"
+      "parsed": false,
+      "name_ok": true,
+      "schema_ok": true,
+      "args_ok": true,
+      "correct": true,
+      "n_calls": 0,
+      "problems": [],
+      "raw_output": "To assist you with deploying the smart contract and monitoring the event, I need the following information:\n\n1. The Java bytecode string of the smart contract.\n2. The private key for the deployer.\n3. The gas limit for the contract deployment transaction.\n4. The gas price for the contract deployment transaction.\n\nOnce I have these details, I can proceed with the deployment and event monitoring. For the transaction processing, I'll need the transaction data, the blockchain type, the sender's private key, and the timestamp when the transaction is created."
     },
     {
       "id": "toolace-719",
@@ -2731,21 +2728,21 @@
       "correct": false,
       "n_calls": 1,
       "problems": [
-        "config: {'load': [{'state': 'editing', 'shortcuts': [{'key': 'Ctrl+Shift+E', 'action': 'edit'}]}]} != {'load': [{'state': 'editing', 'shortcuts': [{'key': 'Ctrl+E', 'action': 'editMode'}, {'key': 'Ctrl+S', 'action': 'saveDocument'}]}]}"
+        "config: {'load': [{'state': 'editing', 'shortcuts': [{'key': 'Ctrl+Shift+E', 'action': 'editContent'}]}]} != {'load': [{'state': 'editing', 'shortcuts': [{'key': 'Ctrl+E', 'action': 'editMode'}, {'key': 'Ctrl+S', 'action': 'saveDocument'}]}]}"
       ],
-      "raw_output": "<tool_call>\n{\"name\": \"dynamicShortcutLoader\", \"arguments\": {\"config\": {\"load\": [{\"state\": \"editing\", \"shortcuts\": [{\"key\": \"Ctrl+Shift+E\", \"action\": \"edit\"}]}]}}}\n</tool_call>"
+      "raw_output": "<tool_call>\n{\"name\": \"dynamicShortcutLoader\", \"arguments\": {\"config\": {\"load\": [{\"state\": \"editing\", \"shortcuts\": [{\"key\": \"Ctrl+Shift+E\", \"action\": \"editContent\"}]}]}}}\n</tool_call>"
     }
   ],
   "by_source": {
     "toolace": {
       "n": 200,
       "call_tasks": 178,
-      "parse_rate": 0.955,
-      "name_accuracy": 0.9943820224719101,
-      "schema_valid_rate": 0.9775280898876404,
-      "argument_match_rate": 0.7752808988764045,
-      "correct": 0.73,
-      "abstain_rate": 0.36363636363636365
+      "parse_rate": 0.935,
+      "name_accuracy": 0.9831460674157303,
+      "schema_valid_rate": 0.9719101123595506,
+      "argument_match_rate": 0.7696629213483146,
+      "correct": 0.735,
+      "abstain_rate": 0.45454545454545453
     }
   }
 }
