@@ -17,5 +17,5 @@ export NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1
 export HF_HOME=/data/huyang/.cache/huggingface
 export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-2}"
 
-echo "[train] arm=$arm gpu=$CUDA_VISIBLE_DEVICES"
+echo "[train] arm=$ARM gpu=$CUDA_VISIBLE_DEVICES"
 exec llamafactory-cli train "$ROOT/configs/llamafactory/qwen3_4b_sft_${ARM}.yaml"

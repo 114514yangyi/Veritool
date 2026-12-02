@@ -46,18 +46,21 @@ class LocalChatModel:
         self._supports_tools = "tools" in (self.tokenizer.chat_template or "")
 
     def render(self, case: Case) -> str:
-        messages = [{"role": "user", "content": case.user_message}]
+        return self.render_raw(case.user_message, case.tools)
+
+    def render_raw(self, user_message: str, tools: list[dict[str, Any]]) -> str:
+        messages = [{"role": "user", "content": user_message}]
         if self._supports_tools:
             return self.tokenizer.apply_chat_template(
                 messages,
-                tools=case.tools,
+                tools=tools,
                 add_generation_prompt=True,
                 tokenize=False,
             )
-        tools_blob = json.dumps(case.tools, ensure_ascii=False)
+        tools_blob = json.dumps(tools, ensure_ascii=False)
         messages = [
             {"role": "system", "content": FALLBACK_SYSTEM + "\nAvailable tools:\n" + tools_blob},
-            {"role": "user", "content": case.user_message},
+            {"role": "user", "content": user_message},
         ]
         return self.tokenizer.apply_chat_template(messages, add_generation_prompt=True, tokenize=False)
 

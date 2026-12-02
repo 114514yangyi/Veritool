@@ -182,9 +182,9 @@ docs/         data card, experiment report, model card
 | BFCL v4 adapter + baseline sweep (200 cases) | done |
 | Data pipeline: adapt, dedup, tool-family split, augmentation | done |
 | Robustness augmentation | done |
-| SFT baseline (clean vs robustness) | in progress |
+| SFT baseline (clean vs robustness) | training |
 | Verifier-ranked DPO | planned |
-| OOD tool-family evaluation | planned |
+| OOD tool-family evaluation (`eval/ood.py`, `eval/run_ood.py`) | done |
 
 ## Relation to prior work
 
